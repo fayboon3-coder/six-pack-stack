@@ -631,16 +631,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .dock-in b{font-size:15px}
 }
 
-/* phones: the graphic sits right under the headline, before the subtext and button */
+/* phones: headline, one line, then the button on the first screen; the graphic comes after */
 @media (max-width:900px){
   .hero .in{display:flex;flex-direction:column;align-items:stretch;padding-top:36px}
   .hero-text{display:contents}
   .hero-text>.eyebrow{order:1;text-align:center}
   .hero-text>h1{order:2;text-align:center;margin-top:12px}
-  .hero .stage{order:3;padding:22px 0 6px}
-  .hero-text>.sub{order:4;text-align:center;margin-top:18px}
-  .hero-text>div:not(.built){order:5;margin-top:18px}
-  .hero-text>.built{order:6;justify-content:center;margin-top:18px}
+  .hero-text>.sub{order:3;text-align:center;margin-top:14px}
+  .hero-text>div:not(.built){order:4;margin-top:18px}
+  .hero-text>.built{order:5;justify-content:center;margin-top:16px}
+  .hero .stage{order:6;padding:26px 0 6px}
   .hero .mwall{order:7}
 }
 
@@ -891,6 +891,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tz-ring{position:relative;width:96px;height:96px;flex:none}
 .tz-ring svg{width:100%;height:100%}
 .tz-num{position:absolute;inset:0;display:grid;place-items:center}
+.tz-num b.tz-open{filter:none;user-select:auto}
 .tz-num b{font-size:34px;font-weight:900;color:#fff;filter:blur(7px);user-select:none;letter-spacing:-.02em}
 .tz-num span{position:absolute;width:30px;height:30px;border-radius:50%;background:rgba(13,19,38,.85);border:1px solid #2a3456;display:grid;place-items:center;color:#fff}
 .tz-num span .ico{width:15px;height:15px}
@@ -961,18 +962,14 @@ const SPLIT_NAME = Object.fromEntries(SPLITS.map(s=>[s.v,s.t]));
 /* 5 questions. Sub-questions each get their own small icon. */
 const STEPS = [
   {id:"goal", label:"Your goal", q:"What's your goal?", i:"target"},
-  {id:"lift", label:"How you train", q:"How do you train right now?", i:"dumbbell", subs:[
-    {id:"days",  q:"Days a week", i:"calendar", opts:["0–1","2–3","4–6"]},
-    {id:"split", q:"Your split", i:"split", opts:SPLITS.map(s=>s.v), labels:SPLIT_NAME, cards:true}
-  ]},
+  {id:"days", label:"How you train", q:"How many days a week do you lift?", i:"calendar", opts:[{v:"0–1",t:"0–1 days",s:"Barely, or just starting"},{v:"2–3",t:"2–3 days",s:"A couple of times a week"},{v:"4–6",t:"4–6 days",s:"Most days"}]},
+  {id:"split", label:"How you train", q:"What split do you run?", i:"split"},
   {id:"prog", label:"Progressive overload", q:"Are you progressively overloading your lifts?", i:"trend", hint:"Lifting a little more weight, or doing a few more reps, over time.",
     opts:[{v:"yes",t:"Yes, I'm hitting new PRs",s:"My numbers keep going up"},{v:"stuck",t:"No, I'm stuck at the same weight",s:"Same numbers for weeks"},{v:"dk",t:"I don't know",s:"I don't track my lifts"}]},
-  {id:"eat", label:"How you eat", q:"How do you eat?", i:"plate", subs:[
-    {id:"cals",    q:"Do you track or know how many calories you eat?", i:"flame", opts:["Yes, I track","Roughly","No idea"]},
-    {id:"protein", q:"Do you eat 100+ g of protein every day?", i:"egg", opts:["Yes","Some days","No","Not sure"]},
-    {id:"out",     q:"How often do you eat out?", i:"bag", opts:["Rarely","A few times a week","Most meals"]},
-    {id:"weekend", q:"How do you eat on the weekends?", i:"weekend", opts:["Same as weekdays","A bit looser","I undo the whole week"]}
-  ]},
+  {id:"cals", label:"How you eat", q:"Do you know how many calories you eat?", i:"flame", opts:[{v:"Yes, I track",t:"Yes, I track"},{v:"Roughly",t:"Roughly"},{v:"No idea",t:"No idea"}]},
+  {id:"protein", label:"How you eat", q:"Do you eat 100+ g of protein a day?", i:"egg", opts:[{v:"Yes",t:"Yes"},{v:"Some days",t:"Some days"},{v:"No",t:"No"},{v:"Not sure",t:"Not sure"}]},
+  {id:"out", label:"How you eat", q:"How often do you eat out?", i:"bag", opts:[{v:"Rarely",t:"Rarely"},{v:"A few times a week",t:"A few times a week"},{v:"Most meals",t:"Most meals"}]},
+  {id:"weekend", label:"How you eat", q:"How do you eat on the weekends?", i:"weekend", opts:[{v:"Same as weekdays",t:"Same as weekdays"},{v:"A bit looser",t:"A bit looser"},{v:"I undo the whole week",t:"I undo the whole week"}]},
   {id:"supps", label:"Supplements", q:"Are you taking any supplements right now?", i:"pill", hint:"Powders, pills, pre-workout, gummies, anything."}
 ];
 const PICK_HINT = "Tap everything you take. Type a brand if you don't see it, like AG1, C4 or Hydroxycut.";
@@ -1126,8 +1123,8 @@ const VIDEOS = {
   bang:{t:"Bang", pid:"caffeine_pills"},
   prime:{t:"Prime", pid:"prime"},
   electrolytes:{t:"electrolytes", pid:"electrolyte_packets"},
-  steroids:{t:"steroids", pid:"sarms"},
-  "investigating-gen-z":{t:"Gen Z's steroid epidemic", pid:"sarms"},
+  steroids:{t:"steroids", pid:"sarms", h:"Think you've hit your <em>natural limit?</em> You probably haven't.", eb:"From the steroids video · free 60-second audit", sub:"Get your <b>training, diet and supplements</b> audited in 60 seconds. See exactly what's holding you back.", cta:"Find out what's holding me back →", gate:"Your natural-potential audit is ready."},
+  "investigating-gen-z":{t:"Gen Z's steroid epidemic", pid:"sarms", h:"Think you've hit your <em>natural limit?</em> You probably haven't.", eb:"From the Gen Z steroids video · free 60-second audit", sub:"Get your <b>training, diet and supplements</b> audited in 60 seconds. See exactly what's holding you back.", cta:"Find out what's holding me back →", gate:"Your natural-potential audit is ready."},
   ag1:{t:"AG1", pid:"greens_powders"},
   ozempic:{t:"Ozempic", pid:"berberine"}
 };
@@ -1176,7 +1173,7 @@ function progress(i){
   const pct=Math.round(((i+1)/STEPS.length)*100);
   const prev=Math.round((i/STEPS.length)*100);
   setTimeout(()=>{const el=document.getElementById("pbar"); if(el) el.style.width=pct+"%";},30);
-  return `<div class="progress"><div class="qmeta"><span><b>Question ${i+1} of ${STEPS.length}</b> · ${esc(STEPS[i].label)}</span><span>${pct}%</span></div><div class="bar"><i id="pbar" style="width:${prev}%"></i></div></div>`;
+  return `<div class="progress"><div class="qmeta"><span><b>${esc(STEPS[i].label)}</b> · just taps</span><span>${pct}%</span></div><div class="bar"><i id="pbar" style="width:${prev}%"></i></div></div>`;
 }
 
 /* ---------- start ---------- */
@@ -1353,22 +1350,25 @@ function wireLive(){
     if(k<order.length){ pv.on.add(order[k]); } else if(k===order.length+1){ pv.on=new Set(["protein"]); k=-1; }
     k++; pvRender(); },1500);
 }
-function cta(label){ return `<div style="display:flex;flex-direction:column;gap:14px"><button class="btn" data-start>${label}</button><div class="micro"><span>Free</span><span>5 quick questions</span><span>Instant results</span></div></div>`; }
+function cta(label){ return `<div style="display:flex;flex-direction:column;gap:14px"><button class="btn" data-start>${label}</button><div class="micro"><span>Free</span><span>60 seconds, just taps</span><span>Instant results</span></div></div>`; }
 function renderStart(){
   const imgs=PAIRS.flatMap(([k,n])=>[`<img src="/img/lp/${k}-b.jpg" alt="" loading="lazy">`,`<img src="/img/lp/${k}-a.jpg" alt="" loading="lazy">`]).join("");
-  let back=null; try{ const h=JSON.parse(localStorage.getItem("sps_stackscore")||"null"); if(h&&h.at&&Date.now()-h.at<30*864e5&&h.name&&h.score!=null) back=h; }catch(x){}
+  let back=null; try{ const h=JSON.parse(localStorage.getItem("sps_stackscore")||"null"); if(h&&h.at&&Date.now()-h.at<30*864e5&&h.score!=null) back=h; }catch(x){}
   app.innerHTML = `
-  ${back?`<div class="welcomeback gut"><div class="in"><span>Welcome back, <b>${esc(back.name)}</b>. Your last Stack Score was <b>${+back.score}</b>.</span><a class="btn sm" href="${PLAN_URL}">Build my free plan →</a></div></div>`:""}
+  ${back?`<div class="welcomeback gut"><div class="in"><span>Welcome back${back.name?`, <b>${esc(back.name)}</b>`:""}. Your last Stack Score was <b>${+back.score}</b>.</span><a class="btn sm" href="${PLAN_URL}">Build my free plan →</a></div></div>`:""}
   <section class="hero">
     <div class="in gut">
       <div class="hero-text">
-        ${VIDEO?`<span class="eyebrow">From the ${esc(VIDEO.t)} video · free 60-second audit</span>
+        ${VIDEO&&VIDEO.h?`<span class="eyebrow">${esc(VIDEO.eb)}</span>
+        <h1>${VIDEO.h}</h1>
+        <p class="sub">${VIDEO.sub}</p>`
+        :VIDEO?`<span class="eyebrow">From the ${esc(VIDEO.t)} video · free 60-second audit</span>
         <h1>You saw the truth about <em>${esc(VIDEO.t)}</em>. Now score <em>your</em> stack.</h1>
         <p class="sub">Tell me <b>how you lift, how you eat and what you take.</b> I'll show you what's working, what's a waste, and exactly what to tweak to hit your goal.</p>`
         :`<span class="eyebrow">Free 60-second audit</span>
         <h1>What's your <em>Stack Score?</em></h1>
         <p class="sub">Tell me <b>how you lift, how you eat and what you take.</b> I'll show you exactly what to tweak to hit your goal.</p>`}
-        ${cta("Get my Stack Score →")}
+        ${cta(VIDEO&&VIDEO.cta?VIDEO.cta:"Get my Stack Score →")}
         <div class="built"><img src="/boon.jpg" alt="Boon Fay" width="44" height="44"><div><b>Built by Boon Fay</b><span>225 → 175 lbs. No sponsors, no affiliate links.</span></div></div>
       </div>
       <div class="stage">${livePanel()}</div>
@@ -1396,7 +1396,7 @@ function renderStart(){
 
   <section class="sec alt">
     <div class="in gut">
-      <div class="center reveal"><span class="eyebrow">How it works</span><h2>5 questions. 60 seconds.</h2><p class="lead">No typing, no weighing anything. Just taps.</p></div>
+      <div class="center reveal"><span class="eyebrow">How it works</span><h2>60 seconds. Just taps.</h2><p class="lead">No typing, no weighing anything. Just taps.</p></div>
       <div class="cards3">
         <div class="card reveal"><span class="n">1</span><b>Pick your goal</b><p>Lose the fat, show your abs, build muscle, or both.</p></div>
         <div class="card reveal"><span class="n">2</span><b>How you train, eat and what you take</b><p>A few taps each. Search any supplement by brand.</p></div>
@@ -1433,7 +1433,7 @@ function renderStart(){
   <section class="final gut">
     <div class="in center reveal" style="gap:18px">
       <h2>Find out what's holding you back.</h2>
-      <p>5 questions. 60 seconds. Free.</p>
+      <p>60 seconds. Just taps. Free.</p>
       <div style="width:100%;max-width:380px">${cta("Get my Stack Score →")}</div>
     </div>
   </section>`;
@@ -1455,30 +1455,9 @@ function renderStep(i){
   const S=STEPS[i];
   window.spsTrack&&spsTrack("ss_step",{n:i+1},true);
   if(S.id==="goal") return renderChoice(i, GOALS.map(g=>({v:g.v,t:g.t,s:g.s,i:g.i})), "goal");
-  if(S.id==="prog") return renderChoice(i, S.opts, "prog");
+  if(S.id==="split") return renderChoice(i, SPLITS.map(o=>({v:o.v,t:o.t,s:o.s})), "split");
   if(S.id==="supps") return state.pickOpen ? renderPick(i) : renderYN(i);
-  const done = () => S.subs.every(q=>state.a[q.id]);
-  app.innerHTML = `<div class="quiz gut"><div class="qwrap">${progress(i)}
-  <section class="qcard fade">
-    ${qhead(S)}
-    ${S.subs.map(q=>`<div class="qblock" role="group" aria-label="${esc(q.q)}">
-      <div class="qsub"><span class="qsico">${ico(q.i)}</span><b>${esc(q.q)}</b></div>
-      ${q.cards
-        ? `<div class="opts two">${SPLITS.map(o=>optBtn(o.v,o.t,o.s,"",state.a[q.id]===o.v,`data-q="${q.id}"`)).join("")}</div>`
-        : `<div class="seg">${q.opts.map(o=>`<button type="button" data-q="${q.id}" data-v="${esc(o)}" aria-pressed="${state.a[q.id]===o}">${esc(o)}</button>`).join("")}</div>`}
-    </div>`).join("")}
-  </section>
-  <div class="sticky-next">
-    <button class="btn ghost" id="back" aria-label="Back">←</button>
-    <button class="btn" id="next" ${done()?"":"disabled"}>Next →</button>
-  </div></div></div>`;
-  app.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{
-    state.a[b.dataset.q]=b.dataset.v;
-    app.querySelectorAll(`[data-q="${b.dataset.q}"]`).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
-    document.getElementById("next").disabled=!done();
-  });
-  document.getElementById("back").onclick=()=>go(state.step-1);
-  document.getElementById("next").onclick=()=>{ if(done()) go(state.step+1); };
+  return renderChoice(i, S.opts, S.id);
 }
 
 /* one tap and it moves on (goal, progressive overload) */
@@ -1616,22 +1595,22 @@ function renderGate(){
     <div class="gt">
       <form id="gate" class="gt-form" novalidate>
         <span class="gt-k"><i></i>Audit complete</span>
-        <h2>Your Stack Score is ready.</h2>
-        <p class="gt-sub">I scored your training, eating and supplements against your goal to ${esc(GOAL_TEXT[a.goal]||"hit your goal")}. Where should I send your results?</p>
-        <div class="field"><label for="name">First name</label>
-          <input type="text" id="name" autocomplete="given-name" placeholder="Your first name" value="${esc(state.name)}" required></div>
+        <h2>${esc(VIDEO&&VIDEO.gate?VIDEO.gate:"Your Stack Score is ready.")}</h2>
+        <p class="gt-sub">I scored your training, eating and supplements against your goal to ${esc(GOAL_TEXT[a.goal]||"hit your goal")}. Where should I send your full breakdown?</p>
         <div class="field"><label for="email">Email</label>
           <input type="email" id="email" autocomplete="email" inputmode="email" placeholder="you@email.com" value="${esc(state.email)}" required>
           <div class="err" id="err" role="alert"></div></div>
-        <button class="btn full gt-btn" id="show" type="submit">Show my Stack Score <b aria-hidden="true">→</b></button>
+        <div class="field"><label for="name">First name <span style="font-weight:600;color:var(--mute)">(optional)</span></label>
+          <input type="text" id="name" autocomplete="given-name" placeholder="Your first name" value="${esc(state.name)}"></div>
+        <button class="btn full gt-btn" id="show" type="submit">Unlock my full breakdown <b aria-hidden="true">→</b></button>
         <p class="gt-fine">${ico("shield")}<span>Results on screen right away, plus a copy in your inbox. No spam, and I never sell your email.</span></p>
       </form>
       <aside class="gt-side" aria-label="Your score is ready">
         <div class="gt-brand"><img src="/logo-b.png" alt="" width="34" height="34"><div><b>Stack Score report</b><span>${esc(state.a.goal?GOALS.find(g=>g.v===state.a.goal).t:"Built for your goal")}</span></div></div>
         <div class="tz">
           <div class="tz-ring">${(()=>{const r=46,C=2*Math.PI*r,col={low:"#e5483f",mid:"#e8a92a",high:"#22b06a"}[tone(pre.score)];return `<svg viewBox="0 0 108 108" aria-hidden="true"><circle cx="54" cy="54" r="${r}" fill="none" stroke="#2a3456" stroke-width="9"/><circle cx="54" cy="54" r="${r}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pre.score/100)}" transform="rotate(-90 54 54)"/></svg>`})()}
-            <div class="tz-num"><b aria-hidden="true">${pre.score}</b><span>${ico("lock")}</span></div></div>
-          <div class="tz-copy"><span class="tz-k">Your score is ready</span><b>${pre.weakest.score>=75?"Your next win":"Your biggest leak"}: ${esc(pre.weakest.name.toLowerCase())}</b><span>Enter your email to see your score and how to fix it.</span></div>
+            <div class="tz-num"><b class="tz-open">${pre.score}</b></div></div>
+          <div class="tz-copy"><span class="tz-k">Your Stack Score</span><b>${pre.weakest.score>=75?"Your next win":"Your biggest leak"}: ${esc(pre.weakest.name.toLowerCase())}</b><span>Enter your email to unlock what's costing you points and exactly how to fix it.</span></div>
         </div>
         <ul class="tz-bars">${[pre.L,pre.E,pre.S].map(A=>`<li><span class="tz-n">${ico(AREA_ICON[A.key],"sm")} ${esc(A.name)}</span><i><u class="t-${tone(A.score)}" style="width:${Math.max(8,A.score)}%"></u></i><b aria-hidden="true">${A.score}</b>${ico("lock","sm")}</li>`).join("")}</ul>
         <ul class="tz-unl">
@@ -1648,9 +1627,8 @@ function renderGate(){
   document.getElementById("gate").onsubmit=e=>{
     e.preventDefault();
     const nm=document.getElementById("name").value.trim(), em=document.getElementById("email").value.trim(), err=document.getElementById("err");
-    if(nm.length<2){err.textContent="Add your first name so I know who this is for.";return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){err.textContent="Enter a valid email so I can send your results.";return;}
-    state.name=nm.charAt(0).toUpperCase()+nm.slice(1); state.email=em;
+    state.name=nm?nm.charAt(0).toUpperCase()+nm.slice(1):""; state.email=em;
     state.result=computeResult();
     // Hand the answers to the app on this same site, so the plan builder starts pre-filled and never asks for the email again.
     // train/style/prog/weekend keep the older values the app already understands.
@@ -1675,7 +1653,7 @@ function renderCalc(){
   app.innerHTML = `<div class="quiz gut"><div class="qwrap"><section class="qcard calcwrap fade">
     <div class="calc-logo"><span class="spin" aria-hidden="true"></span><img src="/logo-b.png" alt="Six-Pack Stack" width="64" height="64"></div>
     <span class="calc-brand">SIX-PACK <b>STACK</b></span>
-    <h2>Running your audit, ${esc(state.name)}…</h2>
+    <h2>Running your audit${state.name?", "+esc(state.name):""}…</h2>
     <ul class="calc">${steps.map(s=>`<li><i>${ico("check")}</i>${esc(s)}</li>`).join("")}</ul>
   </section></div></div>`;
   const lis=[...app.querySelectorAll(".calc li")], gap=reduce?60:520;
@@ -1799,12 +1777,12 @@ function renderResults(){
     <div class="rh-bg" aria-hidden="true"></div>
     <div class="in gut rh-in">
       <div class="rh-left pop">
-        <div class="rh-meta"><span>Stack Score report</span><span>${esc(state.name)}</span><span>${today}</span>${g?`<span>Goal: ${esc(g.t.toLowerCase())}</span>`:""}</div>
+        <div class="rh-meta"><span>Stack Score report</span>${state.name?`<span>${esc(state.name)}</span>`:""}<span>${today}</span>${g?`<span>Goal: ${esc(g.t.toLowerCase())}</span>`:""}</div>
         <div class="rh-score">
           <div class="big-ring">${gradRing("mainArc",220,16,r.score)}<div class="br-num"><b id="sc">0</b><span>out of 100</span></div></div>
           <div class="rh-copy">
             <span class="rband b-${r.tone}">${esc(r.band)}</span>
-            <h1>${esc(state.name)}, your Stack Score is <em>${r.score}</em>.</h1>
+            <h1>${state.name?esc(state.name)+", your":"Your"} Stack Score is <em>${r.score}</em>.</h1>
             <p>${esc(readOn(r))}</p>
           </div>
         </div>
@@ -1848,7 +1826,7 @@ function renderResults(){
       <div class="aa-glow" aria-hidden="true"></div>
       <div class="aa-copy">
         <span class="aa-k"><i></i>Your next step · free</span>
-        <h2>${esc(state.name)}, here's your plan to go from <em>${r.score}</em> to <em>${r.potAll}</em>.</h2>
+        <h2>${state.name?esc(state.name)+", here's":"Here's"} your plan to go from <em>${r.score}</em> to <em>${r.potAll}</em>.</h2>
         <p class="aa-sub">My Six-Pack Stack app turns this report into your full 12-week plan to ${esc(GOAL_TEXT[state.a.goal]||"hit your goal")}, built from the answers you just gave me.</p>
         <ul class="aa-list">
           <li><span>${ico("bolt")}</span><div><b>Your #1 tweak is built into week 1</b><small>${esc(r.top.t)}</small></div></li>
