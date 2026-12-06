@@ -1167,7 +1167,12 @@ async function sendToKit(r){
   const fields = {stack_score:String(r.score), goal:g?g.t:"", stack_band:r.band,
     stack_leak:`${r.top.t}. ${r.top.b}`,
     stack_waste:r.S.wasteYear>0?`About ${money(r.S.wasteYear)} a year`:"Little to none",
-    stack_report:reportText(r), lead_source:LEAD_SOURCE};
+    stack_report:reportText(r), lead_source:LEAD_SOURCE,
+    // every answer, so the emails can talk to this person, not a list
+    ss_days:state.a.days||"", ss_split:SPLIT_NAME[state.a.split]||"", ss_overload:({yes:"Hitting PRs",stuck:"Stuck at the same weight",dk:"Not tracking lifts"})[state.a.prog]||"",
+    ss_calories:state.a.cals||"", ss_protein:state.a.protein||"", ss_eat_out:state.a.out||"", ss_weekend:state.a.weekend||"",
+    ss_supps:state.none?"None":([...state.picked].map(id=>PMAP[id]&&PMAP[id].n).filter(Boolean).concat(state.other?[state.other]:[]).join(", ").slice(0,250)||"None"),
+    ss_weakest:(r.weakest&&r.weakest.name)||"", ss_tweak:(r.top&&r.top.t)||""};
   try{
     const res = await fetch(`https://api.convertkit.com/v3/forms/${KIT_FORM_ID}/subscribe`,{method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({api_key:KIT_API_KEY,email:state.email,first_name:state.name,fields})});
