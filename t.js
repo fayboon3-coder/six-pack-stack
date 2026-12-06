@@ -30,11 +30,27 @@
       return localStorage.getItem("sps:internal") === "1";
     } catch (e) { return false; }
   })();
+  /* A/B tests. spsAB("ss_hero", ["a","b"]) gives this visitor one version for good (50/50),
+     and every event they send carries it in props.ab, so each step can be compared by version. */
+  function abAll() {
+    try { var o = JSON.parse(store("sps:ab") || "{}"), k, out = []; for (k in o) out.push(k + ":" + o[k]); return out.join(","); } catch (e) { return ""; }
+  }
+  window.spsAB = function (test, versions) {
+    try {
+      var o = JSON.parse(store("sps:ab") || "{}");
+      var forced = new URLSearchParams(location.search).get("ab_" + test); // preview a version: ?ab_ss_hero=b
+      if (forced && versions.indexOf(forced) >= 0) o[test] = forced;
+      if (!o[test] || versions.indexOf(o[test]) < 0) o[test] = versions[Math.floor(Math.random() * versions.length)];
+      store("sps:ab", JSON.stringify(o));
+      return o[test];
+    } catch (e) { return versions[0]; }
+  };
   window.spsTrack = function (name, props, once) {
     try {
       props = props || {};
       props.src = props.src || src();
       props.page = location.pathname.replace(/\.html$/, "") || "/";
+      var ab = abAll(); if (ab) props.ab = ab; // which test versions this person sees, e.g. "ss_hero:b"
       var key = name + JSON.stringify(props);
       if (once && sent[key]) return; sent[key] = 1;
       if (internal || /\b(localhost|127\.0\.0\.1)\b/.test(location.hostname)) return; // don't count tests
