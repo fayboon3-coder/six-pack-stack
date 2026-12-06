@@ -336,8 +336,8 @@ h2 em,h1 em{font-style:normal;color:var(--red)}
   <div class="wrap">
     <div class="htext">
       <span class="pill rv"><i></i>1:1 coaching with Boon · <span data-spots>3 founding spots</span></span>
-      <h1 class="rv d1">Lose 10–15 lbs of fat and see your abs in 12 weeks. <em>Or I coach you free until you do.</em></h1>
-      <p class="sub rv d2">Your plan in 48 hours, built around foods you already eat and the days you can train. A Sunday check-in I read myself, and you can text me anytime.</p>
+      <h1 class="rv d1" id="heroH">Lose 10–15 lbs of fat and see your abs in 12 weeks. <em>Or I coach you free until you do.</em></h1>
+      <p class="sub rv d2" id="heroSub">Your plan in 48 hours, built around foods you already eat and the days you can train. A Sunday check-in I read myself, and you can text me anytime.</p>
       <div class="ctas rv d3">
         <a class="btn" data-apply href="/apply">See if I qualify <b>→</b></a>
       </div>
@@ -410,7 +410,7 @@ h2 em,h1 em{font-style:normal;color:var(--red)}
 <section class="sec alt" id="results">
   <div class="wrap">
     <div class="center"><span class="k rv">Real results</span><h2 class="rv d1">Guys I've <em>coached</em></h2></div>
-    <div class="results">
+    <div class="results" id="resGrid">
       <article class="rcard rv"><div class="ph"><img src="/img/lp/robert-b.jpg" alt="Robert before"><img src="/img/lp/robert-a.jpg" alt="Robert after"><span class="a">BEFORE</span><span class="b">AFTER</span></div>
         <div class="tx"><h3>Robert</h3><div class="res">−30+ lbs in 3 months</div><p>Robert didn't need another product. He needed a simple plan he could stick to and someone checking in every week.</p></div></article>
       <article class="rcard rv d1"><div class="ph"><img src="/img/lp/gerardo-b.jpg" alt="Gerardo before"><img src="/img/lp/gerardo-a.jpg" alt="Gerardo after"><span class="a">BEFORE</span><span class="b">AFTER</span></div>
@@ -583,11 +583,21 @@ const REGULAR_PLAN   = "3 payments of $750";
   var $ = function(id){return document.getElementById(id);};
   // keep the video source on every apply / app link
   try{
-    var q=new URLSearchParams(location.search), src=q.get("src")||q.get("utm_source");
-    if(src) localStorage.setItem("sps_src",src);
-    src = src || localStorage.getItem("sps_src");
-    document.querySelectorAll("[data-apply]").forEach(function(a){var u=new URL(APPLY_URL,location.origin); if(src)u.searchParams.set("src",src.slice(0,80)); a.setAttribute("href",u.pathname+u.search);});
+    var q=new URLSearchParams(location.search), src=q.get("src")||q.get("utm_source"), prev=localStorage.getItem("sps_src");
+    var generic=/^(email|stack-score|channel|share|apply-not-ready|direct)$/i;
+    if(src && !(generic.test(src) && prev && !generic.test(prev))) localStorage.setItem("sps_src",src);
+    src = localStorage.getItem("sps_src") || src;
+    var g0=q.get("goal"); document.querySelectorAll("[data-apply]").forEach(function(a){var u=new URL(APPLY_URL,location.origin); if(src)u.searchParams.set("src",src.slice(0,80)); if(/^(fat|cut|muscle|recomp)$/.test(g0||""))u.searchParams.set("goal",g0); a.setAttribute("href",u.pathname+u.search);});
     if(src) document.querySelectorAll("[data-go]").forEach(function(a){var u=new URL(a.getAttribute("href"),location.origin);u.searchParams.set("src",src.slice(0,80));a.setAttribute("href",u.pathname+u.search);});
+  }catch(e){}
+  // match the hero to the goal they picked in the Stack Score (?goal=) and the video they came from
+  try{
+    var qq=new URLSearchParams(location.search), goal=qq.get("goal"), vsrc=(src||"")+"";
+    var nat=/steroid|gen-z|sarm|peptide|enhanced|natty|natural/i.test(vsrc);
+    var H={cut:"Lose the last 10 lbs and see your abs in 12 weeks.",muscle:"Build real muscle in 12 weeks. Naturally.",recomp:"Build muscle and lose fat in 12 weeks. Naturally."};
+    if(H[goal]) $("heroH").innerHTML=H[goal]+' <em>Or I coach you free until you do.</em>';
+    if(nat) $("heroSub").textContent="No gear needed. Your plan in 48 hours, built around foods you already eat and the days you can train. A Sunday check-in I read myself, and you can text me anytime.";
+    if(goal==="muscle"||goal==="recomp"){ var rs=$("resGrid"), cards=rs.querySelectorAll(".rcard"); if(cards[2]) rs.insertBefore(cards[2],cards[0]); }
   }catch(e){}
   // price + founding copy
   var plan = FOUNDING ? FOUNDING_PLAN : REGULAR_PLAN, price = FOUNDING ? FOUNDING_PRICE : REGULAR_PRICE;

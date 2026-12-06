@@ -387,6 +387,31 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .coachcard .cc-t p{font-size:14px;line-height:1.5;color:var(--ink2,#3b4566);margin:0}
 @media (max-width:640px){.coachcard{grid-template-columns:52px 1fr;align-items:start;gap:14px;padding:18px}.coachcard img{width:52px;height:52px;border-width:2px}.coachcard .cc-t b{font-size:17px}.coachcard .btn{grid-column:1 / -1;width:100%;text-align:center}}
 .coach a{color:var(--ink);font-weight:800}
+.coach2{position:relative;background:#fff;border:1.5px solid var(--line2,#d9dde7);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:18px;box-shadow:0 14px 36px rgba(16,24,64,.08)}
+.coach2 .c2-top{display:flex;gap:14px;align-items:center}
+.coach2 .c2-top img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid var(--red);flex:none}
+.coach2 .c2-k{display:block;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.coach2 .c2-who{font-size:16px;color:var(--ink)}
+.coach2 h2{font-size:clamp(23px,5.4vw,30px);line-height:1.18;letter-spacing:-.4px;margin:0;color:var(--ink);text-wrap:balance}
+.coach2 h2 em{font-style:normal;color:var(--red)}
+.coach2 .c2-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.coach2 .c2-list li{display:flex;gap:12px;align-items:flex-start}
+.coach2 .c2-list li>span{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.coach2 .c2-list b{display:block;font-size:15.5px;color:var(--ink);line-height:1.35}
+.coach2 .c2-list small{display:block;font-size:14px;color:var(--ink2,#3b4566);line-height:1.45;margin-top:2px}
+.coach2 .c2-proof{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;background:#eefaf3;border-radius:12px;padding:12px 14px}
+.coach2 .c2-proof b{font-size:18px;color:#1f9d5f}
+.coach2 .c2-proof span{font-size:13.5px;color:var(--ink2,#3b4566)}
+.coach2 .c2-price{display:flex;flex-direction:column;gap:4px}
+.coach2 .c2-price s{color:var(--mute);font-size:15px}
+.coach2 .c2-price div>b{font-size:28px;color:var(--ink);margin:0 4px}
+.coach2 .c2-price div>span{font-size:14.5px;color:var(--ink2,#3b4566)}
+.coach2 .c2-price p{margin:0;font-size:14px;color:var(--red);font-weight:700}
+.coach2 .c2-btn{width:100%}
+.coach2 .c2-micro{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:13px;color:var(--mute)}
+.coach2 .c2-micro span::before{content:"✓ ";color:#1f9d5f;font-weight:800}
+@media (max-width:640px){.coach2{padding:20px 18px;border-radius:18px}}
+
 .pop{opacity:0;transform:translateY(16px);animation:pop .6s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes pop{to{opacity:1;transform:none}}
 .fade{animation:pop .45s ease both}
@@ -1763,6 +1788,47 @@ function readOn(r){
   return `${train} ${eat} ${verdict}`;
 }
 
+/* ---------- 1:1 coaching offer (goal- and video-matched) ---------- */
+const NATURAL_SRC = /steroid|gen-z|sarm|peptide|enhanced|natty|natural/i;
+const COACH_PROMISE = {
+  fat:   "Lose 10–15 lbs of fat and see your abs in 12 weeks.",
+  cut:   "Lose the last 10 lbs and see your abs in 12 weeks.",
+  muscle:"Build real muscle in 12 weeks. Naturally.",
+  recomp:"Build muscle and lose fat in 12 weeks. Naturally."
+};
+const COACH_PROOF = {
+  fat:   ["−40 lbs","Gerardo, 22, in 4 months"],
+  cut:   ["−11 lbs","Anthony, in his first month"],
+  muscle:["+10 lbs of muscle","James, 24, in 4 months"],
+  recomp:["+10 lbs of muscle","James, 24, in 4 months"]
+};
+function coachHref(goal){
+  const u=new URLSearchParams(); u.set("src",(LEAD_SOURCE&&LEAD_SOURCE!=="direct")?LEAD_SOURCE:"stack-score"); if(goal) u.set("goal",goal); u.set("from","score");
+  return "/?"+u.toString();
+}
+function coachOffer(r){
+  const goal=state.a.goal||"fat", nat=NATURAL_SRC.test(String(LEAD_SOURCE));
+  const promise=COACH_PROMISE[goal]||COACH_PROMISE.fat, proof=COACH_PROOF[goal]||COACH_PROOF.fat;
+  const hi=state.name?esc(state.name)+", want":"Want";
+  return `<section class="coach2 pop" aria-label="1:1 coaching with Boon">
+    <div class="c2-top">
+      <img src="/boon.jpg" alt="Boon Fay" width="56" height="56">
+      <div><span class="c2-k">${nat?"No gear. Just a plan that works.":"1:1 coaching · application only"}</span>
+      <b class="c2-who">${hi} me to get you there myself?</b></div>
+    </div>
+    <h2>${esc(promise)} <em>Or I coach you free until you do.</em></h2>
+    <ul class="c2-list">
+      <li><span>1</span><div><b>Week 1, we fix your #1 tweak together</b><small>${esc(r.top.t)}</small></div></li>
+      <li><span>2</span><div><b>Your full plan in 48 hours</b><small>Built around the foods you eat, the days you train and your gym</small></div></li>
+      <li><span>3</span><div><b>I read your check-in every Sunday and adjust it myself</b><small>And you can text me anytime. You're never guessing again</small></div></li>
+    </ul>
+    <div class="c2-proof"><b>${esc(proof[0])}</b><span>${esc(proof[1])} · results vary</span></div>
+    <div class="c2-price"><div><s>$2,760 value</s> <b>$997</b> <span>or 2 payments of $550</span></div>${FOUNDING_LINE?`<p>Founding price for the first 3 guys only. Then it goes to $2,000.</p>`:""}</div>
+    <a class="btn c2-btn" href="${coachHref(goal)}">See if I qualify <b aria-hidden="true">→</b></a>
+    <div class="c2-micro"><span>2-minute application</span><span>No sales call</span><span>No payment now</span></div>
+  </section>`;
+}
+
 function renderResults(){
   const r=state.result||computeResult();
   const g=GOALS.find(x=>x.v===state.a.goal);
@@ -1847,15 +1913,7 @@ function renderResults(){
       </div>
     </section>
 
-    <div class="coachcard pop">
-      <img src="/boon.jpg" alt="Boon Fay" width="64" height="64">
-      <div class="cc-t">
-        <span class="eyebrow">Want me to do it with you?</span>
-        <b>1:1 coaching with me. Abs in 12 weeks, or I coach you free until you do.</b>
-        <p>I audit your stack, build your plan around your food and your week, and review your check-in every Sunday.${FOUNDING_LINE}</p>
-      </div>
-      <a class="btn ghost" href="${COACH_URL}">See if you qualify →</a>
-    </div>
+    ${coachOffer(r)}
 
     <div class="rfoot">
       <div class="share">

@@ -103,10 +103,12 @@ const BTL_URL     = "https://boonfay.com/beyond-the-label";         // <-- your 
 const PHOTO_URL   = "/boon.jpg";                          // your headshot
 /* ========================= */
 
+const GOAL = (()=>{ try{ return new URLSearchParams(location.search).get("goal")||""; }catch(e){ return ""; } })();
+const APPLY_PROMISE = ({cut:"Lose the last 10 lbs and finally see your abs in 12 weeks",muscle:"Build real muscle in 12 weeks, naturally",recomp:"Build muscle and lose fat in 12 weeks, naturally"})[GOAL] || "Lose 10–15 lbs of fat and finally see your abs in 12 weeks";
 const STEPS = [
   {id:"contact", type:"contact", q:"First, where can I reach you?"},
   {id:"stats", type:"stats", q:"Your age, height and current weight"},
-  {id:"goal_12_weeks", type:"text", q:"What do you want your body to look like in 12 weeks?", ph:"e.g. Lose my gut, see my top abs, fit into my old jeans"},
+  {id:"goal_12_weeks", type:"text", q:"What do you want your body to look like in 12 weeks?", ph:(GOAL==="muscle"||GOAL==="recomp")?"e.g. Put on 10 lbs of muscle, fill out my shirts, finally look like I lift":"e.g. Lose my gut, see my top abs, fit into my old jeans"},
   {id:"monthly_spend", type:"one", q:"How much do you spend on your body each month?", sub:"Supplements, gym, trainers, programs. All of it.", opts:["Under $50","$50–$100","$100–$200","$200+"]},
   {id:"train_days", type:"one", q:"How many days a week do you train right now?", opts:["0","1–2","3–4","5+"]},
   {id:"start_timing", type:"one", q:"How soon do you want to start?", opts:["This week","Within 2 weeks","Within a month","Just looking"]},
@@ -116,7 +118,8 @@ const STEPS = [
 const A = {name:"",email:"",phone:"",age:"",height:"",current_weight:"",tried:new Set(),medicalYes:null,medicalText:""};
 let step = 0;
 /* Lead source: ?src=video-name (or utm_source) from a video link, remembered for this visitor */
-const LEAD_SOURCE = (()=>{ let v=""; try{ const q=new URLSearchParams(location.search); v=q.get("src")||q.get("utm_source")||""; if(v) localStorage.setItem("sps_src",v); else v=localStorage.getItem("sps_src")||""; }catch(e){} if(!v){ try{ v=document.referrer?new URL(document.referrer).hostname:""; }catch(e){} } return (v||"direct").slice(0,80); })();
+const GENERIC_SRC=/^(email|stack-score|channel|share|apply-not-ready|direct)$/i;
+const LEAD_SOURCE = (()=>{ let v=""; try{ const q=new URLSearchParams(location.search), prev=localStorage.getItem("sps_src")||""; v=q.get("src")||q.get("utm_source")||""; if(v && GENERIC_SRC.test(v) && prev && !GENERIC_SRC.test(prev)) v=prev; if(v) localStorage.setItem("sps_src",v); else v=prev; }catch(e){} if(!v){ try{ v=document.referrer?new URL(document.referrer).hostname:""; }catch(e){} } return (v||"direct").slice(0,80); })();
 /* Prefill from the reminder email link: /apply?name=...&email=... */
 (()=>{ try{ const q=new URLSearchParams(location.search); const n=q.get("name"), m=q.get("email"); if(n&&!/[{}]/.test(n)) A.name=n; if(m&&!/[{}]/.test(m)) A.email=m; if(A.name||A.email) step=1; }catch(e){}
   /* Took the Stack Score on this browser: their name and email are already known */
@@ -125,7 +128,7 @@ let startedSent = false;
 async function startedToKit(){
   if(startedSent) return; startedSent=true;
   try{ await fetch(`https://api.convertkit.com/v3/tags/${KIT_STARTED_TAG}/subscribe`,{method:"POST",headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({api_key:KIT_API_KEY,email:A.email,first_name:A.name,fields:{lead_source:LEAD_SOURCE}})}); }catch(e){}
+    body:JSON.stringify({api_key:KIT_API_KEY,email:A.email,first_name:A.name,fields:(GENERIC_SRC.test(LEAD_SOURCE)?{}:{lead_source:LEAD_SOURCE})})}); }catch(e){}
 }
 const app = document.getElementById("app");
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -153,7 +156,7 @@ function renderIntro(){
   app.innerHTML=`
   <section class="screen stack" style="margin-top:40px;gap:22px">
     <h1>Apply for the <em>Six-Pack Stack</em></h1>
-    <p style="font-size:20px;font-weight:600">Lose 10–15 lbs of fat and finally see your abs in 12 weeks, or I coach you for free until you do.</p>
+    <p style="font-size:20px;font-weight:600">${esc(APPLY_PROMISE)}, or I coach you for free until you do.</p>
     <div class="me">${PHOTO_URL?`<img src="${PHOTO_URL}" alt="Boon Fay">`:`<div></div>`}<p class="soft small"><b style="color:#1b2440">I read every application myself.</b> Answer honestly. The more you tell me, the better I can tell you exactly what I'd change.</p></div>
     <p style="font-weight:800">Here's what happens next:</p>
     <ol class="next">
@@ -259,7 +262,7 @@ function renderMedical(S,i){
 async function sendToKit(){
   const fields={age:A.age,height:A.height,current_weight:A.current_weight,goal_12_weeks:A.goal_12_weeks||"",
     monthly_spend:A.monthly_spend||"",train_days:A.train_days||"",start_timing:A.start_timing||"",ready_to_invest:A.ready_to_invest||"",
-    medical:A.medicalYes?("Yes: "+A.medicalText):"No",lead_source:LEAD_SOURCE};
+    medical:A.medicalYes?("Yes: "+A.medicalText):"No"}; if(!GENERIC_SRC.test(LEAD_SOURCE)) fields.lead_source=LEAD_SOURCE;
   try{
     const r=await fetch(`https://api.convertkit.com/v3/forms/${KIT_FORM_ID}/subscribe`,{method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({api_key:KIT_API_KEY,email:A.email,first_name:A.name,fields})});

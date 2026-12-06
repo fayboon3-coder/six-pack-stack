@@ -15,7 +15,9 @@
   function src() {
     var v = "";
     try { var q = new URLSearchParams(location.search); v = q.get("src") || q.get("utm_source") || ""; } catch (e) {}
-    if (v) store("sps_src", v.slice(0, 80)); else v = store("sps_src") || "";
+    var prev = store("sps_src") || "", generic = /^(email|stack-score|channel|share|apply-not-ready|direct)$/i;
+    if (v && generic.test(v) && prev && !generic.test(prev)) v = prev; // a video source beats email / internal links
+    if (v) store("sps_src", v.slice(0, 80)); else v = prev;
     return (v || "direct").slice(0, 80);
   }
   // Boon's own devices: open any page once with ?internal=1 and that browser stops being
