@@ -656,6 +656,22 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .dock-in b{font-size:15px}
 }
 
+
+/* A/B "ss_hero" b: goal picker on the first screen */
+.hgoal{display:flex;flex-direction:column;gap:12px;width:100%}
+.hg-k{margin:0;font-weight:800;font-size:16px;color:var(--ink)}
+.hg-k span{font-weight:600;color:var(--mute)}
+.hg-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hg{appearance:none;cursor:pointer;font:inherit;text-align:left;display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line2);border-radius:14px;padding:12px;min-height:64px;color:var(--ink);transition:border-color .15s,transform .15s,background .15s;box-shadow:0 6px 16px rgba(20,28,51,.06)}
+.hg:hover{border-color:var(--ink)}
+.hg:active,.hg[aria-pressed="true"]{transform:scale(.98);border-color:var(--ink);background:#f3f5fa}
+.hg .oico{flex:none}
+.hg-t{display:flex;flex-direction:column;min-width:0}
+.hg-t b{font-size:15.5px;line-height:1.2}
+.hg-t small{font-size:12.5px;color:var(--mute);font-weight:600;line-height:1.3;margin-top:2px}
+.hgoal .micro{justify-content:flex-start}
+@media (max-width:900px){.hg-k{text-align:center}.hgoal .micro{justify-content:center}}
+@media (max-width:360px){.hg-opts{grid-template-columns:1fr}}
 /* phones: headline, one line, then the button on the first screen; the graphic comes after */
 @media (max-width:900px){
   .hero .in{display:flex;flex-direction:column;align-items:stretch;padding-top:36px}
@@ -1154,6 +1170,14 @@ const VIDEOS = {
   ozempic:{t:"Ozempic", pid:"berberine"}
 };
 const VIDEO = VIDEOS[String(LEAD_SOURCE).toLowerCase()] || null;
+/* A/B test "ss_hero" (Dec 2026): a = button to start, b = the goal question right on the first screen (first tap starts). */
+const HERO_AB = window.spsAB ? spsAB("ss_hero", ["a","b"]) : "a";
+const HERO_GOALS = {fat:["Lose fat","20+ lbs to lose"], cut:["Show my abs","The last 10 lbs"], muscle:["Build muscle","Bigger and stronger"], recomp:["Both","Muscle and lose fat"]};
+function heroGoals(){
+  return `<div class="hgoal"><p class="hg-k">Tap your goal to start</p>
+    <div class="hg-opts">${GOALS.map(g=>`<button type="button" class="hg" data-goal="${g.v}"><span class="oico">${ico(g.i)}</span><span class="hg-t"><b>${esc(HERO_GOALS[g.v][0])}</b><small>${esc(HERO_GOALS[g.v][1])}</small></span></button>`).join("")}</div>
+    <div class="micro"><span>Free</span><span>60 seconds, just taps</span><span>Instant results</span></div></div>`;
+}
 
 /* ---------- Kit ---------- */
 function reportText(r){
@@ -1398,7 +1422,7 @@ function renderStart(){
         :`<span class="eyebrow">Free 60-second audit</span>
         <h1>What's your <em>Stack Score?</em></h1>
         <p class="sub">Tell me <b>how you lift, how you eat and what you take.</b> I'll show you exactly what to tweak to hit your goal.</p>`}
-        ${cta(VIDEO&&VIDEO.cta?VIDEO.cta:"Get my Stack Score →")}
+        ${HERO_AB==="b"?heroGoals():cta(VIDEO&&VIDEO.cta?VIDEO.cta:"Get my Stack Score →")}
         <div class="built"><img src="/boon.jpg" alt="Boon Fay" width="44" height="44"><div><b>Built by Boon Fay</b><span>225 → 175 lbs. No sponsors, no affiliate links.</span></div></div>
       </div>
       <div class="stage">${livePanel()}</div>
@@ -1468,6 +1492,7 @@ function renderStart(){
     </div>
   </section>`;
   app.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>{window.spsTrack&&spsTrack("ss_start",{from:"button"});go(1);});
+  app.querySelectorAll("[data-goal]").forEach(b=>b.onclick=()=>{ state.a.goal=b.dataset.goal; b.setAttribute("aria-pressed","true"); window.spsTrack&&spsTrack("ss_start",{from:"hero-goal"}); window.spsTrack&&spsTrack("ss_step",{n:1},true); setTimeout(()=>go(2),160); });
   window.spsTrack&&spsTrack("ss_visit",{},true);
   wireLive();
   try{
