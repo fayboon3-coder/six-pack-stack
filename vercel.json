@@ -20,6 +20,11 @@
   ],
   "redirects": [
     {
+      "source": "/ig",
+      "destination": "/stack-score?src=ig",
+      "permanent": false
+    },
+    {
       "source": "/:path*",
       "has": [
         {
