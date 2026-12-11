@@ -169,6 +169,21 @@
       "source": "/my-story",
       "destination": "/stack-score?src=my-story",
       "permanent": false
+    },
+    {
+      "source": "/tt",
+      "destination": "/stack-score?src=tt",
+      "permanent": false
+    },
+    {
+      "source": "/fb",
+      "destination": "/stack-score?src=fb",
+      "permanent": false
+    },
+    {
+      "source": "/yts",
+      "destination": "/stack-score?src=yts",
+      "permanent": false
     }
   ]
 }
