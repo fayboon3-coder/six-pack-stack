@@ -184,6 +184,16 @@
       "source": "/yts",
       "destination": "/stack-score?src=yts",
       "permanent": false
+    },
+    {
+      "source": "/audit",
+      "destination": "/stack-score?src=ig-dm",
+      "permanent": false
+    },
+    {
+      "source": "/fbaudit",
+      "destination": "/stack-score?src=fb-dm",
+      "permanent": false
     }
   ]
 }
