@@ -1160,6 +1160,8 @@ const LEAD_SOURCE = (()=>{ let v=""; try{ const q=new URLSearchParams(location.s
 PLAN_URL += "&src=" + encodeURIComponent(LEAD_SOURCE);  // keep the video credit all the way into the app
 
 /* ---------- the video they came from: matched headline + that product first in the list ---------- */
+/* Short-form clips and the auto-DM all promise "your score": the landing page says the same. */
+const SHORT_FORM = {t:"short-form", h:"What's <em>actually</em> holding your physique back?", eb:"Your free score · 60 seconds", sub:"Score your <b>training, diet and supplements</b> out of 100 and see exactly what to fix first.", cta:"Get my score →", gate:"Your score is ready."};
 const VIDEOS = {
   bang:{t:"Bang", pid:"caffeine_pills"},
   prime:{t:"Prime", pid:"prime"},
@@ -1167,7 +1169,13 @@ const VIDEOS = {
   steroids:{t:"steroids", pid:"sarms", h:"Think you've hit your <em>natural limit?</em> You probably haven't.", eb:"From the steroids video · free 60-second audit", sub:"Get your <b>training, diet and supplements</b> audited in 60 seconds. See exactly what's holding you back.", cta:"Find out what's holding me back →", gate:"Your natural-potential audit is ready."},
   "investigating-gen-z":{t:"Gen Z's steroid epidemic", pid:"sarms", h:"Think you've hit your <em>natural limit?</em> You probably haven't.", eb:"From the Gen Z steroids video · free 60-second audit", sub:"Get your <b>training, diet and supplements</b> audited in 60 seconds. See exactly what's holding you back.", cta:"Find out what's holding me back →", gate:"Your natural-potential audit is ready."},
   ag1:{t:"AG1", pid:"greens_powders"},
-  ozempic:{t:"Ozempic", pid:"berberine"}
+  ozempic:{t:"Ozempic", pid:"berberine"},
+  "ig":SHORT_FORM,
+  "ig-dm":SHORT_FORM,
+  "tt":SHORT_FORM,
+  "fb":SHORT_FORM,
+  "fb-dm":SHORT_FORM,
+  "yts":SHORT_FORM
 };
 const VIDEO = VIDEOS[String(LEAD_SOURCE).toLowerCase()] || null;
 /* A/B test "ss_hero" (Dec 2026): a = button to start, b = the goal question right on the first screen (first tap starts). */
