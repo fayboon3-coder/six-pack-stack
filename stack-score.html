@@ -960,6 +960,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .tz-num b{font-size:30px}
   .tz-bars li{grid-template-columns:104px 1fr 24px 14px;gap:8px;font-size:12.5px}
 }
+.inbox-note{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:13.5px;line-height:1.45;opacity:.85}.inbox-note svg{flex:0 0 auto;width:16px;height:16px;margin-top:2px}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -1888,6 +1889,7 @@ function renderResults(){
             <span class="rband b-${r.tone}">${esc(r.band)}</span>
             <h1>${state.name?esc(state.name)+", your":"Your"} Stack Score is <em>${r.score}</em>.</h1>
             <p>${esc(readOn(r))}</p>
+            ${state.email?`<p class="inbox-note">${ico("mail")}<span>A copy is in your inbox. Not there? Check <b>Promotions</b> and drag it to <b>Primary</b>, so the rest of my emails reach you.</span></p>`:""}
           </div>
         </div>
         <div class="rh-areas">${r.areas.map(A=>`<a href="#a-${A.key}" class="rha"><span class="rha-i">${ico(AREA_ICON[A.key])}</span><span class="rha-t">${esc(A.name)}</span><b class="t-${tone(A.score)}">${A.score}</b></a>`).join("")}</div>
