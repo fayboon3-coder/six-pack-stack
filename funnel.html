@@ -26,7 +26,7 @@ p{margin:0}
 .seg button{appearance:none;border:0;background:transparent;font:inherit;font-weight:800;font-size:13px;color:var(--mute);padding:8px 12px;border-radius:9px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:18px}
-.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.kpis{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 .kpi{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .kpi span{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
 .kpi b{font-size:26px;font-weight:900;letter-spacing:-.02em}
@@ -94,7 +94,7 @@ input{font:inherit;font-size:15px;padding:11px 12px;border:1.5px solid #d7dbe6;b
       </div>
       <div class="kpis" id="kpis"></div>
       <div class="card" style="padding:0"><div class="tbl"><table>
-        <thead><tr><th>Video / source</th><th>Stack Score visits</th><th>Played preview</th><th>Started</th><th>Finished (leads)</th><th>Tapped free plan</th><th>App quiz done</th><th>Paid</th><th>Coaching page</th><th>Applied</th></tr></thead>
+        <thead><tr><th>Video / source</th><th>Stack Score visits</th><th>Played preview</th><th>Started</th><th>Finished (leads)</th><th>Tapped free plan</th><th>App quiz done</th><th>Started trial</th><th>Coaching page</th><th>Applied</th></tr></thead>
         <tbody id="rows"></tbody><tfoot id="foot"></tfoot></table></div></div>
       <div class="grid2">
         <div class="card"><h2 id="fTitle">All sources</h2><p class="muted" style="font-size:13px">Step by step. The red bar is the biggest drop-off.</p><div class="steps" id="steps"></div></div>
@@ -114,8 +114,8 @@ input{font:inherit;font-size:15px;padding:11px 12px;border:1.5px solid #d7dbe6;b
 const SUPABASE_URL="https://ejcditarwgsqasecuqmx.supabase.co", SUPABASE_KEY="sb_publishable_7-MLNhS_mB4odxRMlNo4CA_99Dn50vk";
 const SITE="https://boonfay.com";
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const COLS=[["ss_visit","Visits"],["ss_preview_tap","Played"],["ss_start","Started"],["ss_done","Leads"],["ss_plan_tap","Plan taps"],["quiz_done","App quiz"],["purchase_done","Paid"],["coach","Coaching page"],["apply_done","Applied"]];
-const STEPS=[["ss_visit","Stack Score visits"],["ss_start","Started the quiz"],["ss_done","Finished (lead)"],["ss_plan_tap","Tapped free plan"],["quiz_done","Finished app quiz"],["purchase_done","Paid for the app"]];
+const COLS=[["ss_visit","Visits"],["ss_preview_tap","Played"],["ss_start","Started"],["ss_done","Leads"],["ss_plan_tap","Plan taps"],["quiz_done","App quiz"],["purchase_done","Trials"],["coach","Coaching page"],["apply_done","Applied"]];
+const STEPS=[["ss_visit","Stack Score visits"],["ss_start","Started the quiz"],["ss_done","Finished (lead)"],["ss_plan_tap","Tapped free plan"],["quiz_done","Finished app quiz"],["purchase_done","Started app trial"]];
 const DEFAULT_VIDEOS=["electrolytes","bang","prime"];
 let days=30, data=[], selected=null;
 const $=id=>document.getElementById(id);
@@ -142,7 +142,7 @@ function pivot(rows){
 function total(list){ const t={src:"All sources"}; COLS.forEach(([k])=>t[k]=list.reduce((s,o)=>s+(o[k]||0),0)); return t; }
 function render(){
   const list=pivot(data), t=total(list);
-  $("kpis").innerHTML=[["Visits",t.ss_visit,""],["Leads",t.ss_done,pct(t.ss_done,t.ss_visit)+" of visits"],["Plan taps",t.ss_plan_tap,pct(t.ss_plan_tap,t.ss_done)+" of leads"],["App quiz done",t.quiz_done,""],["Paid",t.purchase_done,pct(t.purchase_done,t.ss_done)+" of leads"],["Applied",t.apply_done,pct(t.apply_done,t.ss_done)+" of leads"]]
+  $("kpis").innerHTML=[["Visits",t.ss_visit,""],["Leads",t.ss_done,pct(t.ss_done,t.ss_visit)+" of visits"],["Plan taps",t.ss_plan_tap,pct(t.ss_plan_tap,t.ss_done)+" of leads"],["App quiz done",t.quiz_done,""],["Trials started",t.purchase_done,pct(t.purchase_done,t.ss_done)+" of leads"],["Paying (new)",bo?((bo.conversions||0)+(bo.paid_direct||0)):"…",bo?`${fmt(bo.trials_live||0)} trials live now`:""],["Applied",t.apply_done,pct(t.apply_done,t.ss_done)+" of leads"]]
     .map(([l,v,e])=>`<div class="kpi"><span>${l}</span><b>${fmt(v)}</b><em>${e||"&nbsp;"}</em></div>`).join("");
   const row=o=>`<tr data-src="${esc(o.src)}" class="${selected===o.src?"sel":""}"><td><b>${esc(titleOf(o.src))}</b>${titleOf(o.src)!==o.src?`<small>${esc(o.src)}</small>`:""}</td>
     <td>${fmt(o.ss_visit)}</td><td>${fmt(o.ss_preview_tap)}${pct(o.ss_preview_tap,o.ss_visit)}</td><td>${fmt(o.ss_start)}${pct(o.ss_start,o.ss_visit)}</td>
@@ -158,7 +158,9 @@ function render(){
   $("steps").innerHTML=STEPS.map(([k,l],i)=>{ const v=o[k]||0, prev=i?o[STEPS[i-1][0]]||0:0; return `<div class="st ${i===worst?"hot":""}"><span>${l}</span><i><u style="width:${v/top*100}%"></u></i><b>${fmt(v)}</b><em>${i&&prev?Math.round(v/prev*100)+"%":""}</em></div>`; }).join("");
   $("sub").textContent=`Last ${days>=365?"year":days+" days"} · credited to the first link each person used · updated ${new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})}`;
 }
+let bo=null;
 async function load(){
+  sb.rpc("back_office",{p_days:days}).then(({data:b})=>{ bo=b||null; if(data) render(); });
   const {data:rows,error}=await sb.rpc("funnel_by_source",{p_days:days});
   if(error){ $("rows").innerHTML=`<tr><td colspan="10" class="empty">${/coach only/.test(error.message)?"This account isn't set as the coach account.":/function|does not exist|schema cache/.test(error.message)?"The tracking setup hasn't been run in Supabase yet (supabase/008_funnel_by_source.sql).":esc(error.message)}</td></tr>`; return; }
   data=rows||[]; render(); loadPaywall();
