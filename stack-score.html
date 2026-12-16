@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Stack Score</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="The free 60-second audit of how you lift, how you eat and what you take, with exactly what to tweak to hit your goal. By Boon Fay.">
+<meta name="description" content="Find out when you will see your abs, and get your free Week 1 plan: calories, workouts and a day of eating built around you. 60 seconds. By Boon Fay.">
 <meta name="theme-color" content="#ffffff">
-<meta property="og:title" content="Know exactly what to eat, how to train and what to stop buying">
-<meta property="og:description" content="Free 60-second audit of your training, eating and supplements, with exactly what to tweak to hit your goal.">
+<meta property="og:title" content="When will you see your abs? Find out in 60 seconds.">
+<meta property="og:description" content="Your abs date and your free Week 1 plan, built from your answers in 60 seconds.">
 <meta property="og:image" content="https://boonfay.com/og-coaching.jpg">
 <link rel="icon" href="/logo-b.png">
 <script src="/t.js"></script>
@@ -1415,6 +1415,23 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .gx-score{top:40px;left:-6px}
   .report.dv{padding-bottom:90px}
 }
+
+/* abs date */
+.mab{gap:12px}
+.mab-d small{display:block;font-size:12px;color:var(--mute);font-weight:700}
+.mab-d b{display:block;font-size:40px;font-weight:900;letter-spacing:-.03em;line-height:1.05;margin-top:2px}
+.mab-d span{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-top:2px}
+.mab-w{display:flex;gap:3px}
+.mab-w i{flex:1;height:10px;border-radius:3px;background:#e9ecf3}
+.mab-w i.on{background:var(--red)}
+.mab-w i:last-child{background:var(--green)}
+.mab-f{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute);font-weight:700}
+.dv-absc{border-left:4px solid var(--green)}
+.dv-absd{display:flex;align-items:baseline;gap:8px}
+.dv-absd b{font-size:44px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.dv-absd small{font-size:16px;color:var(--mute);font-weight:700}
+.dv-hd h1 em{font-style:normal;color:var(--red)}
+.dv-tabs.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -1611,7 +1628,7 @@ function weekPlan(a){
 function planFor(a,g){
   const w=Number(a.weight)||0;
   const act={"0–1":13.5,"2–3":14.5,"4–6":15.5}[a.days]||14.5;
-  const adj={fat:-500,cut:-300,muscle:250,recomp:-200}[g]||0;
+  const adj={fat:-500,cut:-400,muscle:250,recomp:-300}[g]||0;
   const kcal=w?Math.max(1500,r50(w*act+adj)):0;
   const pPer={fat:.8,cut:1,muscle:.9,recomp:1}[g]||.9;
   const protein=w?Math.min(240,r5(w*pPer)):0;
@@ -1626,6 +1643,15 @@ function planFor(a,g){
   return {w,kcal,protein,meals,week:weekPlan(a),takeout:"Chipotle bowl: double chicken, rice, black beans, fajita veggies, salsa. About 60 g protein, 800 calories."};
 }
 
+/* Your abs date: an honest estimate from the goal (and the deficit in planFor). Muscle goals get a goal date instead. */
+const ABS_PACE={fat:{lbs:20,rate:1},cut:{lbs:10,rate:.85},recomp:{lbs:10,rate:.6}};
+const fmtD=(d,y)=>d.toLocaleDateString("en-US",y?{month:"long",day:"numeric",year:"numeric"}:{month:"short",day:"numeric"});
+function absPlan(g){
+  g=g||"cut"; const d=new Date();
+  if(g==="muscle"){ const wk=12; d.setDate(d.getDate()+wk*7); return {muscle:true,wk,gain:6,date:d,short:fmtD(d),long:fmtD(d,1),word:"goal date",what:"about 6 lbs of size"}; }
+  const x=ABS_PACE[g]||ABS_PACE.cut, wk=Math.ceil(x.lbs/x.rate); d.setDate(d.getDate()+wk*7);
+  return {muscle:false,wk,lbs:x.lbs,rate:x.rate,date:d,short:fmtD(d),long:fmtD(d,1),word:"abs date",what:`${x.lbs} lbs of fat`};
+}
 function overall(l,e,s,g){ const w=(g==="muscle")?{l:.45,e:.35,s:.20}:{l:.35,e:.45,s:.20}; return clamp(l*w.l+e*w.e+s*w.s,10,98); }
 function computeResult(){
   const a=state.a, g=a.goal||"cut";
@@ -1645,7 +1671,7 @@ function computeResult(){
   if(score<50){band="Leaking";bandText=`A few big things are standing between you and your goal. The good news: they're all fixable.`;}
   else if(score<75){band="Close, but leaking";bandText=`You've got a decent foundation. A few tweaks are all that's standing between you and your goal.`;}
   else {band="Dialed in";bandText=`Your basics are solid. What's left is the last 10%, and that's where a plan built for you makes the difference.`;}
-  return {score,band,tone:tone(score),bandText,areas,L,E,S,weakest,top,pot1,potAll,goal:g,plan:planFor(a,g)};
+  return {score,band,tone:tone(score),bandText,areas,L,E,S,weakest,top,pot1,potAll,goal:g,plan:planFor(a,g),abs:absPlan(g)};
 }
 
 /* ---------- lead source: ?src=video-name from a video link, remembered for this visitor ---------- */
@@ -1654,13 +1680,13 @@ PLAN_URL += "&src=" + encodeURIComponent(LEAD_SOURCE);  // keep the video credit
 
 /* ---------- the video they came from: matched headline + that product first in the list ---------- */
 /* Short-form clips and the auto-DM all promise "your score": the landing page says the same. */
-const SHORT_FORM = {t:"short-form", h:"What's <em>actually</em> holding your physique back?", eb:"Your free score · 60 seconds", sub:"Score your <b>training, diet and supplements</b> out of 100 and see exactly what to fix first.", cta:"Get my score →", gate:"Your score is ready."};
+const SHORT_FORM = {t:"short-form", h:"When will you see your <em>abs?</em> Find out in 60 seconds.", eb:"Free · 60 seconds · No card", sub:"Get your abs date and your free Week 1 plan: your calories, your workouts and a day of eating built around food you like.", cta:"Get my abs date →", gate:""};
 const VIDEOS = {
   bang:{t:"Bang", pid:"caffeine_pills"},
   prime:{t:"Prime", pid:"prime"},
   electrolytes:{t:"electrolytes", pid:"electrolyte_packets"},
-  steroids:{t:"steroids", pid:"sarms", h:"Think you've hit your <em>natural limit?</em> You probably haven't.", eb:"From the steroids video · free 60-second audit", sub:"Get your <b>training, diet and supplements</b> audited in 60 seconds. See exactly what's holding you back.", cta:"Find out what's holding me back →", gate:"Your natural-potential audit is ready."},
-  "investigating-gen-z":{t:"Gen Z's steroid epidemic", pid:"sarms", h:"Think you've hit your <em>natural limit?</em> You probably haven't.", eb:"From the Gen Z steroids video · free 60-second audit", sub:"Get your <b>training, diet and supplements</b> audited in 60 seconds. See exactly what's holding you back.", cta:"Find out what's holding me back →", gate:"Your natural-potential audit is ready."},
+  steroids:{t:"steroids", pid:"sarms", h:"Think you've hit your <em>natural limit?</em> You probably haven't.", eb:"From the steroids video · free · 60 seconds", sub:"Find out when you'll see your abs naturally, and get your free Week 1 plan: your calories, your workouts and a day of eating.", cta:"Get my natural abs date →", gate:""},
+  "investigating-gen-z":{t:"Gen Z's steroid epidemic", pid:"sarms", h:"Think you've hit your <em>natural limit?</em> You probably haven't.", eb:"From the Gen Z steroids video · free · 60 seconds", sub:"Find out when you'll see your abs naturally, and get your free Week 1 plan: your calories, your workouts and a day of eating.", cta:"Get my natural abs date →", gate:""},
   ag1:{t:"AG1", pid:"greens_powders"},
   ozempic:{t:"Ozempic", pid:"berberine"},
   "ig":SHORT_FORM,
@@ -1675,9 +1701,9 @@ const VIDEO = VIDEOS[String(LEAD_SOURCE).toLowerCase()] || null;
 const HERO_AB = window.spsAB ? spsAB("ss_hero", ["a","b"]) : "a";
 const HERO_GOALS = {fat:["Lose fat","20+ lbs to lose"], cut:["Show my abs","The last 10 lbs"], muscle:["Build muscle","Bigger and stronger"], recomp:["Both","Muscle and lose fat"]};
 function heroGoals(){
-  return `<div class="hgoal"><p class="hg-k">Tap your goal to start</p>
+  return `<div class="hgoal"><p class="hg-k">Tap your goal to get your date</p>
     <div class="hg-opts">${GOALS.map(g=>`<button type="button" class="hg" data-goal="${g.v}"><span class="oico">${ico(g.i)}</span><span class="hg-t"><b>${esc(HERO_GOALS[g.v][0])}</b><small>${esc(HERO_GOALS[g.v][1])}</small></span></button>`).join("")}</div>
-    <div class="micro"><span>Free</span><span>60 seconds, just taps</span><span>Instant results</span></div></div>`;
+    <div class="micro"><span>Free</span><span>60 seconds, just taps</span><span>No card</span></div></div>`;
 }
 
 /* ---------- Kit ---------- */
@@ -1688,7 +1714,8 @@ function reportText(r){
   const P=r.plan, nums=P&&P.kcal?`YOUR NUMBERS: ${P.kcal.toLocaleString("en-US")} calories and ${P.protein} g protein a day.`:"";
   const wk=P?[`YOUR WEEK 1 WORKOUTS (${P.week.name}):`, ...P.week.days.map(([d,n,xs])=>`${d} · ${n}: ${xs.join("; ")}`), P.week.note, "Each week: hit the top of the rep range on every set, then add 5 lbs."].join("\n"):"";
   const day=P?["A DAY OF EATING:", ...P.meals.map(m=>`${m.t} (~${m.p} g protein): ${m.f}`), "Eating out: "+P.takeout].join("\n"):"";
-  return [nums, sec(r.L), sec(r.E)+(r.E.targets?"\nTargets: "+r.E.targets.join(" · "):""), sec(r.S)+(v.length?"\nYour verdicts:\n"+v.join("\n"):""), wk, day].filter(Boolean).join("\n\n");
+  const AB=r.abs?(r.abs.muscle?`YOUR GOAL DATE: ${r.abs.long}. About ${r.abs.wk} weeks to add ${r.abs.what} if you follow the plan.`:`YOUR ABS DATE: ${r.abs.long}. About ${r.abs.wk} weeks to lose ${r.abs.what} at about ${r.abs.rate} lb a week, if you follow the plan.`):"";
+  return [AB, nums, sec(r.L), sec(r.E)+(r.E.targets?"\nTargets: "+r.E.targets.join(" · "):""), sec(r.S)+(v.length?"\nYour verdicts:\n"+v.join("\n"):""), wk, day].filter(Boolean).join("\n\n");
 }
 async function sendToKit(r){
   const g=GOALS.find(x=>x.v===state.a.goal);
@@ -1701,7 +1728,7 @@ async function sendToKit(r){
     ss_calories:state.a.cals||"", ss_protein:state.a.protein||"", ss_eat_out:state.a.out||"", ss_weekend:state.a.weekend||"",
     ss_supps:state.none?"None":([...state.picked].map(id=>PMAP[id]&&PMAP[id].n).filter(Boolean).concat(state.other?[state.other]:[]).join(", ").slice(0,250)||"None"),
     ss_weakest:(r.weakest&&r.weakest.name)||"", ss_tweak:(r.top&&r.top.t)||"",
-    ss_weight:state.a.weight?String(state.a.weight):"", ss_calories_target:r.plan&&r.plan.kcal?String(r.plan.kcal):"", ss_protein_target:r.plan&&r.plan.protein?String(r.plan.protein):""};
+    ss_abs_date:r.abs?r.abs.long:"", ss_abs_weeks:r.abs?String(r.abs.wk):"", ss_weight:state.a.weight?String(state.a.weight):"", ss_calories_target:r.plan&&r.plan.kcal?String(r.plan.kcal):"", ss_protein_target:r.plan&&r.plan.protein?String(r.plan.protein):""};
   try{
     const res = await fetch(`https://api.convertkit.com/v3/forms/${KIT_FORM_ID}/subscribe`,{method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({api_key:KIT_API_KEY,email:state.email,first_name:state.name,fields})});
@@ -1993,7 +2020,7 @@ function demoPhone(){
       <div class="dm-tabs" role="tablist"><button type="button" role="tab" data-tab="workout">Workout</button><button type="button" role="tab" data-tab="meals">Meals</button></div>
       <div class="dm-panel" id="dmPanel"></div>
     </div></div>
-    <div class="fl fl1" aria-hidden="true"><span class="fl-n">63</span><span><b>Stack Score</b><small>Close, but leaking</small></span></div>
+    <div class="fl fl1" aria-hidden="true"><span class="fl-i m">${ico("calendar")}</span><span><b>Abs date: ${absPlan("fat").short}</b><small>If you follow the plan</small></span></div>
     <p class="dm-note">Example plan. Yours is built from your answers.</p>
   </div>`;
 }
@@ -2064,6 +2091,10 @@ function wireDemo(){
   else dm.timer=setTimeout(step,900);
 }
 
+function miniAbs(){
+  const a=absPlan("cut");
+  return `<div class="lmini mab"><div class="mab-d"><small>Your abs date</small><b>${a.short}</b><span>${a.wk} weeks · about ${a.rate} lb a week</span></div><div class="mab-w">${Array.from({length:a.wk},(_,i)=>`<i class="${i<1?"on":""}"></i>`).join("")}</div><div class="mab-f"><span>Week 1 · today</span><span>Abs</span></div></div>`;
+}
 function miniNumbers(){
   return `<div class="lmini mn">${lring(.72,118,11,"2,250","calories")}<div class="mn-r"><div><small>Protein</small><b>150 g</b></div><div><small>Goal</small><b>Lose fat</b></div></div></div>`;
 }
@@ -2080,7 +2111,7 @@ function miniSupps(){
   return `<div class="lmini ms">${V.map(([n,k,t])=>`<div class="vr"><b>${n}</b><span class="vk ${k}">${t}</span></div>`).join("")}<div class="ms-w"><span>Wasted a year</span><b>$1,320</b></div></div>`;
 }
 function miniScore(){
-  const A=[["Lifting",82,"var(--green)"],["Eating",41,"var(--red)"],["Supplements",55,"#e0a526"]];
+  const A=[["Training",82,"var(--green)"],["Eating",41,"var(--red)"],["Habits",55,"#e0a526"]];
   return `<div class="lmini msc"><div class="msc-n"><b>58</b><span>/100</span><small>Close, but leaking</small></div><div class="msc-b">${A.map(([n,v,k])=>`<div><span>${n}</span><i><u style="--w:${v}%;--k:${k}"></u></i><b>${v}</b></div>`).join("")}</div><div class="msc-f"><small>Your #1 fix</small><b>Hit your protein every day</b></div></div>`;
 }
 function appArt(){
@@ -2097,20 +2128,20 @@ function renderStart(){
   const imgs=PAIRS.flatMap(([k,n])=>[`<img src="/img/lp/${k}-b.jpg" alt="" loading="lazy">`,`<img src="/img/lp/${k}-a.jpg" alt="" loading="lazy">`]).join("");
   let back=null; try{ const h=JSON.parse(localStorage.getItem("sps_stackscore")||"null"); if(h&&h.at&&Date.now()-h.at<30*864e5&&h.score!=null) back=h; }catch(x){}
   app.innerHTML = `
-  ${back?`<div class="welcomeback gut"><div class="in"><span>Welcome back${back.name?`, <b>${esc(back.name)}</b>`:""}. Your last Stack Score was <b>${+back.score}</b>.</span><a class="btn sm" href="${PLAN_URL}">Build my free plan →</a></div></div>`:""}
+  ${back?`<div class="welcomeback gut"><div class="in"><span>Welcome back${back.name?`, <b>${esc(back.name)}</b>`:""}. Your last Stack Score was <b>${+back.score}</b>.</span><a class="btn sm" href="${PLAN_URL}">Start my 12-week plan →</a></div></div>`:""}
   <section class="lph">
     <div class="lph-in in gut">
       <div class="lph-text">
         ${VIDEO&&VIDEO.h?`<span class="eyebrow">${esc(VIDEO.eb)}</span>
         <h1>${VIDEO.h}</h1>
         <p class="lsub">${VIDEO.sub}</p>`
-        :VIDEO?`<span class="eyebrow">From the ${esc(VIDEO.t)} video · free</span>
-        <h1>You saw the truth about <em>${esc(VIDEO.t)}</em>. Now get <em>your</em> plan.</h1>
-        <p class="lsub">Tell me how you lift, eat and what you take. Get your score, my verdict on what you take, and your free Week 1 plan.</p>`
-        :`<span class="lpill"><i></i>Free Week 1 plan · 60 seconds · No card</span>
-        <h1>Know exactly what to eat, how to train and <em>what to stop buying.</em></h1>
-        <p class="lsub">Your calories, your meals, your workouts and my verdict on every supplement you take. Built from your answers in 60 seconds. Free.</p>`}
-        ${HERO_AB==="b"?heroGoals():cta(VIDEO&&VIDEO.cta?VIDEO.cta:"Get my free plan →")}
+        :VIDEO?`<span class="eyebrow">From the ${esc(VIDEO.t)} video · free · 60 seconds</span>
+        <h1>When will you see your <em>abs?</em> Find out in 60 seconds.</h1>
+        <p class="lsub">Get your abs date and your free Week 1 plan: your calories, your workouts and a day of eating built around food you like.</p>`
+        :`<span class="lpill"><i></i>Free · 60 seconds · No card</span>
+        <h1>When will you see your <em>abs?</em> Find out in 60 seconds.</h1>
+        <p class="lsub">Get your abs date and your free Week 1 plan: your calories, your workouts and a day of eating built around food you like.</p>`}
+        ${HERO_AB==="b"?heroGoals():cta(VIDEO&&VIDEO.cta?VIDEO.cta:"Get my abs date →")}
         <div class="lby"><img src="/boon.jpg" alt="Boon Fay" width="40" height="40"><span><b>Built by Boon Fay</b> · 225 → 175 lbs</span></div>
       </div>
       <div class="lph-art">${demoPhone()}</div>
@@ -2119,15 +2150,15 @@ function renderStart(){
 
   <section class="lsec">
     <div class="in gut">
-      <div class="lhead reveal"><span class="eyebrow">Your free plan</span><h2>Everything you need for week 1.</h2><p>Built from your answers. On screen in 60 seconds, and in your inbox to keep.</p></div>
+      <div class="lhead reveal"><span class="eyebrow">What you get, free</span><h2>Your date, and the plan to hit it.</h2><p>Built from your answers, not a template. On screen in 60 seconds, and in your inbox to keep.</p></div>
       <div class="bento">
-        <article class="bx reveal"><div class="bx-t"><b>Your exact numbers</b><p>Calories and protein from your weight and your goal.</p></div>${miniNumbers()}</article>
-        <article class="bx reveal"><div class="bx-t"><b>Your Week 1 workouts</b><p>Sets and reps for the days you can train.</p></div>${miniWorkout()}</article>
-        <article class="bx reveal"><div class="bx-t"><b>A day of eating</b><p>Real meals that hit your numbers, eating out included.</p></div>${miniMeals()}</article>
-        <article class="bx reveal"><div class="bx-t"><b>My verdict on what you take</b><p>Keep, drop or swap, and what you're wasting a year.</p></div>${miniSupps()}</article>
-        <article class="bx wide reveal"><div class="bx-t"><b>Your Stack Score and your #1 fix</b><p>A score out of 100 for your lifting, eating and supplements, and the one change worth the most.</p></div>${miniScore()}</article>
+        <article class="bx reveal"><div class="bx-t"><b>Your abs date</b><p>When you'll see your abs if you follow the plan, worked out from your goal.</p></div>${miniAbs()}</article>
+        <article class="bx reveal"><div class="bx-t"><b>Your numbers</b><p>Your daily calories and protein, set from your weight and your goal.</p></div>${miniNumbers()}</article>
+        <article class="bx reveal"><div class="bx-t"><b>Your Week 1 workouts</b><p>Sets and reps for the days you can actually train.</p></div>${miniWorkout()}</article>
+        <article class="bx reveal"><div class="bx-t"><b>Your day of eating</b><p>Food you already like that hits your numbers. Chipotle included.</p></div>${miniMeals()}</article>
+        <article class="bx wide reveal"><div class="bx-t"><b>Your Stack Score and your #1 fix</b><p>How well your training and eating stack up today, out of 100, and the one change that gets you to your date fastest.</p></div>${miniScore()}</article>
       </div>
-      <div class="lcta reveal">${cta("Get my free plan →")}</div>
+      <div class="lcta reveal">${cta("Get my abs date →")}</div>
     </div>
   </section>
 
@@ -2137,7 +2168,7 @@ function renderStart(){
       <ol class="steps3">
         <li class="reveal"><span>1</span><b>Pick your goal</b><p>Lose fat, show your abs, build muscle, or both.</p></li>
         <li class="reveal"><span>2</span><b>Tell me your routine</b><p>How you train, how you eat, what you take. One number: your weight.</p></li>
-        <li class="reveal"><span>3</span><b>Start your plan today</b><p>Your score and Week 1 plan right away, plus a copy by email.</p></li>
+        <li class="reveal"><span>3</span><b>Get your date and start</b><p>Your abs date and Week 1 plan right away, plus a copy by email.</p></li>
       </ol>
     </div>
   </section>
@@ -2153,12 +2184,13 @@ function renderStart(){
     <div class="in gut lapp">
       <div class="reveal">
         <span class="eyebrow">After week 1</span>
-        <h2>Week 1 is free. My app runs all 12.</h2>
-        <p>The Six-Pack Stack app takes your plan and adjusts it every week, so you never have to guess what's next.</p>
+        <h2>Week 1 is free. My app gets you to your date.</h2>
+        <p>Six-Pack Stack is the 12-week plan to see your abs. It adjusts every week to your real progress, so you stay on pace.</p>
         <ul class="lchk">
-          <li>Log workouts with form videos and smart weight targets</li>
-          <li>Scan your food and hit your numbers</li>
-          <li>Your plan adjusts to your progress every week</li>
+          <li>Every workout logged, with a form video and today's target on every lift</li>
+          <li>Snap your food to log it. Calories and protein fill in</li>
+          <li>Your calories re-set to your trend every week, so you never stall</li>
+          <li>Days Stacked, your trend and your date, all in one place</li>
         </ul>
       </div>
       <div class="lapp-art reveal" aria-hidden="true">${appArt()}</div>
@@ -2171,9 +2203,9 @@ function renderStart(){
       <div class="reveal">
         <span class="eyebrow">Meet Boon</span>
         <h2 style="margin-top:10px">I did everything wrong first.</h2>
-        <p>At 225 lbs I trained without a plan, guessed my food and bought every supplement with a good ad.</p>
-        <p>I got to 175 once I fixed the basics and cut the junk. Then I investigated 47 of the most popular fitness products, with no sponsors and no affiliate links.</p>
-        <p>The Stack Score shows you which basics you're missing and gives you the first week of the fix, so you don't waste years like I did.</p>
+        <p>At 225 lbs I trained without a plan, guessed my food and started over every Monday.</p>
+        <p>I got to 175 once I stopped guessing: I ate to my numbers, lifted a little heavier every week and tracked my progress. Boring, and it worked.</p>
+        <p>The Stack Score gives you your date and your first week of that plan, built around your life, so you don't waste years like I did.</p>
       </div>
     </div>
   </section>
@@ -2182,10 +2214,11 @@ function renderStart(){
     <div class="in gut center">
       <span class="eyebrow reveal">Questions</span><h2 class="reveal">Before you start</h2>
       <div class="faq">
-        <details class="reveal"><summary>Is it really free?</summary><p>Yes. No card, no catch. You get your full breakdown on screen and a copy by email.</p></details>
-        <details class="reveal"><summary>What's in the free plan?</summary><p>Your calories and protein, your Week 1 workouts with sets and reps, a day of eating that hits your numbers, and my verdict on every supplement you take. It's yours to keep, by email too.</p></details>
-        <details class="reveal"><summary>Who pays you to say this?</summary><p>Nobody. No sponsors and no affiliate links, so I can tell you what doesn't work.</p></details>
-        <details class="reveal"><summary>Do I need to sign up first?</summary><p>No. Answer the questions first. You only add your email to see your score and your plan.</p></details>
+        <details class="reveal"><summary>Is it really free?</summary><p>Yes. No card, no catch. You get your abs date and your Week 1 plan on screen, and a copy by email.</p></details>
+        <details class="reveal"><summary>How do you work out my abs date?</summary><p>From your goal and a pace you can actually keep, about 0.5 to 1 lb of fat a week. It's an honest estimate if you follow the plan. In the app, your real weight trend keeps it updated.</p></details>
+        <details class="reveal"><summary>What's in the free plan?</summary><p>Your abs date, your calories and protein, your Week 1 workouts with sets and reps, a day of eating that hits your numbers, and your #1 fix. It's yours to keep, by email too.</p></details>
+        <details class="reveal"><summary>What happens after week 1?</summary><p>Keep going on your own, or let my app run all 12 weeks and adjust your plan every week. The first 2 weeks are free.</p></details>
+        <details class="reveal"><summary>Do I need to sign up first?</summary><p>No. Answer the questions first. You only add your email to see your date and your plan.</p></details>
         <details class="reveal"><summary>Is this medical advice?</summary><p>No. It's general fitness and nutrition guidance. Check with your doctor before changing anything you take for a medical reason.</p></details>
       </div>
     </div>
@@ -2193,16 +2226,16 @@ function renderStart(){
 
   <section class="final gut">
     <div class="in center reveal" style="gap:18px">
-      <h2>Your Week 1 plan is 60 seconds away.</h2>
-      <p>Your score, your numbers, your workouts. Free.</p>
-      <div style="width:100%;max-width:380px">${cta("Get my free plan →")}</div>
+      <h2>Find out when you'll see your abs.</h2>
+      <p>Your date and your Week 1 plan, free, in 60 seconds.</p>
+      <div style="width:100%;max-width:380px">${cta("Get my abs date →")}</div>
     </div>
   </section>`;
   app.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>{window.spsTrack&&spsTrack("ss_start",{from:"button"});go(1);});
   app.querySelectorAll("[data-goal]").forEach(b=>b.onclick=()=>{ state.a.goal=b.dataset.goal; b.setAttribute("aria-pressed","true"); window.spsTrack&&spsTrack("ss_start",{from:"hero-goal"}); window.spsTrack&&spsTrack("ss_step",{n:1},true); setTimeout(()=>go(2),160); });
   window.spsTrack&&spsTrack("ss_visit",{},true);
   const sb=document.createElement("div"); sb.className="startbar"; sb.setAttribute("aria-hidden","true");
-  sb.innerHTML=`<div class="sb-in"><div><b>Free Week 1 plan</b><span>60 seconds · no card</span></div><button class="btn sm" type="button" tabindex="-1">Start →</button></div>`;
+  sb.innerHTML=`<div class="sb-in"><div><b>Get your abs date</b><span>Free · 60 seconds · no card</span></div><button class="btn sm" type="button" tabindex="-1">Start →</button></div>`;
   app.appendChild(sb);
   sb.querySelector("button").onclick=()=>{window.spsTrack&&spsTrack("ss_start",{from:"sticky"});go(1);};
   const heroBtn=app.querySelector(".lph [data-start], .lph .hgoal");
@@ -2385,22 +2418,22 @@ function renderGate(){
   const blur=t=>`<span class="gx-bl">${t}</span>`;
   app.innerHTML = `<div class="quiz gut gx-wrap"><div class="gx fade">
     <form id="gate" class="gx-card" novalidate>
-      <span class="gx-k"><i>${ico("check")}</i>Audit complete</span>
-      <h2>${esc(VIDEO&&VIDEO.gate&&VIDEO.gate!=="Your score is ready."?VIDEO.gate:"Your free Week 1 plan is ready.")}</h2>
-      <p class="gx-sub">Built for your goal to ${esc(GOAL_TEXT[a.goal]||"hit your goal")}. Where should I send it?</p>
+      <span class="gx-k"><i>${ico("check")}</i>Your date is worked out</span>
+      <h2>Your ${pre.abs.word} and Week 1 plan are ready.</h2>
+      <p class="gx-sub">Built for your goal to ${esc(GOAL_TEXT[a.goal]||"hit your goal")}. Where should I send them?</p>
       <ul class="gx-list">
+        <li>${ico("calendar","sm")}<span>Your ${pre.abs.word}</span></li>
         <li>${ico("flame","sm")}<span>${P.kcal?"Your exact calories and protein":"Your calorie and protein targets"}</span></li>
         <li>${ico("dumbbell","sm")}<span>${P.week.days.length} workouts with sets and reps</span></li>
         <li>${ico("plate","sm")}<span>A day of eating, eating out included</span></li>
-        <li>${ico("pill","sm")}<span>${nV?`My verdict on your ${nV} product${nV===1?"":"s"}${nBad?` (${nBad} to drop)`:""}`:"Which supplements are worth it"}</span></li>
-        <li>${ico("target","sm")}<span>Your Stack Score and your #1 fix</span></li>
+        <li>${ico("target","sm")}<span>Your Stack Score and #1 fix${nV?` (+ ${nV} product${nV===1?"":"s"} checked)`:""}</span></li>
       </ul>
       <div class="field"><label for="email">Email</label>
         <input type="email" id="email" autocomplete="email" inputmode="email" placeholder="you@email.com" value="${esc(state.email)}" required>
         <div class="err" id="err" role="alert"></div></div>
       <div class="field"><label for="name">First name <span style="font-weight:600;color:var(--mute)">(optional)</span></label>
         <input type="text" id="name" autocomplete="given-name" placeholder="Your first name" value="${esc(state.name)}"></div>
-      <button class="btn full gx-btn" id="show" type="submit">Show my plan <b aria-hidden="true">→</b></button>
+      <button class="btn full gx-btn" id="show" type="submit">Show my ${pre.abs.word} <b aria-hidden="true">→</b></button>
       <p class="gx-fine">${ico("shield","sm")}<span>Free. On screen right away, plus a copy in your inbox. No spam, and I never sell your email.</span></p>
       <div class="gt-back"><button class="link" id="back" type="button">← Back</button></div>
     </form>
@@ -2421,7 +2454,7 @@ function renderGate(){
           ${(S.verdicts.length?S.verdicts.slice(0,2):[{n:"Creatine"},{n:"Fat burner"}]).map(v=>`<div class="vr"><b>${esc(v.n)}</b><span class="vk keep gx-bl">Verdict</span></div>`).join("")}
         </div>
       </div></div>
-      <div class="fl gx-score"><span class="fl-n">${pre.score}</span><span><b>Your Stack Score</b><small>${esc(pre.band)}</small></span></div>
+      <div class="fl gx-score"><span class="fl-i m">${ico("calendar")}</span><span><b>Your ${pre.abs.word}</b><small class="gx-bl">${pre.abs.short}, ${pre.abs.date.getFullYear()}</small></span></div>
       <div class="gx-lock">${ico("lock","sm")}<span>Unlocks with your email</span></div>
     </aside>
   </div></div>`;
@@ -2456,12 +2489,13 @@ function renderCalc(){
     ["egg","Your protein",P.kcal?`${P.protein} g a day`:"100+ g a day"],
     ["dumbbell","Your workouts",P.week.name.replace(/, twice through/,"")],
     ["plate","Your meals",`${P.meals.length} meals + eating out`],
-    ["pill","Your supplements",n?`${n} checked against 47 verdicts`:"Nothing to drop"],
-    ["target","Your Stack Score",`${r.score} out of 100`]
+    ...(n?[["pill","Your supplements",`${n} checked`]]:[]),
+    ["target","Your Stack Score",`${r.score} out of 100`],
+    ["calendar",r.abs.muscle?"Your goal date":"Your abs date",r.abs.short]
   ];
   app.innerHTML = `<div class="quiz gut"><div class="cx fade">
     <div class="cx-ring"><div class="lring" style="width:132px;height:132px">${aRing("cxArc",132,10,0,"var(--red)")}<div><b id="cxPct">0%</b><small>building</small></div></div></div>
-    <h2>Building your plan${state.name?", "+esc(state.name):""}…</h2>
+    <h2>Working out your date${state.name?", "+esc(state.name):""}…</h2>
     <p class="cx-sub">Built from your answers. This takes a few seconds.</p>
     <ul class="cx-list">${steps.map(([i,t,v])=>`<li><span class="cx-i">${ico(i,"sm")}</span><span class="cx-t">${esc(t)}</span><b class="cx-v">${esc(v)}</b><span class="cx-c">${ico("check","sm")}</span></li>`).join("")}</ul>
   </div></div>`;
@@ -2575,7 +2609,7 @@ function readOn(r){
 /* ---------- 1:1 coaching offer (goal- and video-matched) ---------- */
 const NATURAL_SRC = /steroid|gen-z|sarm|peptide|enhanced|natty|natural/i;
 const COACH_PROMISE = {
-  fat:   "Lose 10–15 lbs of fat and see your abs in 12 weeks.",
+  fat:   "Lose your first 10–15 lbs of fat in 12 weeks.",
   cut:   "Lose the last 10 lbs and see your abs in 12 weeks.",
   muscle:"Build real muscle in 12 weeks. Naturally.",
   recomp:"Build muscle and lose fat in 12 weeks. Naturally."
@@ -2637,7 +2671,18 @@ function planSection(r){
 
 const dv={tab:"today",day:0,sets:new Set(),meals:new Set(),out:false};
 function dvNext(){
-  return `<a class="dv-next" href="${PLAN_URL}"><span class="dv-ni">${ico("bolt")}</span><span><b>That's week 1. Want all 12?</b><small>The app adjusts your plan every week, with form videos and food scanning.</small></span><em>Continue →</em></a>`;
+  const A=(state.result||computeResult()).abs;
+  return `<a class="dv-next" href="${PLAN_URL}"><span class="dv-ni">${ico("calendar")}</span><span><b>That's week 1. The app gets you to ${A.short}.</b><small>All 12 weeks, adjusted every week to your real progress. 2 weeks free.</small></span><em>Start free →</em></a>`;
+}
+function dvAbs(r){
+  const A=r.abs, wk=Math.min(A.wk,26);
+  return `<section class="dv-card dv-absc">
+      <div class="dv-ch"><b>Your ${A.word}</b><span>${A.wk} weeks</span></div>
+      <div class="dv-absd"><b>${A.short}</b><small>${A.date.getFullYear()}</small></div>
+      <div class="mab-w">${Array.from({length:wk},(_,i)=>`<i class="${i<1?"on":""}"></i>`).join("")}</div>
+      <div class="mab-f"><span>Week 1 · today</span><span>${A.muscle?"+"+A.gain+" lbs":"Abs"}</span></div>
+      <p class="dv-tip" style="margin:0">${A.muscle?`About ${A.what} in ${A.wk} weeks if you follow the plan.`:`Losing ${A.what} at about ${A.rate} lb a week, if you follow the plan.`} An estimate: in the app, your real weight trend keeps it updated.</p>
+    </section>`;
 }
 function dvToday(r){
   const P=r.plan, M=macros(P), d0=P.week.days[0], S=r.S;
@@ -2655,7 +2700,7 @@ function dvToday(r){
       <p class="dv-tip" style="margin:0">Add your weight and I'll set your calories and protein.</p>
       <form class="dv-wt" id="dvWt" novalidate><div class="wt-box"><input id="dvW" type="number" inputmode="numeric" min="80" max="500" placeholder="180" aria-label="Your weight in pounds"><span>lbs</span></div><button class="btn sm" type="submit">Get my numbers</button></form>
     </section>`;
-  return `${nums}
+  return `${dvAbs(r)}${nums}
     <button type="button" class="dv-card dv-link" data-go="train">
       <div class="dv-ch"><b>Today's workout</b><span>${esc(d0[0])} · ${esc(d0[1])}</span></div>
       ${d0[2].slice(0,3).map(x=>{const e=exParse(x);return `<div class="wrow"><span class="lwt">${ico("dumbbell")}</span><b>${esc(e.n)}</b><em>${esc(e.sr)}</em></div>`;}).join("")}
@@ -2668,7 +2713,7 @@ function dvToday(r){
     </section>
     <div class="dv-two">
       <button type="button" class="dv-card dv-link dv-mini" data-go="food"><span class="dv-mi">${ico("plate")}</span><b>A day of eating</b><small>${P.meals.length} meals + eating out</small></button>
-      <button type="button" class="dv-card dv-link dv-mini" data-go="supps"><span class="dv-mi">${ico("pill")}</span><b>Your supplements</b><small>${S.verdicts.length?`${S.verdicts.length} checked${nBad?` · ${nBad} to drop`:""}`:"Nothing wasted"}</small></button>
+      <button type="button" class="dv-card dv-link dv-mini" data-go="score"><span class="dv-mi">${ico("chart")}</span><b>Your Stack Score</b><small>${r.score} out of 100 · ${esc(r.band)}</small></button>
     </div>
     ${dvNext()}`;
 }
@@ -2747,7 +2792,7 @@ function dvScore(r){
     </section>
     ${dvNext()}`;
 }
-const DV_TABS=[["today","Today","target"],["train","Train","dumbbell"],["food","Food","plate"],["supps","Supps","pill"],["score","Score","chart"]];
+const DV_TABS=[["today","Today","target"],["train","Train","dumbbell"],["food","Food","plate"],["score","Score","chart"],["supps","Supps","pill"]];
 function dvPaint(r){
   const el=document.getElementById("dvPanel"); if(!el) return;
   el.innerHTML={today:dvToday,train:dvTrain,food:dvFood,supps:dvSupps,score:dvScore}[dv.tab](r);
@@ -2759,47 +2804,48 @@ function renderResults(){
   const r=state.result||computeResult();
   const g=GOALS.find(x=>x.v===state.a.goal);
   dv.tab="today"; dv.day=0; dv.sets=new Set(); dv.meals=new Set(); dv.out=false;
+  const hasSupps=r.S.verdicts.length>0||!!state.other.trim(), A=r.abs;
   const today=new Date().toLocaleDateString("en-US",{month:"short",day:"numeric"});
   app.innerHTML = `<div class="report dv">
   <header class="dv-hd"><div class="in gut dv-hin">
     <div class="dv-hl pop">
       <span class="dv-k">Your free Week 1 plan · ${today}</span>
-      <h1>${state.name?esc(state.name)+", here's":"Here's"} your plan to ${esc(GOAL_TEXT[state.a.goal]||"hit your goal")}.</h1>
+      <h1>${state.name?esc(state.name)+", follow":"Follow"} this and you'll ${A.muscle?"hit your goal":"see your abs"} by <em>${A.short}</em>.</h1>
       ${state.email?`<p class="dv-inbox">${ico("mail","sm")}<span>A copy is on its way to <b>${esc(state.email)}</b>.</span></p>`:""}
     </div>
     <button type="button" class="dv-scb pop" data-go="score" style="animation-delay:.1s"><span class="lring" style="width:64px;height:64px">${aRing("",64,7,r.score/100,TONE_COL[r.tone])}<span><b>${r.score}</b></span></span><span><small>Stack Score</small><b>${esc(r.band)}</b><em>See why →</em></span></button>
   </div></header>
-  <div class="dv-tw"><nav class="dv-tabs in gut" role="tablist" aria-label="Your plan">${DV_TABS.map(([k,t,i])=>`<button type="button" role="tab" class="dv-tab" data-tab="${k}">${ico(i,"sm")}<span>${t}</span></button>`).join("")}</nav></div>
+  <div class="dv-tw"><nav class="dv-tabs in gut${hasSupps?"":" n4"}" role="tablist" aria-label="Your plan">${DV_TABS.filter(t=>hasSupps||t[0]!=="supps").map(([k,t,i])=>`<button type="button" role="tab" class="dv-tab" data-tab="${k}">${ico(i,"sm")}<span>${t}</span></button>`).join("")}</nav></div>
   <main class="dv-main in gut"><div class="dv-panel pop" id="dvPanel" style="animation-delay:.15s"></div></main>
   <div class="in gut rbody dv-after">
     <section class="appad" aria-label="Your next step: the Six-Pack Stack app">
       <div class="aa-glow" aria-hidden="true"></div>
       <div class="aa-copy">
         <span class="aa-k"><i></i>Your next step</span>
-        <h2>That's week 1. My app runs all <em>12</em>.</h2>
-        <p class="aa-sub">The Six-Pack Stack app takes this exact plan and adjusts it every week, so you always know what's next to ${esc(GOAL_TEXT[state.a.goal]||"hit your goal")}. Your answers carry over.</p>
+        <h2>That's week 1. My app gets you to <em>${A.short}</em>.</h2>
+        <p class="aa-sub">Six-Pack Stack is the 12-week plan to ${A.muscle?"hit your goal":"see your abs"}. It takes this exact plan and adjusts it every week to your real progress, so you stay on pace for your date. Your answers carry over.</p>
         <ul class="aa-list">
-          <li><span>${ico("dumbbell")}</span><div><b>Log every workout</b><small>Form videos on every move and smart weight targets, so you get stronger every week</small></div></li>
-          <li><span>${ico("scan")}</span><div><b>Scan your food</b><small>Snap a meal or a barcode and it logs it against your numbers</small></div></li>
-          <li><span>${ico("chart")}</span><div><b>A plan that adjusts</b><small>Calories follow your real trend, and you see the date you'll hit your goal</small></div></li>
-          <li><span>${ico("pill")}</span><div><b>Check any supplement</b><small>See my verdict before you buy it</small></div></li>
+          <li><span>${ico("calendar")}</span><div><b>Weekly Adjust</b><small>Your calories re-set to your real trend every week, so you never stall</small></div></li>
+          <li><span>${ico("dumbbell")}</span><div><b>Form Coach</b><small>A form video and 3 cues on every lift, plus today's target weight</small></div></li>
+          <li><span>${ico("scan")}</span><div><b>Snap-to-Log</b><small>Type it, snap it or scan it. Calories and protein fill in</small></div></li>
+          <li><span>${ico("chart")}</span><div><b>Days Stacked</b><small>Your streak, your trend weight, your date and your photos side by side</small></div></li>
         </ul>
-        <a class="btn aa-btn" href="${PLAN_URL}">Continue in the app <b aria-hidden="true">→</b></a>
-        <div class="aa-micro"><span>Your answers carry over</span><span>First 2 weeks free</span><span>Cancel anytime</span></div>
+        <a class="btn aa-btn" href="${PLAN_URL}">Start my 2 free weeks <b aria-hidden="true">→</b></a>
+        <div class="aa-micro"><span>Your answers carry over</span><span>$0 today</span><span>Cancel anytime</span></div>
       </div>
       <div class="aa-phones" aria-hidden="true">
         <div class="ph3 p-l"><img src="/img/app/lp-scan.jpg" alt="" loading="lazy"></div>
         <div class="ph3 p-r"><img src="/img/app/lp-progress.jpg" alt="" loading="lazy"></div>
         <div class="ph3 p-c"><img src="/img/app/lp-programs.jpg" alt="" loading="lazy"></div>
         <span class="chip c1">✓ Built from your answers</span>
-        <span class="chip c2">${r.score} → ${r.potAll}</span>
+        <span class="chip c2">${A.muscle?"Goal":"Abs"} by ${A.short}</span>
       </div>
     </section>
     ${coachOffer(r)}
     <div class="rfoot">
       <div class="share">
         <b>Know someone who needs this?</b>
-        <p class="small muted">Send them the Stack Score. It's free and takes 60 seconds.</p>
+        <p class="small muted">Send them the Stack Score so they can get their own date. Free, 60 seconds.</p>
         <code id="shareurl">${SHARE_URL}</code>
         <button class="btn ghost sm full" id="share">Copy link</button>
       </div>
@@ -2809,7 +2855,7 @@ function renderResults(){
       </div>
     </div>
   </div>
-  <div class="dock" id="dock" aria-hidden="true"><div class="dock-in"><div><b>Run all 12 weeks</b><span>First 2 weeks free</span></div><a class="btn sm" href="${PLAN_URL}" tabindex="-1">Continue →</a></div></div>
+  <div class="dock" id="dock" aria-hidden="true"><div class="dock-in"><div><b>${A.muscle?"Goal":"Abs"} by ${A.short}</b><span>The app gets you there · 2 weeks free</span></div><a class="btn sm" href="${PLAN_URL}" tabindex="-1">Start free →</a></div></div>
   </div>`;
   dvPaint(r);
   const tw=app.querySelector(".dv-tw");
