@@ -1569,6 +1569,86 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ah-stats small{display:block;font-size:11px;color:#8f98b5;font-weight:700}
 .ah-stats b{font-size:16px;font-weight:900}
 .ah-date b{animation:none}
+
+/* hero calendar */
+.cal{position:relative;width:440px;max-width:100%;display:flex;flex-direction:column;align-items:center;gap:18px}
+.cal-goals{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px}
+.cal-goals>span{font-size:13px;font-weight:800;color:var(--mute);margin-right:2px}
+.cal-g{appearance:none;font:inherit;font-size:13px;font-weight:800;color:var(--ink);background:#fff;border:1.5px solid var(--line2);border-radius:99px;padding:7px 12px;cursor:pointer;transition:all .15s}
+.cal-g:hover{border-color:var(--ink)}
+.cal-g[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cal-stage{position:relative;width:340px;max-width:86vw;margin-top:8px}
+.cal-pg{background:#fff;border-radius:22px;box-shadow:0 30px 70px rgba(20,28,51,.22),0 0 0 1px rgba(20,28,51,.06)}
+.cal-b2,.cal-b1{position:absolute;inset:0}
+.cal-b2{transform:rotate(-6deg) translate(-10px,10px);background:#f6f7fb}
+.cal-b1{transform:rotate(3deg) translate(8px,6px);background:#fbfbfd}
+.cal-main{position:relative;overflow:visible;transform-origin:50% 0}
+.cal-main.flip{animation:calFlip .25s ease-out}
+.cal-main.land{animation:calLand .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes calFlip{0%{transform:rotateX(0)}45%{transform:perspective(700px) rotateX(-22deg)}100%{transform:rotateX(0)}}
+@keyframes calLand{0%{transform:scale(.96)}100%{transform:scale(1)}}
+.cal-rings{position:absolute;top:-14px;left:0;right:0;display:flex;justify-content:space-between;padding:0 70px;z-index:2}
+.cal-rings i{width:14px;height:34px;border-radius:8px;background:linear-gradient(#2b3450,#0f1527);box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.cal-head{background:#e5342b;color:#fff;border-radius:22px 22px 0 0;padding:26px 20px 16px;display:flex;justify-content:space-between;align-items:baseline}
+.cal-head b{font-size:34px;font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+.cal-head span{font-size:20px;font-weight:800;opacity:.85}
+.cal-body{position:relative;display:flex;flex-direction:column;align-items:center;padding:16px 20px 22px}
+.cal-lbl{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.cal-day{font-size:170px;line-height:1;font-weight:900;letter-spacing:-.06em;color:var(--ink);margin:6px 0 4px;min-height:170px;display:flex;align-items:center}
+.cal-circle{position:absolute;left:50%;top:36px;width:220px;height:172px;transform:translateX(-50%) rotate(-4deg);pointer-events:none}
+.cal-circle path{stroke-dasharray:640;stroke-dashoffset:640;animation:calDraw 1s .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes calDraw{to{stroke-dashoffset:0}}
+.cal-foot{font-size:15px;font-weight:800;color:#e5342b;background:#fdf0ef;border-radius:99px;padding:6px 14px}
+.cal-note{position:absolute;right:-150px;top:150px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;transform:rotate(-4deg)}
+.cal-note svg{width:90px;height:60px}
+.cal-note span{font-size:17px;font-weight:800;color:#e5342b;line-height:1.15;font-family:"Comic Sans MS","Marker Felt","Segoe Print",var(--f)}
+.cal-cta{width:100%;max-width:360px;height:58px;font-size:18px;border-radius:14px;margin-top:22px;position:relative;z-index:3}
+.cal-fine{font-size:13px;color:var(--mute);font-weight:600;margin-top:-8px}
+@media (max-width:1100px){.cal-note{right:-110px}}
+@media (max-width:900px){
+  .cal{margin:0 auto}
+  .cal-note{position:static;transform:none;align-items:center;margin-top:22px}
+  .cal-note svg{display:none}
+  .cal-note span{font-size:15px;text-align:center}
+  .cal-note span br{display:none}
+  .cal-goals>span{display:none}
+  .cal-g{font-size:12px;padding:7px 10px}
+  .cal-goals{flex-wrap:nowrap;gap:5px}
+  .cal-cta{margin-top:10px}
+}
+@media (max-width:420px){.cal-day{font-size:130px;min-height:136px}.cal-head b{font-size:28px}.cal-stage{width:300px}.cal-circle{top:30px;width:190px;height:150px}}
+@media (prefers-reduced-motion:reduce){.cal-main.flip,.cal-main.land{animation:none}.cal-circle path{animation:none;stroke-dashoffset:0}}
+
+/* hero: progress photo to your abs day */
+.pgx{position:relative;width:400px;max-width:100%;display:flex;flex-direction:column;align-items:center;gap:16px}
+.pgx-goals{display:flex;gap:5px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px;box-shadow:var(--shadow)}
+.pgx-g{appearance:none;border:0;background:transparent;font:inherit;font-size:13px;font-weight:800;color:var(--mute);border-radius:99px;padding:8px 12px;cursor:pointer;white-space:nowrap;transition:all .15s}
+.pgx-g[aria-selected="true"]{background:var(--ink);color:#fff}
+.pgx-card{width:100%;background:#fff;border-radius:28px;padding:12px;box-shadow:0 36px 80px rgba(20,28,51,.25),0 0 0 1px rgba(20,28,51,.06);display:flex;flex-direction:column;gap:12px}
+.pgx-top{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 0}
+.pgx-k{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.pgx-k i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--red-bg)}
+.pgx-d{font-size:14px;font-weight:900;color:var(--ink);background:var(--bg);border-radius:99px;padding:4px 12px;min-width:74px;text-align:center}
+.pgx-photo{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/3.6;background:#ddd;touch-action:none;cursor:ew-resize;user-select:none}
+.pgx-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;pointer-events:none}
+.pgx-a{opacity:0}
+.pgx-wk{position:absolute;left:12px;top:12px;font-size:13px;font-weight:900;color:#fff;background:rgba(20,28,51,.72);border-radius:99px;padding:5px 11px}
+.pgx-stamp{position:absolute;right:14px;bottom:16px;display:flex;flex-direction:column;align-items:center;gap:0;background:#fff;color:var(--ink);border:4px solid #e5342b;border-radius:16px;padding:8px 14px 6px;transform:rotate(-8deg) scale(.4);opacity:0;transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .2s;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.pgx-stamp small{font-size:10.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#e5342b}
+.pgx-stamp b{font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1.05;text-transform:uppercase}
+.pgx-stamp em{font-style:normal;font-size:44px;font-weight:900;line-height:1;color:#e5342b}
+.pgx-card.done .pgx-stamp{opacity:1;transform:rotate(-8deg) scale(1)}
+.pgx-tl{padding:6px 8px 4px;cursor:ew-resize;touch-action:none}
+.pgx-track{position:relative;height:10px;border-radius:99px;background:#e9ecf3}
+.pgx-track u{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#ff6b61,#22c37a)}
+.pgx-knob{position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:#fff;border:5px solid var(--ink);transform:translate(-50%,-50%);box-shadow:0 4px 12px rgba(20,28,51,.3)}
+.pgx-ends{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--mute);margin-top:10px}
+.pgx-ends span:last-child{color:#e5342b}
+.pgx-cta{width:100%;height:58px;font-size:18px;border-radius:14px}
+.pgx-fine{font-size:12px;color:var(--mute);font-weight:600;margin-top:-6px}
+@media (max-width:900px){.pgx{margin:0 auto}.pgx-photo{aspect-ratio:3/3.1}}
+@media (max-width:420px){.pgx-g{font-size:12px;padding:7px 9px}.pgx-stamp b{font-size:22px}.pgx-stamp em{font-size:38px}}
+@media (prefers-reduced-motion:reduce){.pgx-stamp{transition:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -2316,29 +2396,63 @@ function ahInner(){
     <div class="ah-stats"></div>
     <button type="button" class="btn ah-cta" data-ahstart>Get my exact date <b aria-hidden="true">→</b></button>`;
 }
+/* ---------- hero graphic: a progress photo that changes as you drag toward your abs date (real client photos) ---------- */
+const PG_GOALS=[["cut","Last 10 lbs"],["fat","20+ lbs"],["recomp","Both"],["muscle","Build muscle"]];
+const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const pgS={goal:"cut",p:0,timer:null,touched:false};
 function absHero(){
-  return `<div class="ah">
-    <div class="ah-card" id="ahCard"><div class="ah-top"><span class="ah-k"><i></i>Abs date calculator</span><span class="ah-try">Try it</span></div><div id="ahIn">${ahInner()}</div></div>
-    <div class="fl ah-f1" aria-hidden="true"><span class="fl-i">${ico("check")}</span><span><b>Week 1 plan included</b><small>Calories, workouts, meals</small></span></div>
+  return `<div class="pgx">
+    <div class="pgx-goals" role="tablist" aria-label="Pick your goal">${PG_GOALS.map(([v,t])=>`<button type="button" role="tab" class="pgx-g" data-pgg="${v}" aria-selected="${v===pgS.goal}">${t}</button>`).join("")}</div>
+    <div class="pgx-card" id="pgxCard">
+      <div class="pgx-top"><span class="pgx-k"><i></i>Progress photo</span><span class="pgx-d" id="pgxDate">Today</span></div>
+      <div class="pgx-photo">
+        <img src="/img/lp/c4-b.jpg" alt="A real client before" class="pgx-b">
+        <img src="/img/lp/c4-a.jpg" alt="The same client after, abs showing" class="pgx-a" id="pgxAfter">
+        <span class="pgx-wk" id="pgxWk">Week 0</span>
+        <div class="pgx-stamp" id="pgxStamp" aria-hidden="true"><small id="pgxLbl">Your abs day</small><b id="pgxMon">March</b><em>?</em></div>
+      </div>
+      <div class="pgx-tl" id="pgxTl" aria-label="Drag through the weeks">
+        <div class="pgx-track"><u id="pgxFill"></u><span class="pgx-knob" id="pgxKnob"></span></div>
+        <div class="pgx-ends"><span>Today</span><span id="pgxEnd">Your abs day</span></div>
+      </div>
+    </div>
+    <button type="button" class="btn pgx-cta" data-pgstart>Reveal my exact date <b aria-hidden="true">→</b></button>
+    <p class="pgx-fine">Real client photos. Your date comes from your answers.</p>
   </div>`;
 }
+function pgPaint(){
+  const A=absPlan(pgS.goal), p=pgS.p, wk=Math.round(p*A.wk), d=new Date(); d.setDate(d.getDate()+wk*7);
+  const $=id=>document.getElementById(id); if(!$("pgxCard")) return;
+  $("pgxAfter").style.opacity=Math.max(0,Math.min(1,(p-.15)/.8));
+  $("pgxFill").style.width=(p*100)+"%"; $("pgxKnob").style.left=(p*100)+"%";
+  $("pgxWk").textContent=wk?`Week ${wk}`:"Week 0";
+  $("pgxDate").textContent=!wk?"Today":wk>=A.wk?`${MON[A.date.getMonth()].slice(0,3)} ?`:d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+  $("pgxLbl").textContent=A.muscle?"Your goal day":"Your abs day";
+  $("pgxMon").textContent=MON[A.date.getMonth()];
+  $("pgxEnd").textContent=`${MON[A.date.getMonth()].slice(0,3)} ?, ${A.date.getFullYear()}`;
+  $("pgxCard").classList.toggle("done",p>=1);
+}
+function pgPlay(){
+  clearInterval(pgS.timer); if(reduce){ pgS.p=1; pgPaint(); return; }
+  pgS.p=0; pgPaint(); const t0=Date.now(), dur=2600;
+  pgS.timer=setInterval(()=>{ const t=Math.min(1,(Date.now()-t0)/dur); pgS.p=1-Math.pow(1-t,2); pgPaint(); if(t>=1) clearInterval(pgS.timer); },40);
+}
 function wireAbsHero(){
-  const box=document.getElementById("ahCard"); if(!box) return;
-  const touch=()=>{ clearInterval(ah.timer); if(!ah.touched){ ah.touched=true; window.spsTrack&&spsTrack("ss_preview_tap",{},true); } };
-  ahPaint();
+  const box=document.querySelector(".pgx"); if(!box) return;
+  const touch=()=>{ clearInterval(pgS.timer); if(!pgS.touched){ pgS.touched=true; window.spsTrack&&spsTrack("ss_preview_tap",{},true); } };
+  pgPaint();
   box.addEventListener("click",e=>{
-    const t=e.target.closest("[data-ahg]");
-    if(t){ touch(); ah.goal=t.dataset.ahg; ah.wk=Math.min(ah.wk,absPlan(ah.goal).wk); play(); return; }
-    if(e.target.closest("[data-ahstart]")){ state.a.goal=ah.goal; if(ah.moved) state.a.weight=ah.w; window.spsTrack&&spsTrack("ss_start",{from:"abs-card"}); window.spsTrack&&spsTrack("ss_step",{n:1},true); go(ah.moved?3:2); }
+    const g=e.target.closest("[data-pgg]");
+    if(g){ touch(); pgS.goal=g.dataset.pgg; box.querySelectorAll("[data-pgg]").forEach(x=>x.setAttribute("aria-selected",String(x===g))); pgPlay(); return; }
+    if(e.target.closest("[data-pgstart]")){ state.a.goal=pgS.goal; window.spsTrack&&spsTrack("ss_start",{from:"photo"}); window.spsTrack&&spsTrack("ss_step",{n:1},true); go(2); }
   });
-  box.querySelector("#ahW").addEventListener("input",e=>{ touch(); ah.w=+e.target.value; ah.moved=true; ahPaint(); });
-  const ch=box.querySelector("#ahChart");
-  const scrub=e=>{ const r=ch.getBoundingClientRect(), f=(e.clientX-r.left)/r.width*320, n=absPlan(ah.goal).wk; ah.wk=Math.max(0,Math.min(n,Math.round((f-14)/292*n))); ahPaint(); };
-  ch.addEventListener("pointerdown",e=>{ touch(); ch.setPointerCapture(e.pointerId); scrub(e); });
-  ch.addEventListener("pointermove",e=>{ if(e.buttons||e.pointerType==="mouse"){ if(e.pointerType==="mouse"&&!e.buttons&&!ah.touched) return; scrub(e); } });
-  // plays the weeks once on load, then it's theirs
-  function play(){ clearInterval(ah.timer); const n=absPlan(ah.goal).wk; if(reduce){ ah.wk=n; ahPaint(); return; } ah.wk=0; ahPaint(); ah.timer=setInterval(()=>{ ah.wk++; ahPaint(); if(ah.wk>=n) clearInterval(ah.timer); },Math.max(60,1600/n)); }
-  if("IntersectionObserver" in window){ const io=new IntersectionObserver(es=>{ if(es.some(x=>x.isIntersecting)){ io.disconnect(); setTimeout(()=>{ if(!ah.touched) play(); },500); } },{threshold:.4}); io.observe(box); } else play();
+  const tl=document.getElementById("pgxTl"), ph=box.querySelector(".pgx-photo");
+  const scrub=(el,e)=>{ const r=el.getBoundingClientRect(); pgS.p=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)); pgPaint(); };
+  [tl,ph].forEach(el=>{
+    el.addEventListener("pointerdown",e=>{ touch(); el.setPointerCapture(e.pointerId); scrub(el,e); });
+    el.addEventListener("pointermove",e=>{ if(e.buttons) scrub(el,e); });
+  });
+  if("IntersectionObserver" in window){ const io=new IntersectionObserver(es=>{ if(es.some(x=>x.isIntersecting)){ io.disconnect(); setTimeout(()=>{ if(!pgS.touched) pgPlay(); },500); } },{threshold:.5}); io.observe(box); } else pgPlay();
 }
 const PROOF=[["gerardo","Gerardo, 22","−40 lbs","in 4 months"],["robert","Robert","−30+ lbs","in 3 months"],["james","James, 24","+10 lbs muscle","in 4 months"]];
 function receipt(){
