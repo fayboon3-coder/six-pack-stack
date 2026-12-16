@@ -1234,6 +1234,187 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pa.touched .dm-dot{animation:none;background:var(--green)}
 @media (max-width:900px){.fl2{display:none}.scr.dm{height:600px}}
 @media (prefers-reduced-motion:reduce){.dm-dot{animation:none}}
+
+/* ===== Dec 2026 delivery ===== */
+/* email screen */
+.gx-wrap{background:radial-gradient(800px 420px at 80% 10%,#e6eaf6 0,transparent 60%),var(--bg)}
+.gx{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:48px;align-items:center;padding-block:12px 48px}
+.gx-card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:30px 28px;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;gap:16px;min-width:0}
+.gx-k{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:var(--green-bg);color:var(--green);border-radius:99px;padding:6px 12px 6px 6px;font-size:13px;font-weight:800}
+.gx-k i{width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center}
+.gx-k .ico{width:13px;height:13px}
+.gx-card h2{font-size:clamp(28px,3.4vw,36px);line-height:1.08;font-weight:900;letter-spacing:-.03em}
+.gx-sub{font-size:16.5px;color:var(--ink2)}
+.gx-list{list-style:none;margin:0;padding:14px 16px;background:var(--bg);border-radius:18px;display:grid;gap:9px}
+.gx-list li{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600}
+.gx-list .ico{color:var(--green);flex:none}
+.gx-btn{height:58px;font-size:18px;border-radius:14px}
+.gx-fine{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--mute)}
+.gx-fine .ico{flex:none;margin-top:2px}
+.gx-card .gt-back{margin-top:-6px}
+.gx-prev{position:relative;display:flex;justify-content:center;min-width:0}
+.gx-phone{width:300px;max-width:100%}
+.gx-phone .scr{padding-bottom:16px}
+.gx-bl{filter:blur(5px);user-select:none}
+.gx-score{top:150px;left:-70px;animation:none}
+.gx-lock{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:99px;padding:9px 16px;font-size:13px;font-weight:800;white-space:nowrap;box-shadow:0 12px 30px rgba(20,28,51,.3)}
+/* build screen */
+.cx{max-width:460px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow-lg);padding:32px 26px 26px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.cx h2{font-size:26px;font-weight:900;letter-spacing:-.02em;margin-top:8px}
+.cx-sub{font-size:14.5px;color:var(--mute)}
+.cx-ring .lring b{font-size:26px}
+.cx-list{list-style:none;margin:14px 0 0;padding:0;width:100%;display:flex;flex-direction:column;gap:8px}
+.cx-list li{display:grid;grid-template-columns:34px 1fr auto 24px;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--bg);text-align:left;opacity:.45;transition:opacity .3s,background .3s}
+.cx-list li.on{opacity:1;background:#fff;box-shadow:0 0 0 1px var(--line),0 6px 16px rgba(20,28,51,.05)}
+.cx-i{width:34px;height:34px;border-radius:10px;background:#eef1f8;display:grid;place-items:center}
+.cx-t{font-size:14px;font-weight:700}
+.cx-v{font-size:13.5px;font-weight:800;opacity:0;transform:translateX(6px);transition:all .35s}
+.cx-c{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;color:transparent;transition:all .3s}
+.cx-c .ico{width:13px;height:13px}
+.cx-list li.on .cx-v{opacity:1;transform:none}
+.cx-list li.on .cx-c{background:var(--green);border-color:var(--green);color:#fff}
+/* the plan */
+.dv{background:var(--bg)}
+.dv-hd{background:radial-gradient(800px 380px at 85% 0,#e3e8f6 0,transparent 60%),var(--bg)}
+.dv-hin{max-width:760px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-block:32px 22px}
+.dv-hl{display:flex;flex-direction:column;gap:10px;min-width:0}
+.dv-k{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.dv-hd h1{font-size:clamp(28px,4vw,40px);line-height:1.08;font-weight:900;letter-spacing:-.03em}
+.dv-inbox{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--mute)}
+.dv-inbox .ico{flex:none;margin-top:2px}.dv-inbox b{color:var(--ink)}
+.dv-scb{appearance:none;font:inherit;color:inherit;cursor:pointer;flex:none;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:10px 16px 10px 10px;box-shadow:var(--shadow);text-align:left}
+.dv-scb .lring>span{position:absolute;inset:0;display:grid;place-items:center}
+.dv-scb .lring b{font-size:20px;font-weight:900}
+.dv-scb small{display:block;font-size:11.5px;color:var(--mute);font-weight:700}
+.dv-scb b{display:block;font-size:14.5px}
+.dv-scb em{display:block;font-style:normal;font-size:12px;color:var(--red);font-weight:800}
+.dv-tw{position:sticky;top:60px;z-index:15;background:rgba(243,244,248,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.dv-tabs{max-width:760px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding-block:8px}
+.dv-tab{appearance:none;border:0;background:transparent;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 4px;border-radius:12px;color:var(--mute);font-size:12.5px;font-weight:800;transition:background .2s,color .2s}
+.dv-tab .ico{width:20px;height:20px}
+.dv-tab[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(20,28,51,.1)}
+.dv-tab[aria-selected="true"] .ico{color:var(--red)}
+.dv-main{max-width:760px;padding-block:18px 8px}
+.dv-panel{display:flex;flex-direction:column;gap:12px}
+.dv-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 2px rgba(20,28,51,.03);text-align:left;font:inherit;color:inherit;width:100%}
+.dv-link{appearance:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.dv-link:hover{box-shadow:var(--shadow)}
+.dv-link:active{transform:scale(.99)}
+.dv-ch{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.dv-ch b{font-size:16px;font-weight:800}
+.dv-ch span{font-size:12.5px;color:var(--mute);font-weight:600;text-align:right}
+.dv-calrow{display:flex;align-items:center;gap:22px}
+.dv-ring b{font-size:26px!important}
+.dv-ring small{font-size:11.5px!important}
+.dv-mac{flex:1;display:flex;flex-direction:column;gap:10px;min-width:0}
+.dv-mac div{display:grid;grid-template-columns:10px 1fr auto;align-items:center;gap:10px;font-size:15px}
+.dv-mac i{width:10px;height:10px;border-radius:3px}
+.dv-mac span{color:var(--mute);font-weight:600}.dv-mac b{font-weight:900;font-size:17px}
+.dv-tip{font-size:13.5px;color:var(--mute);margin:0}
+.dv-go{align-self:flex-start;font-size:13.5px;font-weight:800;color:var(--red)}
+.dv-fix{border-left:4px solid var(--red)}
+.dv-gain{color:var(--green)!important;background:var(--green-bg);border-radius:99px;padding:3px 9px;font-weight:800!important}
+.dv-fixt{font-size:18px;font-weight:800;letter-spacing:-.01em;margin:0}
+.dv-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dv-mini{gap:4px}
+.dv-mini b{font-size:15px}.dv-mini small{font-size:12.5px;color:var(--mute);font-weight:600}
+.dv-mi{width:38px;height:38px;border-radius:12px;background:#eef1f8;display:grid;place-items:center;margin-bottom:6px}
+.dv-next{display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:22px;padding:16px 18px;text-decoration:none;margin-top:4px}
+.dv-ni{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.1);display:grid;place-items:center;flex:none;color:#ffb4ad}
+.dv-next>span:nth-child(2){flex:1;min-width:0}
+.dv-next b{display:block;font-size:15px}.dv-next small{display:block;font-size:12.5px;color:#c7cde0}
+.dv-next em{font-style:normal;font-weight:800;font-size:14px;background:var(--red);border-radius:12px;padding:10px 14px;flex:none}
+.dv-wt{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dv-wt .wt-box{flex:1;min-width:140px}
+.dv-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.dv-wd{appearance:none;border:1.5px solid var(--line2);background:#fff;font:inherit;border-radius:12px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;color:var(--ink);min-width:0}
+.dv-wd small{font-size:11px;font-weight:700;color:var(--mute)}
+.dv-wd i{font-style:normal;font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dv-wd.on{background:var(--ink);border-color:var(--ink);color:#fff}.dv-wd.on small{color:#c7cde0}
+.dv-wd.rest{background:var(--bg);border-color:transparent;cursor:default}.dv-wd.rest i{color:var(--soft);font-weight:600}
+.dv-bar{display:block;height:7px;border-radius:9px;background:#edf0f6;overflow:hidden}
+.dv-bar u{display:block;height:100%;background:var(--green);border-radius:9px;transition:width .4s}
+.dv-exs{display:flex;flex-direction:column;gap:8px}
+.dv-ex{display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;background:var(--bg);transition:box-shadow .2s}
+.dv-ex.done{background:#fff;box-shadow:inset 0 0 0 1.5px rgba(31,157,95,.35)}
+.dv-en{flex:1;min-width:0;display:flex;flex-direction:column}
+.dv-en b{font-size:14.5px;line-height:1.25}.dv-en small{font-size:12px;color:var(--mute);font-weight:600}
+.dv-stats{flex:1;display:flex;flex-direction:column;gap:12px;min-width:0}
+.dv-stats>div{display:grid;grid-template-columns:1fr auto;gap:4px 8px;font-size:13.5px}
+.dv-stats span{color:var(--mute);font-weight:600}.dv-stats b{font-weight:800}
+.dv-stats i{grid-column:1/-1;height:7px;border-radius:9px;background:#edf0f6;overflow:hidden;display:block}
+.dv-stats u{display:block;height:100%;background:var(--red);border-radius:9px;transition:width .4s}
+.dv-meal{appearance:none;border:1px solid var(--line);font:inherit;color:inherit;text-align:left;background:#fff;border-radius:20px;padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:box-shadow .2s}
+.dv-meal.on{box-shadow:inset 0 0 0 1.5px rgba(31,157,95,.4)}
+.dv-meal .dm-mt b{font-size:14.5px}.dv-meal .dm-mt em{font-size:12px}
+.dv-meal.on .dm-add{background:var(--green)}
+.dv-swap{background:#fff;font-size:13.5px;padding:12px}
+.dv-wr{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px}
+.dv-wr div{background:var(--bg);border-radius:14px;padding:12px}
+.dv-wr small{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.dv-wr b{font-size:24px;font-weight:900;letter-spacing:-.02em}.dv-wr b.bad{color:var(--red)}
+.dv-sup{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.dv-sup.add{border-color:rgba(31,157,95,.35);background:#f6fcf9}
+.dv-sh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dv-sh b{font-size:15.5px}
+.dv-sup p{font-size:14px;color:var(--ink2);margin:0}
+.dv-sl{font-size:13px;font-weight:800;color:var(--red);text-decoration:none}
+.dv-fine{font-size:12px;color:var(--soft)}
+.dv-sc{flex-direction:row;align-items:center;gap:20px}
+.dv-sct{display:flex;flex-direction:column;gap:8px;align-items:flex-start;min-width:0}
+.dv-sct p{font-size:14.5px;color:var(--ink2);margin:0}
+.dv-pot{display:grid;grid-template-columns:120px 1fr 30px;align-items:center;gap:10px;font-size:13.5px}
+.dv-pot span{color:var(--mute);font-weight:600}.dv-pot b{text-align:right}
+.dv-pot i{height:9px;border-radius:9px;background:#edf0f6;overflow:hidden;display:block}
+.dv-pot u{display:block;height:100%;border-radius:9px;background:var(--ink)}
+.dv-pot u.p1{background:#e0a21b}.dv-pot u.p2{background:var(--green)}
+.dv-area summary{list-style:none;display:flex;align-items:center;gap:12px;cursor:pointer}
+.dv-area summary::-webkit-details-marker{display:none}
+.dv-as{font-size:22px;font-weight:900}
+.dv-as.t-low{color:var(--red)}.dv-as.t-mid{color:#c48a0e}.dv-as.t-high{color:var(--green)}
+.dv-area .tweaks b{font-size:15.5px}.dv-area .tweaks p{font-size:14px}
+.dv .ans-list{grid-template-columns:1fr}
+.dv-after{margin-top:22px!important;max-width:900px}
+@media (max-width:900px){
+  .gx{grid-template-columns:1fr;gap:40px;padding-block:0 40px}
+  .gx-card{padding:24px 20px}
+  .gx-score{left:-10px}
+}
+@media (max-width:600px){
+  .dv-hin{flex-direction:column;align-items:stretch;padding-block:22px 16px}
+  .dv-scb{align-self:stretch}
+  .dv-tw{top:60px}
+  .dv-tabs{padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+  .dv-calrow{gap:16px}
+  .dv-ring{width:124px!important;height:124px!important}
+  .dv-ring b{font-size:22px!important}
+  .dv-sc{flex-direction:column;align-items:flex-start}
+  .dv-next{flex-wrap:wrap}.dv-next em{width:100%;text-align:center}
+  .dv-pot{grid-template-columns:100px 1fr 28px}
+  .cx{padding:26px 18px 20px}
+  .cx h2{font-size:23px}
+  .cx-list li{grid-template-columns:30px 1fr auto 22px;gap:8px;padding:9px 10px}
+  .cx-i{width:30px;height:30px}
+  .cx-t{font-size:13px}.cx-v{font-size:12.5px}
+  .dv-hd h1{font-size:25px}
+  .dv-hin{gap:14px}
+  .dv-scb{padding:8px 14px 8px 8px;gap:10px}
+  .dv-scb .lring{width:48px!important;height:48px!important}
+  .dv-scb .lring svg{width:100%;height:100%}
+  .dv-scb .lring b{font-size:16px}
+  .dv-scb>span:last-child{display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center;flex:1}
+  .dv-scb small{grid-column:1/-1}
+  .dv-inbox{font-size:12.5px}
+  .gx-card h2{font-size:26px}
+  .gx-card{gap:13px}
+  .gx-sub{font-size:15px}
+  .gx-list{grid-template-columns:1fr 1fr;padding:12px;gap:8px 10px}
+  .gx-list li{font-size:12.5px;align-items:flex-start;gap:7px;line-height:1.3}
+  .gx-list li .ico{margin-top:1px}
+  .gx-list li:last-child{grid-column:1/-1}
+  .gx-score{top:40px;left:-6px}
+  .report.dv{padding-bottom:90px}
+}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -2187,59 +2368,68 @@ function renderPick(i){
 }
 
 /* ---------- email gate ---------- */
+/* ================= Dec 2026 delivery: email screen, build screen and the plan, in the app's look ================= */
+const DAYS7=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+function macros(P){ if(!P||!P.kcal) return null; const f=Math.round(P.kcal*.28/9), c=Math.max(0,Math.round((P.kcal-P.protein*4-f*9)/4)); return {p:P.protein,c,f}; }
+function exParse(x){ const [n,sr]=x.split(" · "); const m=/^(\d+)\s*×/.exec(sr||""); return {n,sr:sr||"",sets:m?+m[1]:3}; }
+function takeoutMeal(P){ const t=P.takeout||""; const f=t.split(". About")[0]; return {t:"Dinner",f,k:800,p:60,out:true}; }
+function aRing(id,size,stroke,pct,col){ const r=(size-stroke)/2, C=2*Math.PI*r;
+  return `<svg viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#e9ecf3" stroke-width="${stroke}"/><circle ${id?`id="${id}"`:""} cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col||"var(--ink)"}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.max(0,Math.min(1,pct)))}" data-c="${C}" transform="rotate(-90 ${size/2} ${size/2})" style="transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1)"/></svg>`; }
+const TONE_COL={low:"#d0362f",mid:"#e0a21b",high:"#1f9d5f"};
+
 function renderGate(){
   window.spsTrack&&spsTrack("ss_gate",{},true);
-  const pre=computeResult(), S=pre.S, a=state.a;
-  const nT=[pre.L,pre.E,pre.S].reduce((n,A)=>n+A.tweaks.length,0);
+  const pre=computeResult(), S=pre.S, a=state.a, P=pre.plan, M=macros(P);
   const nV=S.verdicts.length+(state.other.trim()?1:0), nBad=S.verdicts.filter(v=>v.k==="skip"||v.k==="risk").length;
-  const rows=[
-    ["target","Your Stack Score","out of 100"],
-    ["dumbbell","Training",`${a.days} days · ${SPLIT_NAME[a.split]||"your split"}`],
-    ["trend","Progressive overload",{yes:"Hitting PRs",stuck:"Stuck",dk:"Not tracked"}[a.prog]||""],
-    ["plate","Eating","4 habits checked"],
-    ["pill","Supplements",nV?`${nV} checked${nBad?`, ${nBad} flagged`:""}`:"None taken"],
-    ["bolt","Your #1 tweak",`+ ${nT} personal tweaks`]
-  ];
-  app.innerHTML = `<div class="quiz gut"><div class="gate3 fade">
-    <div class="gt">
-      <form id="gate" class="gt-form" novalidate>
-        <span class="gt-k"><i></i>Audit complete</span>
-        <h2>${esc(VIDEO&&VIDEO.gate?VIDEO.gate:"Your Stack Score is ready.")}</h2>
-        <p class="gt-sub">I scored your training, eating and supplements against your goal to ${esc(GOAL_TEXT[a.goal]||"hit your goal")}. Where should I send your full breakdown and your free Week 1 plan?</p>
-        <div class="field"><label for="email">Email</label>
-          <input type="email" id="email" autocomplete="email" inputmode="email" placeholder="you@email.com" value="${esc(state.email)}" required>
-          <div class="err" id="err" role="alert"></div></div>
-        <div class="field"><label for="name">First name <span style="font-weight:600;color:var(--mute)">(optional)</span></label>
-          <input type="text" id="name" autocomplete="given-name" placeholder="Your first name" value="${esc(state.name)}"></div>
-        <button class="btn full gt-btn" id="show" type="submit">Unlock my breakdown and plan <b aria-hidden="true">→</b></button>
-        <p class="gt-fine">${ico("shield")}<span>Results on screen right away, plus a copy in your inbox. No spam, and I never sell your email.</span></p>
-      </form>
-      <aside class="gt-side" aria-label="Your score is ready">
-        <div class="gt-brand"><img src="/logo-b.png" alt="" width="34" height="34"><div><b>Stack Score report</b><span>${esc(state.a.goal?GOALS.find(g=>g.v===state.a.goal).t:"Built for your goal")}</span></div></div>
-        <div class="tz">
-          <div class="tz-ring">${(()=>{const r=46,C=2*Math.PI*r,col={low:"#e5483f",mid:"#e8a92a",high:"#22b06a"}[tone(pre.score)];return `<svg viewBox="0 0 108 108" aria-hidden="true"><circle cx="54" cy="54" r="${r}" fill="none" stroke="#2a3456" stroke-width="9"/><circle cx="54" cy="54" r="${r}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pre.score/100)}" transform="rotate(-90 54 54)"/></svg>`})()}
-            <div class="tz-num"><b class="tz-open">${pre.score}</b></div></div>
-          <div class="tz-copy"><span class="tz-k">Your Stack Score</span><b>${pre.weakest.score>=75?"Your next win":"Your biggest leak"}: ${esc(pre.weakest.name.toLowerCase())}</b><span>Enter your email to unlock what's costing you points and exactly how to fix it.</span></div>
+  const g=GOALS.find(x=>x.v===a.goal), d0=P.week.days[0];
+  const blur=t=>`<span class="gx-bl">${t}</span>`;
+  app.innerHTML = `<div class="quiz gut gx-wrap"><div class="gx fade">
+    <form id="gate" class="gx-card" novalidate>
+      <span class="gx-k"><i>${ico("check")}</i>Audit complete</span>
+      <h2>${esc(VIDEO&&VIDEO.gate&&VIDEO.gate!=="Your score is ready."?VIDEO.gate:"Your free Week 1 plan is ready.")}</h2>
+      <p class="gx-sub">Built for your goal to ${esc(GOAL_TEXT[a.goal]||"hit your goal")}. Where should I send it?</p>
+      <ul class="gx-list">
+        <li>${ico("flame","sm")}<span>${P.kcal?"Your exact calories and protein":"Your calorie and protein targets"}</span></li>
+        <li>${ico("dumbbell","sm")}<span>${P.week.days.length} workouts with sets and reps</span></li>
+        <li>${ico("plate","sm")}<span>A day of eating, eating out included</span></li>
+        <li>${ico("pill","sm")}<span>${nV?`My verdict on your ${nV} product${nV===1?"":"s"}${nBad?` (${nBad} to drop)`:""}`:"Which supplements are worth it"}</span></li>
+        <li>${ico("target","sm")}<span>Your Stack Score and your #1 fix</span></li>
+      </ul>
+      <div class="field"><label for="email">Email</label>
+        <input type="email" id="email" autocomplete="email" inputmode="email" placeholder="you@email.com" value="${esc(state.email)}" required>
+        <div class="err" id="err" role="alert"></div></div>
+      <div class="field"><label for="name">First name <span style="font-weight:600;color:var(--mute)">(optional)</span></label>
+        <input type="text" id="name" autocomplete="given-name" placeholder="Your first name" value="${esc(state.name)}"></div>
+      <button class="btn full gx-btn" id="show" type="submit">Show my plan <b aria-hidden="true">→</b></button>
+      <p class="gx-fine">${ico("shield","sm")}<span>Free. On screen right away, plus a copy in your inbox. No spam, and I never sell your email.</span></p>
+      <div class="gt-back"><button class="link" id="back" type="button">← Back</button></div>
+    </form>
+    <aside class="gx-prev" aria-label="A locked preview of your plan">
+      <div class="phone gx-phone"><div class="scr">
+        <div class="sbar"><span>9:41</span><span class="sb-r"><i></i><i></i><i></i></span></div>
+        <div class="ph-h"><small>Your Week 1 plan</small><b>${esc(g?g.t:"Your plan")}${P.w?` · ${P.w} lbs`:""}</b></div>
+        <div class="ac ac-cal">
+          <div class="lring" style="width:96px;height:96px">${aRing("",96,10,.72)}<div><b>${blur(P.kcal?P.kcal.toLocaleString("en-US"):"2,250")}</b><small>cal / day</small></div></div>
+          <div class="mac">${[["Protein",M?M.p:150,"var(--red)",78],["Carbs",M?M.c:220,"#4f6bed",60],["Fat",M?M.f:70,"#e0a526",52]].map(([n,v,k,w])=>`<div><span>${n}</span><b>${blur(v+" g")}</b><i style="--w:${w}%;--k:${k}"></i></div>`).join("")}</div>
         </div>
-        <ul class="tz-bars">${[pre.L,pre.E,pre.S].map(A=>`<li><span class="tz-n">${ico(AREA_ICON[A.key],"sm")} ${esc(A.name)}</span><i><u class="t-${tone(A.score)}" style="width:${Math.max(8,A.score)}%"></u></i><b aria-hidden="true">${A.score}</b>${ico("lock","sm")}</li>`).join("")}</ul>
-        <ul class="tz-unl">
-          ${a.weight?`<li>${ico("flame","sm")} Your daily calories and protein</li>`:""}
-          <li>${ico("dumbbell","sm")} Your Week 1 workouts, sets and reps</li>
-          <li>${ico("plate","sm")} A day of eating that hits your numbers</li>
-          <li>${ico("bolt","sm")} Your #1 tweak, worth the most points</li>
-          <li>${ico("check","sm")} ${nT} personal tweaks for your goal</li>
-          <li>${ico("pill","sm")} ${nV?`Verdicts on the ${nV} product${nV===1?"":"s"} you take`:"Which supplements are worth it for you"}</li>
-        </ul>
-        <div class="gt-boon"><img src="/boon.jpg" alt="" width="40" height="40"><span><b>Built by Boon Fay.</b> 225 → 175 lbs. No sponsors, no affiliate links.</span></div>
-      </aside>
-    </div>
-    <div class="gt-back"><button class="link" id="back">← Back</button></div>
+        <div class="ac">
+          <div class="ac-k"><span>Today</span><em>${esc(d0[0])} · ${esc(d0[1])}</em></div>
+          ${d0[2].slice(0,3).map(x=>{const e=exParse(x);return `<div class="wrow"><span class="lwt">${ico("dumbbell")}</span><b>${esc(e.n)}</b><em>${blur(esc(e.sr))}</em></div>`;}).join("")}
+        </div>
+        <div class="ac">
+          <div class="ac-k"><span>Your supplements</span><em>${nV?nV+" checked":"Checked"}</em></div>
+          ${(S.verdicts.length?S.verdicts.slice(0,2):[{n:"Creatine"},{n:"Fat burner"}]).map(v=>`<div class="vr"><b>${esc(v.n)}</b><span class="vk keep gx-bl">Verdict</span></div>`).join("")}
+        </div>
+      </div></div>
+      <div class="fl gx-score"><span class="fl-n">${pre.score}</span><span><b>Your Stack Score</b><small>${esc(pre.band)}</small></span></div>
+      <div class="gx-lock">${ico("lock","sm")}<span>Unlocks with your email</span></div>
+    </aside>
   </div></div>`;
   document.getElementById("back").onclick=()=>{ state.pickOpen=!!state.takes; go(STEPS.length); };
   document.getElementById("gate").onsubmit=e=>{
     e.preventDefault();
     const nm=document.getElementById("name").value.trim(), em=document.getElementById("email").value.trim(), err=document.getElementById("err");
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){err.textContent="Enter a valid email so I can send your results.";return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){err.textContent="Enter a valid email so I can send your plan.";return;}
     state.name=nm?nm.charAt(0).toUpperCase()+nm.slice(1):""; state.email=em;
     state.result=computeResult();
     // Hand the answers to the app on this same site, so the plan builder starts pre-filled and never asks for the email again.
@@ -2260,22 +2450,29 @@ function renderGate(){
 
 /* ---------- the "working on it" beat ---------- */
 function renderCalc(){
-  const n=state.picked.size;
-  const steps=["Scoring your training","Scoring your eating",n?`Checking ${n} product${n===1?"":"s"} against my 47 verdicts`:"Checking your supplements","Building your tweaks to "+(GOAL_TEXT[state.a.goal]||"hit your goal")];
-  app.innerHTML = `<div class="quiz gut"><div class="qwrap"><section class="qcard calcwrap fade">
-    <div class="calc-logo"><span class="spin" aria-hidden="true"></span><img src="/logo-b.png" alt="Six-Pack Stack" width="64" height="64"></div>
-    <span class="calc-brand">SIX-PACK <b>STACK</b></span>
-    <h2>Running your audit${state.name?", "+esc(state.name):""}…</h2>
-    <ul class="calc">${steps.map(s=>`<li><i>${ico("check")}</i>${esc(s)}</li>`).join("")}</ul>
-  </section></div></div>`;
-  const lis=[...app.querySelectorAll(".calc li")], gap=reduce?60:520;
-  lis.forEach((li,k)=>setTimeout(()=>li.classList.add("on"),gap*(k+1)));
-  setTimeout(async()=>{ await Promise.race([state.sending,new Promise(r=>setTimeout(r,2500))]); go(RES); }, gap*(lis.length+1));
+  const r=state.result||computeResult(), P=r.plan, n=state.picked.size+(state.other.trim()?1:0);
+  const steps=[
+    ["flame","Your calories",P.kcal?`${P.kcal.toLocaleString("en-US")} a day`:"Targets set"],
+    ["egg","Your protein",P.kcal?`${P.protein} g a day`:"100+ g a day"],
+    ["dumbbell","Your workouts",P.week.name.replace(/, twice through/,"")],
+    ["plate","Your meals",`${P.meals.length} meals + eating out`],
+    ["pill","Your supplements",n?`${n} checked against 47 verdicts`:"Nothing to drop"],
+    ["target","Your Stack Score",`${r.score} out of 100`]
+  ];
+  app.innerHTML = `<div class="quiz gut"><div class="cx fade">
+    <div class="cx-ring"><div class="lring" style="width:132px;height:132px">${aRing("cxArc",132,10,0,"var(--red)")}<div><b id="cxPct">0%</b><small>building</small></div></div></div>
+    <h2>Building your plan${state.name?", "+esc(state.name):""}…</h2>
+    <p class="cx-sub">Built from your answers. This takes a few seconds.</p>
+    <ul class="cx-list">${steps.map(([i,t,v])=>`<li><span class="cx-i">${ico(i,"sm")}</span><span class="cx-t">${esc(t)}</span><b class="cx-v">${esc(v)}</b><span class="cx-c">${ico("check","sm")}</span></li>`).join("")}</ul>
+  </div></div>`;
+  const lis=[...app.querySelectorAll(".cx-list li")], gap=reduce?60:620, arc=document.getElementById("cxArc"), C=+arc.dataset.c, pct=document.getElementById("cxPct");
+  lis.forEach((li,k)=>setTimeout(()=>{ li.classList.add("on"); const v=Math.round((k+1)/lis.length*100); arc.style.strokeDashoffset=C*(1-v/100); pct.textContent=v+"%"; },gap*(k+1)));
+  setTimeout(async()=>{ await Promise.race([state.sending,new Promise(r=>setTimeout(r,2500))]); go(RES); }, gap*(lis.length+1)+250);
 }
 
 /* ---------- results ---------- */
 document.addEventListener("click",e=>{ const a=e.target.closest&&e.target.closest("a"); if(!a||!window.spsTrack) return; const h=a.getAttribute("href")||"";
-  if(h.startsWith("/app/lead")||h.startsWith("/free-stack")) spsTrack("ss_plan_tap",{where:a.closest(".dock")?"dock":a.closest(".appad")?"appad":a.closest(".pot")?"potential":a.closest(".cta")?"cta":"other"});
+  if(h.startsWith("/app/lead")||h.startsWith("/free-stack")) spsTrack("ss_plan_tap",{where:a.closest(".dock")?"dock":a.closest(".appad")?"appad":a.closest(".dv-next")?"plan-"+dv.tab:a.closest(".pot")?"potential":a.closest(".cta")?"cta":"other"});
   else if(h.startsWith("/app/verdict")) spsTrack("ss_verdict_tap",{id:h.split("/")[3].split("?")[0]});
   else if(h.startsWith("/?src")||h==="/") spsTrack("ss_coach_tap"); },true);
 function ring(score,size,stroke){
@@ -2438,83 +2635,157 @@ function planSection(r){
   </section>`;
 }
 
+const dv={tab:"today",day:0,sets:new Set(),meals:new Set(),out:false};
+function dvNext(){
+  return `<a class="dv-next" href="${PLAN_URL}"><span class="dv-ni">${ico("bolt")}</span><span><b>That's week 1. Want all 12?</b><small>The app adjusts your plan every week, with form videos and food scanning.</small></span><em>Continue →</em></a>`;
+}
+function dvToday(r){
+  const P=r.plan, M=macros(P), d0=P.week.days[0], S=r.S;
+  const nBad=S.verdicts.filter(v=>v.k==="skip"||v.k==="risk").length;
+  const nums = P.kcal ? `<section class="dv-card dv-cal">
+      <div class="dv-ch"><b>Your daily numbers</b><span>From ${P.w} lbs · ${esc(state.a.days)} days</span></div>
+      <div class="dv-calrow">
+        <div class="lring dv-ring" style="width:150px;height:150px">${aRing("",150,13,1)}<div><b>${P.kcal.toLocaleString("en-US")}</b><small>calories a day</small></div></div>
+        <div class="dv-mac">${[["Protein",M.p,"var(--red)"],["Carbs",M.c,"#4f6bed"],["Fat",M.f,"#e0a526"]].map(([n,v,k])=>`<div><i style="background:${k}"></i><span>${n}</span><b>${v} g</b></div>`).join("")}</div>
+      </div>
+      <p class="dv-tip">Hit your protein every day. Calories within about 100.</p>
+    </section>`
+    : `<section class="dv-card">
+      <div class="dv-ch"><b>Get your exact numbers</b><span>One number left</span></div>
+      <p class="dv-tip" style="margin:0">Add your weight and I'll set your calories and protein.</p>
+      <form class="dv-wt" id="dvWt" novalidate><div class="wt-box"><input id="dvW" type="number" inputmode="numeric" min="80" max="500" placeholder="180" aria-label="Your weight in pounds"><span>lbs</span></div><button class="btn sm" type="submit">Get my numbers</button></form>
+    </section>`;
+  return `${nums}
+    <button type="button" class="dv-card dv-link" data-go="train">
+      <div class="dv-ch"><b>Today's workout</b><span>${esc(d0[0])} · ${esc(d0[1])}</span></div>
+      ${d0[2].slice(0,3).map(x=>{const e=exParse(x);return `<div class="wrow"><span class="lwt">${ico("dumbbell")}</span><b>${esc(e.n)}</b><em>${esc(e.sr)}</em></div>`;}).join("")}
+      <span class="dv-go">Start workout →</span>
+    </button>
+    <section class="dv-card dv-fix">
+      <div class="dv-ch"><b>Your #1 fix</b><span class="dv-gain">+${Math.max(1,r.pot1-r.score)} points</span></div>
+      <p class="dv-fixt">${esc(r.top.t)}</p>
+      <p class="dv-tip" style="margin:0">${esc(r.top.b)}</p>
+    </section>
+    <div class="dv-two">
+      <button type="button" class="dv-card dv-link dv-mini" data-go="food"><span class="dv-mi">${ico("plate")}</span><b>A day of eating</b><small>${P.meals.length} meals + eating out</small></button>
+      <button type="button" class="dv-card dv-link dv-mini" data-go="supps"><span class="dv-mi">${ico("pill")}</span><b>Your supplements</b><small>${S.verdicts.length?`${S.verdicts.length} checked${nBad?` · ${nBad} to drop`:""}`:"Nothing wasted"}</small></button>
+    </div>
+    ${dvNext()}`;
+}
+function dvTrain(r){
+  const P=r.plan, days=P.week.days, cur=days[dv.day]||days[0];
+  const used=new Set(days.map(d=>d[0]));
+  const ex=cur[2].map(exParse), total=ex.reduce((n,e)=>n+e.sets,0), done=ex.reduce((n,e,i)=>n+[...Array(e.sets).keys()].filter(j=>dv.sets.has(`${dv.day}-${i}-${j}`)).length,0);
+  return `<section class="dv-card">
+      <div class="dv-ch"><b>This week</b><span>${esc(P.week.name)}</span></div>
+      <div class="dv-week">${DAYS7.map(d=>{const i=days.findIndex(x=>x[0]===d);return i<0?`<span class="dv-wd rest"><small>${d}</small><i>Rest</i></span>`:`<button type="button" class="dv-wd${i===dv.day?" on":""}" data-day="${i}"><small>${d}</small><i>${esc(days[i][1].replace("Full body ","FB ").replace("Upper ","Up ").replace("Lower ","Lo "))}</i></button>`;}).join("")}</div>
+    </section>
+    <section class="dv-card">
+      <div class="dv-ch"><b>${esc(cur[0])} · ${esc(cur[1])}</b><span>${done} / ${total} sets</span></div>
+      <i class="dv-bar"><u style="width:${total?done/total*100:0}%"></u></i>
+      <div class="dv-exs">${ex.map((e,i)=>{ const all=[...Array(e.sets).keys()].every(j=>dv.sets.has(`${dv.day}-${i}-${j}`));
+        return `<div class="dv-ex${all?" done":""}"><span class="lwt">${ico("dumbbell")}</span><span class="dv-en"><b>${esc(e.n)}</b><small>${esc(e.sr)}</small></span>
+          <span class="dm-sets">${[...Array(e.sets).keys()].map(j=>{const k=`${dv.day}-${i}-${j}`,on=dv.sets.has(k);return `<button type="button" class="dm-set${on?" on":""}" data-set="${k}" aria-label="${esc(e.n)} set ${j+1}${on?", done":""}">${on?ico("check"):j+1}</button>`;}).join("")}</span></div>`;}).join("")}</div>
+      ${done===total&&total?`<div class="dm-win"><b>Workout done.</b> Next time, add 5 lbs to every lift where you hit the top of the range.</div>`:`<p class="dv-tip">Tap a number to log a set. Start with a weight you could lift for 2 more reps.</p>`}
+    </section>
+    <section class="dv-card">
+      <div class="dv-ch"><b>How to progress</b></div>
+      <p class="dv-tip" style="margin:0">${esc(P.week.note)} When you hit the top of the rep range on every set, add 5 lbs next time.</p>
+    </section>
+    ${dvNext()}`;
+}
+function dvFood(r){
+  const P=r.plan, list=P.meals.map((m,i)=>(i===3&&dv.out)?takeoutMeal(P):m);
+  let k=0,pr=0; list.forEach((m,i)=>{ if(dv.meals.has(i)){k+=m.k;pr+=m.p;} });
+  const K=P.kcal||list.reduce((n,m)=>n+m.k,0), PR=P.protein||list.reduce((n,m)=>n+m.p,0);
+  return `<section class="dv-card dv-cal">
+      <div class="dv-ch"><b>Today</b><span>Tap a meal to log it</span></div>
+      <div class="dv-calrow">
+        <div class="lring dv-ring" style="width:132px;height:132px">${aRing("",132,12,k/K)}<div><b>${k.toLocaleString("en-US")}</b><small>of ${K.toLocaleString("en-US")} cal</small></div></div>
+        <div class="dv-stats"><div><span>Protein</span><b>${pr} / ${PR} g</b><i><u style="width:${Math.min(100,pr/PR*100)}%"></u></i></div><div><span>Left today</span><b>${Math.max(0,K-k).toLocaleString("en-US")} cal</b></div></div>
+      </div>
+    </section>
+    ${list.map((m,i)=>{const on=dv.meals.has(i);return `<button type="button" class="dv-meal${on?" on":""}" data-meal="${i}"><span class="dm-mt"><small>${esc(m.t)}${m.out?" · eating out":""}</small><b>${esc(m.f)}</b><em>~${m.k} cal · ${m.p} g protein</em></span><span class="dm-add">${on?ico("check"):"+"}</span></button>`;}).join("")}
+    <button type="button" class="dm-swap dv-swap" data-out>${dv.out?"↺ Cook dinner instead":"Eating out tonight? Swap dinner"}</button>
+    <p class="dv-tip">Swap any meal for one with the same protein. Amounts are a starting point.</p>
+    ${dvNext()}`;
+}
+function dvSupps(r){
+  const S=r.S, other=state.other.trim();
+  const lab={worth:["keep","Keep"],situational:["sw","Depends"],skip:["drop","Drop"],risk:["drop","Risky"]};
+  const card=p=>`<div class="dv-sup"><div class="dv-sh"><b>${esc(p.n)}</b><span class="vk ${lab[p.k][0]}">${lab[p.k][1]}</span></div>
+      <p>${esc(p.h.replace(/\.?$/,"."))}${(p.k==="skip"||p.k==="situational")&&p.s?` <b>Cheaper swap:</b> ${esc(p.s)}.`:""}</p>
+      ${p.k==="risk"?"":`<a class="dv-sl" href="${VERDICT_URL(p.id)}">See the full breakdown →</a>`}</div>`;
+  const nKeep=S.verdicts.filter(v=>v.k==="worth").length, nDrop=S.verdicts.filter(v=>v.k==="skip"||v.k==="risk").length;
+  return `<section class="dv-card dv-waste">
+      <div class="dv-ch"><b>Your supplements</b><span>${S.verdicts.length+(other?1:0)} checked</span></div>
+      <div class="dv-wr"><div><small>Wasted a year</small><b class="${S.wasteYear>0?"bad":""}">${S.wasteYear>0?money(S.wasteYear):"$0"}</b></div><div><small>Keep</small><b>${nKeep}</b></div><div><small>Drop</small><b>${nDrop}</b></div></div>
+    </section>
+    ${S.verdicts.map(card).join("")}
+    ${other?`<div class="dv-sup"><div class="dv-sh"><b>${esc(other)}</b><span class="vk sw">Check</span></div><p>I'd need to see the label.</p><a class="dv-sl" href="${LOOKUP_URL}">Look it up in Stack Check →</a></div>`:""}
+    ${S.missingCreatine?`<div class="dv-sup add"><div class="dv-sh"><b>Add: creatine</b><span class="vk keep">Worth it</span></div><p>Plain creatine monohydrate, 3–5 g a day, any time. About $10 a month. The most researched supplement there is for strength and muscle.</p></div>`:""}
+    ${!S.verdicts.length&&!other?`<p class="dv-tip">You're not wasting money on supplements. Food and training do the heavy lifting.</p>`:""}
+    <p class="dv-fine">From my Beyond the Label investigation. General information, not medical advice. Check with your doctor before stopping anything prescribed.${S.gearSpent>0?` Plus about ${money(S.gearSpent)} already spent on gadgets and tests that don't work.`:""}</p>
+    ${dvNext()}`;
+}
+function dvScore(r){
+  const rows=answerRows(r), nFix=rows.filter(x=>x.st!=="good").length, ST={good:"Working",fix:"Tweak",leak:"Leak"};
+  return `<section class="dv-card dv-sc">
+      <div class="lring dv-ring" style="width:150px;height:150px">${aRing("dvArc",150,13,r.score/100,TONE_COL[r.tone])}<div><b>${r.score}</b><small>out of 100</small></div></div>
+      <div class="dv-sct"><span class="rband b-${r.tone}">${esc(r.band)}</span><p>${esc(readOn(r))}</p></div>
+    </section>
+    <section class="dv-card">
+      <div class="dv-ch"><b>Where your score goes</b></div>
+      ${[["Today",r.score],["Do your #1 fix",r.pot1],["Do every tweak",r.potAll]].map(([n,v],i)=>`<div class="dv-pot"><span>${n}</span><i><u class="p${i}" style="width:${v}%"></u></i><b>${v}</b></div>`).join("")}
+    </section>
+    ${[r.weakest,...r.areas.filter(A=>A!==r.weakest)].map(A=>`<details class="dv-card dv-area"${A===r.weakest?" open":""}><summary><span class="lwt">${ico(AREA_ICON[A.key])}</span><span class="dv-en"><b>${esc(A.name)}</b><small>${esc(areaLine(A))}</small></span><b class="dv-as t-${tone(A.score)}">${A.score}</b></summary>
+      ${A.good.length?`<div class="working">${ico("check")}<p>${A.good.map(esc).join(" ")}</p></div>`:""}
+      ${A.tweaks.length?tweakList(A.tweaks):""}</details>`).join("")}
+    <section class="ans" aria-label="Your answers, scored">
+      <div class="ans-h"><div><h2>${nFix?`${nFix} of ${rows.length} habits need a change`:"Every habit is working"}</h2></div></div>
+      <ul class="ans-list">${rows.map(x=>`<li class="st-${x.st}"><span class="ai">${ico(x.i)}</span><div class="at"><span class="aq">${esc(x.q)}</span><b>${esc(x.ans)}</b><span class="an">${esc(x.note)}</span></div><span class="as">${ST[x.st]}</span></li>`).join("")}</ul>
+    </section>
+    ${dvNext()}`;
+}
+const DV_TABS=[["today","Today","target"],["train","Train","dumbbell"],["food","Food","plate"],["supps","Supps","pill"],["score","Score","chart"]];
+function dvPaint(r){
+  const el=document.getElementById("dvPanel"); if(!el) return;
+  el.innerHTML={today:dvToday,train:dvTrain,food:dvFood,supps:dvSupps,score:dvScore}[dv.tab](r);
+  app.querySelectorAll(".dv-tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===dv.tab)));
+  const f=document.getElementById("dvWt");
+  if(f) f.onsubmit=e=>{ e.preventDefault(); const n=Math.round(Number(document.getElementById("dvW").value)); if(n>=80&&n<=500){ state.a.weight=n; state.result=computeResult(); dvPaint(state.result); } };
+}
 function renderResults(){
   const r=state.result||computeResult();
   const g=GOALS.find(x=>x.v===state.a.goal);
-  const today=new Date().toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
-  const planBtn=(label,cls="")=>`<a class="btn full ${cls}" href="${PLAN_URL}">${label}</a>`;
-  const potRow=(label,val,cls)=>`<div class="pot-row ${cls}"><div><span>${label}</span><b data-count="${val}">0</b></div><i><u style="--w:${val}%"></u></i></div>`;
-  const order=[r.weakest,...r.areas.filter(A=>A!==r.weakest)];
-  const rows=answerRows(r), nFix=rows.filter(x=>x.st!=="good").length;
-  const ST={good:"Working",fix:"Tweak",leak:"Leak"};
-  app.innerHTML = `<div class="report">
-  <section class="rhead">
-    <div class="rh-bg" aria-hidden="true"></div>
-    <div class="in gut rh-in">
-      <div class="rh-left pop">
-        <div class="rh-meta"><span>Stack Score report</span>${state.name?`<span>${esc(state.name)}</span>`:""}<span>${today}</span>${g?`<span>Goal: ${esc(g.t.toLowerCase())}</span>`:""}</div>
-        <div class="rh-score">
-          <div class="big-ring">${gradRing("mainArc",220,16,r.score)}<div class="br-num"><b id="sc">0</b><span>out of 100</span></div></div>
-          <div class="rh-copy">
-            <span class="rband b-${r.tone}">${esc(r.band)}</span>
-            <h1>${state.name?esc(state.name)+", your":"Your"} Stack Score is <em>${r.score}</em>.</h1>
-            <p>${esc(readOn(r))}</p>
-            ${state.email?`<p class="inbox-note">${ico("mail")}<span>A copy is in your inbox. Not there? Check <b>Promotions</b> and drag it to <b>Primary</b>, so the rest of my emails reach you.</span></p>`:""}
-          </div>
-        </div>
-        <div class="rh-areas">${r.areas.map(A=>`<a href="#a-${A.key}" class="rha"><span class="rha-i">${ico(AREA_ICON[A.key])}</span><span class="rha-t">${esc(A.name)}</span><b class="t-${tone(A.score)}">${A.score}</b></a>`).join("")}</div>
-      </div>
-      <div class="rh-right pop" style="animation-delay:.2s">
-        <div class="pot">
-          <span class="pot-k">Your potential</span>
-          <p class="pot-h">Where your score goes when you make the changes</p>
-          ${potRow("Today",r.score,"now")}
-          ${potRow("Do your #1 tweak",r.pot1,"one")}
-          ${potRow("Do all your tweaks",r.potAll,"all")}
-          ${planBtn("Build my free plan →")}
-          <p class="pot-f">Your free plan walks you through every tweak, built from your answers.</p>
-        </div>
-      </div>
+  dv.tab="today"; dv.day=0; dv.sets=new Set(); dv.meals=new Set(); dv.out=false;
+  const today=new Date().toLocaleDateString("en-US",{month:"short",day:"numeric"});
+  app.innerHTML = `<div class="report dv">
+  <header class="dv-hd"><div class="in gut dv-hin">
+    <div class="dv-hl pop">
+      <span class="dv-k">Your free Week 1 plan · ${today}</span>
+      <h1>${state.name?esc(state.name)+", here's":"Here's"} your plan to ${esc(GOAL_TEXT[state.a.goal]||"hit your goal")}.</h1>
+      ${state.email?`<p class="dv-inbox">${ico("mail","sm")}<span>A copy is on its way to <b>${esc(state.email)}</b>.</span></p>`:""}
     </div>
-  </section>
-
-  <div class="in gut rbody">
-    <div class="prio pop" style="animation-delay:.35s">
-      <div class="prio-ico" aria-hidden="true">${ico("bolt")}</div>
-      <div>
-        <span class="eyebrow">Your #1 tweak · ${esc(r.weakest.name)}</span>
-        <span class="t">${esc(r.top.t)}</span>
-        <p>${esc(r.top.b)}</p>
-        <p class="small muted">Why: ${esc(r.top.w)}</p>
-      </div>
-      <span class="prio-gain">+${Math.max(1,r.pot1-r.score)}<small>points</small></span>
-    </div>
-
-    ${planSection(r)}
-
-    <section class="ans pop" style="animation-delay:.45s" aria-label="Your answers, scored">
-      <div class="ans-h"><div><span class="eyebrow">Your answers, scored</span><h2>${nFix?`${nFix} of ${rows.length} habits need a change`:"Every habit is working"}</h2></div>
-        <div class="ans-key"><span class="k-good">Working</span><span class="k-fix">Tweak</span><span class="k-leak">Leak</span></div></div>
-      <ul class="ans-list">${rows.map(x=>`<li class="st-${x.st}"><span class="ai">${ico(x.i)}</span><div class="at"><span class="aq">${esc(x.q)}</span><b>${esc(x.ans)}</b><span class="an">${esc(x.note)}</span></div><span class="as">${ST[x.st]}</span></li>`).join("")}</ul>
-    </section>
-
-    ${order.map(A=>areaCard(A, A.key==="supp"?verdictLabel(r.S):"")).join("")}
-
-    <section class="appad pop" style="animation-delay:.2s" aria-label="Your next step: the Six-Pack Stack app">
+    <button type="button" class="dv-scb pop" data-go="score" style="animation-delay:.1s"><span class="lring" style="width:64px;height:64px">${aRing("",64,7,r.score/100,TONE_COL[r.tone])}<span><b>${r.score}</b></span></span><span><small>Stack Score</small><b>${esc(r.band)}</b><em>See why →</em></span></button>
+  </div></header>
+  <div class="dv-tw"><nav class="dv-tabs in gut" role="tablist" aria-label="Your plan">${DV_TABS.map(([k,t,i])=>`<button type="button" role="tab" class="dv-tab" data-tab="${k}">${ico(i,"sm")}<span>${t}</span></button>`).join("")}</nav></div>
+  <main class="dv-main in gut"><div class="dv-panel pop" id="dvPanel" style="animation-delay:.15s"></div></main>
+  <div class="in gut rbody dv-after">
+    <section class="appad" aria-label="Your next step: the Six-Pack Stack app">
       <div class="aa-glow" aria-hidden="true"></div>
       <div class="aa-copy">
-        <span class="aa-k"><i></i>Your next step · free</span>
-        <h2>${state.name?esc(state.name)+", here's":"Here's"} your plan to go from <em>${r.score}</em> to <em>${r.potAll}</em>.</h2>
-        <p class="aa-sub">That's week 1. My Six-Pack Stack app runs all 12 weeks and adjusts them for you: your full plan to ${esc(GOAL_TEXT[state.a.goal]||"hit your goal")}, built from the answers you just gave me.</p>
+        <span class="aa-k"><i></i>Your next step</span>
+        <h2>That's week 1. My app runs all <em>12</em>.</h2>
+        <p class="aa-sub">The Six-Pack Stack app takes this exact plan and adjusts it every week, so you always know what's next to ${esc(GOAL_TEXT[state.a.goal]||"hit your goal")}. Your answers carry over.</p>
         <ul class="aa-list">
-          <li><span>${ico("bolt")}</span><div><b>Your #1 tweak is built into week 1</b><small>${esc(r.top.t)}</small></div></li>
-          <li><span>${ico("scan")}</span><div><b>Scan any supplement before you buy it</b><small>Barcode or label, and you see my verdict right there in the store</small></div></li>
-          <li><span>${ico("plate")}</span><div><b>Meals built around what you actually eat</b><small>Tell it your go-to meals and takeout spots and it plans around them. Snap anything else and it logs it</small></div></li>
-          <li><span>${ico("dumbbell")}</span><div><b>Workouts on the days you pick</b><small>A form video on every move and today's target, so you get stronger every week</small></div></li>
-          <li><span>${ico("chart")}</span><div><b>Calories that adjust to your real trend</b><small>See the date you'll hit your goal, and stop guessing</small></div></li>
+          <li><span>${ico("dumbbell")}</span><div><b>Log every workout</b><small>Form videos on every move and smart weight targets, so you get stronger every week</small></div></li>
+          <li><span>${ico("scan")}</span><div><b>Scan your food</b><small>Snap a meal or a barcode and it logs it against your numbers</small></div></li>
+          <li><span>${ico("chart")}</span><div><b>A plan that adjusts</b><small>Calories follow your real trend, and you see the date you'll hit your goal</small></div></li>
+          <li><span>${ico("pill")}</span><div><b>Check any supplement</b><small>See my verdict before you buy it</small></div></li>
         </ul>
-        <a class="btn aa-btn" href="${PLAN_URL}">Build my free plan <b aria-hidden="true">→</b></a>
-        <div class="aa-micro"><span>2 minutes</span><span>Your answers carry over</span><span>First 2 weeks free</span></div>
+        <a class="btn aa-btn" href="${PLAN_URL}">Continue in the app <b aria-hidden="true">→</b></a>
+        <div class="aa-micro"><span>Your answers carry over</span><span>First 2 weeks free</span><span>Cancel anytime</span></div>
       </div>
       <div class="aa-phones" aria-hidden="true">
         <div class="ph3 p-l"><img src="/img/app/lp-scan.jpg" alt="" loading="lazy"></div>
@@ -2524,42 +2795,48 @@ function renderResults(){
         <span class="chip c2">${r.score} → ${r.potAll}</span>
       </div>
     </section>
-
     ${coachOffer(r)}
-
     <div class="rfoot">
       <div class="share">
         <b>Know someone who needs this?</b>
-        <p class="small muted">Send them the audit. It's free and takes 60 seconds.</p>
+        <p class="small muted">Send them the Stack Score. It's free and takes 60 seconds.</p>
         <code id="shareurl">${SHARE_URL}</code>
         <button class="btn ghost sm full" id="share">Copy link</button>
       </div>
       <div class="stack-mini">
         <p class="small muted">${ico("mail","sm")} A copy is on its way to <b style="color:var(--ink)">${esc(state.email)}</b>.${state.sent?"":" Check your promotions tab if you don't see it."}</p>
-        <button class="link" id="redo">Retake the audit</button>
+        <button class="link" id="redo">Retake the Stack Score</button>
       </div>
     </div>
   </div>
-  <div class="dock" id="dock" aria-hidden="true"><div class="dock-in"><div><b>${r.score} → ${r.potAll}</b><span>Your plan gets you there</span></div><a class="btn sm" href="${PLAN_URL}" tabindex="-1">Build my free plan →</a></div></div>
+  <div class="dock" id="dock" aria-hidden="true"><div class="dock-in"><div><b>Run all 12 weeks</b><span>First 2 weeks free</span></div><a class="btn sm" href="${PLAN_URL}" tabindex="-1">Continue →</a></div></div>
   </div>`;
-
-  // animate: main ring, numbers, potential bars
-  requestAnimationFrame(()=>{
-    app.querySelectorAll("circle[data-c]").forEach(c=>{ c.style.transition=reduce?"none":"stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)"; c.style.strokeDashoffset=c.dataset.c*(1-c.dataset.s/100); });
-    setTimeout(()=>app.querySelectorAll(".pot u").forEach(u=>u.classList.add("go")),350);
+  dvPaint(r);
+  const tw=app.querySelector(".dv-tw");
+  const show=t=>{ dv.tab=t; dvPaint(state.result||r);
+    const mt=app.querySelector(".dv-main").getBoundingClientRect().top+scrollY-(document.querySelector(".top")?.offsetHeight||0)-tw.offsetHeight;
+    if(scrollY>mt+2 || tw.getBoundingClientRect().top>innerHeight*.6) window.scrollTo({top:mt,behavior:reduce?"auto":"smooth"});
+    window.spsTrack&&spsTrack("ss_plan_tab",{tab:t}); };
+  app.querySelectorAll(".dv-tab").forEach(b=>b.onclick=()=>show(b.dataset.tab));
+  app.querySelector(".dv-scb").onclick=()=>show("score");
+  document.getElementById("dvPanel").addEventListener("click",e=>{
+    const b=e.target.closest("button,[data-go]"); if(!b) return;
+    if(b.dataset.go){ show(b.dataset.go); return; }
+    if(b.dataset.day){ dv.day=+b.dataset.day; }
+    else if(b.dataset.set){ dv.sets.has(b.dataset.set)?dv.sets.delete(b.dataset.set):dv.sets.add(b.dataset.set); }
+    else if(b.dataset.meal){ const i=+b.dataset.meal; dv.meals.has(i)?dv.meals.delete(i):dv.meals.add(i); }
+    else if(b.hasAttribute("data-out")){ dv.out=!dv.out; }
+    else return;
+    dvPaint(state.result||r);
   });
-  countTo(document.getElementById("sc"),r.score,1600);
-  app.querySelectorAll("[data-count]").forEach((n,i)=>setTimeout(()=>countTo(n,+n.dataset.count,1200),400+i*250));
-
-  // dock appears once the potential card scrolls away
-  const dock=document.getElementById("dock"), pot=app.querySelector(".pot"), ctaBox=app.querySelector(".rbody .appad");
-  const vis={pot:true,cta:false,potAbove:false};
-  const upd=()=>{ const on=!vis.pot && vis.potAbove && !vis.cta; dock.classList.toggle("on",on); dock.setAttribute("aria-hidden",String(!on)); dock.querySelector("a").tabIndex=on?0:-1; };
+  // dock: after the header scrolls away, until the app section is on screen
+  const dock=document.getElementById("dock"), hd=app.querySelector(".dv-hd"), ad=app.querySelector(".appad");
+  const vis={hd:true,ad:false};
+  const upd=()=>{ const on=!vis.hd && !vis.ad; dock.classList.toggle("on",on); dock.setAttribute("aria-hidden",String(!on)); dock.querySelector("a").tabIndex=on?0:-1; };
   if("IntersectionObserver" in window){
-    new IntersectionObserver(es=>es.forEach(e=>{ vis.pot=e.isIntersecting; vis.potAbove=e.boundingClientRect.top<0; upd(); })).observe(pot);
-    new IntersectionObserver(es=>es.forEach(e=>{ vis.cta=e.isIntersecting; upd(); })).observe(ctaBox);
+    new IntersectionObserver(es=>es.forEach(e=>{ vis.hd=e.isIntersecting; upd(); })).observe(hd);
+    new IntersectionObserver(es=>es.forEach(e=>{ vis.ad=e.isIntersecting; upd(); })).observe(ad);
   }
-
   document.getElementById("share").onclick=async e=>{
     const b=e.currentTarget;
     window.spsTrack&&spsTrack("ss_share");
@@ -2569,6 +2846,7 @@ function renderResults(){
   };
   document.getElementById("redo").onclick=()=>{state.a={};state.picked.clear();state.none=false;state.takes=null;state.pickOpen=false;state.other="";state.result=null;state.showAll=false;go(0);};
 }
+
 render();
 </script>
 </body>
