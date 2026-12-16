@@ -7,7 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="The free 60-second audit of how you lift, how you eat and what you take, with exactly what to tweak to hit your goal. By Boon Fay.">
 <meta name="theme-color" content="#ffffff">
-<meta property="og:title" content="What's your Stack Score?">
+<meta property="og:title" content="Your free Week 1 plan, built in 60 seconds">
 <meta property="og:description" content="Free 60-second audit of your training, eating and supplements, with exactly what to tweak to hit your goal.">
 <meta property="og:image" content="https://boonfay.com/og-coaching.jpg">
 <link rel="icon" href="/logo-b.png">
@@ -1016,6 +1016,167 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .wk-meals li div{display:flex;flex-direction:column;gap:2px;min-width:0}
 .wk-meals li span{font-size:14px;color:var(--mute,#5b6584)}
 .wk-meals li em{font-style:normal;font-weight:800;white-space:nowrap}
+
+/* ================= Dec 2026 landing: the free plan, in the app's look ================= */
+.lph{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 85% 20%,#e6eaf6 0,transparent 60%),var(--bg);border-bottom:1px solid var(--line)}
+.lph-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;padding-block:72px 80px}
+.lph-text{display:flex;flex-direction:column;gap:20px;max-width:520px;min-width:0}
+.lph h1{font-size:clamp(38px,5.2vw,60px);line-height:1.02;font-weight:900;letter-spacing:-.035em}
+.lph h1 em{font-style:normal;color:var(--red)}
+.lsub{font-size:18px;line-height:1.55;color:var(--ink2);max-width:470px}
+.lpill{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--ink2);box-shadow:0 2px 8px rgba(20,28,51,.05)}
+.lpill i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px var(--green-bg)}
+.lph .btn{width:100%;max-width:420px;height:60px;font-size:18px;border-radius:14px}
+.lph .micro{max-width:420px}
+.lby{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--mute)}
+.lby img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:var(--shadow)}
+.lby b{color:var(--ink)}
+.lph-art{display:flex;justify-content:center;min-width:0}
+
+/* phone graphic */
+.pa{position:relative;width:310px;max-width:100%;padding:24px 0}
+.phone{background:#0f1527;border-radius:48px;padding:10px;box-shadow:0 40px 80px rgba(20,28,51,.28),0 0 0 1px rgba(20,28,51,.4)}
+.scr{background:#f3f4f8;border-radius:39px;padding:14px 14px 18px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.sbar{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;padding:2px 10px 4px}
+.sb-r{display:flex;gap:3px}.sb-r i{width:14px;height:8px;border-radius:2px;background:var(--ink);opacity:.8}
+.ph-h{display:flex;flex-direction:column;padding:0 4px 2px}
+.ph-h small{font-size:11.5px;color:var(--mute);font-weight:600}
+.ph-h b{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.ac{background:#fff;border-radius:20px;padding:13px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px rgba(20,28,51,.04)}
+.ac-k{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:700;color:var(--mute)}
+.ac-k em{font-style:normal;color:var(--ink)}
+.ac-k em.gn{color:var(--green);background:var(--green-bg);border-radius:99px;padding:2px 8px}
+.ac-cal{flex-direction:row;align-items:center;gap:14px}
+.lring{position:relative;flex:none}
+.lring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.lring circle{fill:none}
+.rg-bg{stroke:#edf0f6}
+.rg-fg{stroke:var(--ink);stroke-linecap:round;stroke-dashoffset:var(--off);animation:rgIn 1.4s .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rgIn{from{stroke-dashoffset:var(--c)}}
+.lring>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.lring b{font-size:20px;font-weight:900;letter-spacing:-.02em}
+.lring small{font-size:10.5px;color:var(--mute);font-weight:600;margin-top:2px}
+.mac{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+.mac>div{display:grid;grid-template-columns:1fr auto;gap:3px 6px;font-size:11.5px}
+.mac span{color:var(--mute);font-weight:600}.mac b{font-weight:800}
+.mac i{grid-column:1/-1;height:5px;border-radius:9px;background:#edf0f6;position:relative;overflow:hidden}
+.mac i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--k);border-radius:9px}
+.wrow{display:flex;align-items:center;gap:10px;font-size:13px}
+.wrow b{flex:1;font-weight:700}.wrow em{font-style:normal;font-weight:800;font-size:12.5px}
+.lwt{width:30px;height:30px;border-radius:9px;background:#eef1f8;display:grid;place-items:center;flex:none}
+.lwt .ico{width:16px;height:16px}
+.vr{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.vr b{font-weight:700}
+.vk{font-size:11.5px;font-weight:800;border-radius:99px;padding:3px 10px}
+.vk.keep{background:var(--green-bg);color:var(--green)}
+.vk.drop{background:var(--red-bg);color:var(--red)}
+.vk.sw{background:var(--amber-bg);color:var(--amber)}
+.fl{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 14px 10px 10px;box-shadow:0 18px 40px rgba(20,28,51,.16),0 0 0 1px rgba(20,28,51,.05);white-space:nowrap;animation:flo 6s ease-in-out infinite}
+.fl b{display:block;font-size:13px;font-weight:800}.fl small{display:block;font-size:11.5px;color:var(--mute);font-weight:600}
+.fl-n{width:40px;height:40px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px}
+.fl-i{width:34px;height:34px;border-radius:50%;background:var(--green-bg);color:var(--green);display:grid;place-items:center}
+.fl-i.m{background:#eef1f8;color:var(--ink)}
+.fl-i .ico{width:18px;height:18px}
+.fl1{top:150px;left:-130px}
+.fl2{top:52%;right:-96px;animation-delay:-2s}
+.fl3{bottom:40px;left:-70px;animation-delay:-4s}
+@keyframes flo{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* sections */
+.lsec{background:#fff;padding-block:96px}
+.lsec.tint{background:var(--bg)}
+.lsec.navy{background:var(--ink);color:#fff}
+.lhead{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:640px;margin:0 auto 48px}
+.lsec h2{font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:900;letter-spacing:-.03em}
+.lhead p{font-size:17px;color:var(--mute)}
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.bx{background:var(--bg);border:1px solid var(--line);border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.bx.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:28px}
+.bx-t b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.bx-t p{font-size:15px;color:var(--mute);margin-top:6px}
+.lmini{background:#fff;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(20,28,51,.04),0 10px 30px rgba(20,28,51,.06);display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.mn{flex-direction:row;align-items:center;gap:18px}
+.mn-r{display:flex;flex-direction:column;gap:12px}
+.mn-r small{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.mn-r b{font-size:22px;font-weight:900;letter-spacing:-.02em}
+.mw-r{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--bg);font-size:14px}
+.mw-r span{font-weight:800;color:var(--mute);font-size:12.5px}
+.mw-r em{font-style:normal;font-size:12.5px;color:var(--mute);font-weight:600}
+.mw-r.cur{background:var(--ink);color:#fff}.mw-r.cur span,.mw-r.cur em{color:#c7cde0}
+.mm-r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 2px;border-bottom:1px solid var(--line)}
+.mm-r:last-child{border-bottom:0}
+.mm-r small{display:block;font-size:11.5px;color:var(--mute);font-weight:600}
+.mm-r b{font-size:14px}
+.mm-r em{font-style:normal;font-weight:800;font-size:13px;background:var(--red-bg);color:var(--red);border-radius:99px;padding:3px 9px;flex:none}
+.ms .vr{font-size:14px;padding:3px 0}
+.ms-w{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;font-size:13px;color:var(--mute);font-weight:600}
+.ms-w b{color:var(--red);font-size:18px;font-weight:900}
+.msc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 24px;align-items:center}
+.msc-n{display:flex;flex-direction:column;align-items:flex-start}
+.msc-n b{font-size:56px;font-weight:900;line-height:1;letter-spacing:-.04em}
+.msc-n span{font-size:15px;color:var(--mute);font-weight:700}
+.msc-n small{font-size:12.5px;font-weight:800;color:var(--amber);margin-top:6px}
+.msc-b{display:flex;flex-direction:column;gap:10px}
+.msc-b div{display:grid;grid-template-columns:92px 1fr 28px;align-items:center;gap:10px;font-size:13px}
+.msc-b span{font-weight:600;color:var(--mute)}.msc-b b{text-align:right}
+.msc-b i{height:8px;border-radius:9px;background:#edf0f6;overflow:hidden;display:block}
+.msc-b u{display:block;height:100%;width:var(--w);background:var(--k);border-radius:9px}
+.msc-f{grid-column:1/-1;background:var(--bg);border-radius:14px;padding:12px 14px}
+.msc-f small{display:block;font-size:11.5px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.msc-f b{font-size:15px}
+.lcta{max-width:420px;margin:40px auto 0}
+.steps3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.steps3 li{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:8px}
+.steps3 span{width:40px;height:40px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:900;margin-bottom:8px}
+.steps3 b{font-size:18px}.steps3 p{color:var(--mute);font-size:15px}
+.ba{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ba figure{margin:0;border-radius:20px;overflow:hidden;background:var(--bg);box-shadow:var(--shadow)}
+.ba figure div{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.ba img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.lapp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.lapp p{font-size:17px;color:#c7cde0;margin-top:14px;max-width:480px}
+.lapp .eyebrow{color:#ff8a80}
+.lapp h2{margin-top:10px}
+.lchk{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-direction:column;gap:12px}
+.lchk li{display:flex;gap:12px;font-size:16px;font-weight:600}
+.lchk li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:rgba(31,157,95,.18);color:#5fd39a;display:grid;place-items:center;font-size:13px;font-weight:900}
+.aa2{display:flex;flex-direction:column;gap:14px;color:var(--ink);max-width:380px;margin-left:auto;width:100%}
+.aa2 .ac{border-radius:22px;padding:18px}
+.spark{width:100%;height:70px}
+.ac-big b{font-size:30px;font-weight:900;letter-spacing:-.02em}.ac-big span{font-size:14px;color:var(--mute);font-weight:700;margin-left:4px}
+.lsec .me{grid-template-columns:380px 1fr}
+
+@media (max-width:1100px){.fl1{left:-60px}.fl2{right:-40px}.fl3{left:-30px}}
+@media (max-width:900px){
+  .lph-in{grid-template-columns:1fr;gap:12px;padding-block:36px 24px}
+  .lph-text{max-width:560px;margin:0 auto;align-items:center;text-align:center}
+  .lpill{align-self:center}
+  .lph h1{font-size:clamp(36px,9.6vw,52px)}
+  .lsub{font-size:16.5px}
+  .lph .micro{justify-content:center}
+  .lph .btn{max-width:none}
+  .lph-text>div{align-self:stretch}
+  .lby{align-self:center;justify-content:center}
+  .pa{width:290px}
+  .fl1{left:auto;right:-14px;top:2px}.fl2{right:-24px}.fl3{left:-16px;bottom:30px}
+  .lsec{padding-block:64px}
+  .lhead{margin-bottom:32px}
+  .bento,.steps3{grid-template-columns:1fr}
+  .bx.wide{grid-template-columns:1fr}
+  .ba{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lapp{grid-template-columns:1fr;gap:32px}
+  .aa2{margin:0 auto}
+  .lsec .me{grid-template-columns:1fr}
+}
+@media (max-width:420px){
+  .fl2{top:auto;bottom:96px;right:-14px}.fl3{display:none}
+  .msc-n{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px}.msc-n small{flex-basis:100%;margin-top:0}
+  .bx{padding:20px;border-radius:22px}
+  .fl{padding:8px 12px 8px 8px}.fl b{font-size:12px}.fl small{font-size:10.5px}
+  .fl-n{width:34px;height:34px;font-size:15px}.fl-i{width:30px;height:30px}
+  .msc{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.fl,.rg-fg{animation:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -1526,64 +1687,144 @@ function planPreview(){
   </div>`;
 }
 
+
+/* ---------- landing graphics: the plan, drawn in the app's own look (example numbers) ---------- */
+function lring(pct,size,stroke,label,sub){
+  const r=(size-stroke)/2, c=2*Math.PI*r;
+  return `<div class="lring" style="width:${size}px;height:${size}px"><svg viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" stroke-width="${stroke}" class="rg-bg"/><circle cx="${size/2}" cy="${size/2}" r="${r}" stroke-width="${stroke}" class="rg-fg" style="stroke-dasharray:${c};--off:${c*(1-pct)};--c:${c}"/></svg><div><b>${label}</b><small>${sub}</small></div></div>`;
+}
+function phoneArt(){
+  return `<div class="pa">
+    <div class="phone"><div class="scr">
+      <div class="sbar"><span>9:41</span><span class="sb-r"><i></i><i></i><i></i></span></div>
+      <div class="ph-h"><small>Your Week 1 plan</small><b>Lose fat · 190 lbs</b></div>
+      <div class="ac ac-cal">
+        ${lring(.72,104,10,"2,250","cal / day")}
+        <div class="mac">
+          <div><span>Protein</span><b>150 g</b><i style="--w:78%;--k:var(--red)"></i></div>
+          <div><span>Carbs</span><b>230 g</b><i style="--w:60%;--k:#4f6bed"></i></div>
+          <div><span>Fat</span><b>70 g</b><i style="--w:52%;--k:#e0a526"></i></div>
+        </div>
+      </div>
+      <div class="ac">
+        <div class="ac-k"><span>Today</span><em>Mon · Full body A</em></div>
+        <div class="wrow"><span class="lwt">${ico("dumbbell")}</span><b>Squat</b><em>3 × 6–8</em></div>
+        <div class="wrow"><span class="lwt">${ico("dumbbell")}</span><b>Bench press</b><em>3 × 6–8</em></div>
+        <div class="wrow"><span class="lwt">${ico("dumbbell")}</span><b>Dumbbell row</b><em>3 × 8–10</em></div>
+      </div>
+      <div class="ac">
+        <div class="ac-k"><span>Your supplements</span></div>
+        <div class="vr"><b>Creatine</b><span class="vk keep">Keep</span></div>
+        <div class="vr"><b>Fat burner</b><span class="vk drop">Drop</span></div>
+      </div>
+    </div></div>
+    <div class="fl fl1"><span class="fl-n">63</span><span><b>Stack Score</b><small>Close, but leaking</small></span></div>
+    <div class="fl fl2"><span class="fl-i">${ico("check")}</span><span><b>You'd save $480 a year</b><small>Dropping the fat burner</small></span></div>
+    <div class="fl fl3"><span class="fl-i m">${ico("mail")}</span><span><b>Plan sent to your inbox</b><small>Yours to keep</small></span></div>
+  </div>`;
+}
+function miniNumbers(){
+  return `<div class="lmini mn">${lring(.72,118,11,"2,250","calories")}<div class="mn-r"><div><small>Protein</small><b>150 g</b></div><div><small>Goal</small><b>Lose fat</b></div></div></div>`;
+}
+function miniWorkout(){
+  const D=[["Mon","Full body A",true],["Wed","Full body B",false],["Fri","Full body C",false]];
+  return `<div class="lmini mw">${D.map(([d,n,on])=>`<div class="mw-r${on?" cur":""}"><span>${d}</span><b>${n}</b><em>5 lifts</em></div>`).join("")}</div>`;
+}
+function miniMeals(){
+  const M=[["Breakfast","Eggs, toast, fruit","35 g"],["Lunch","Chicken rice bowl","45 g"],["Eating out","Chipotle double chicken","60 g"]];
+  return `<div class="lmini mm">${M.map(([t,f,p])=>`<div class="mm-r"><span><small>${t}</small><b>${f}</b></span><em>${p}</em></div>`).join("")}</div>`;
+}
+function miniSupps(){
+  const V=[["Creatine","keep","Keep"],["Fat burner","drop","Drop"],["Greens powder","sw","Swap"]];
+  return `<div class="lmini ms">${V.map(([n,k,t])=>`<div class="vr"><b>${n}</b><span class="vk ${k}">${t}</span></div>`).join("")}<div class="ms-w"><span>Wasted a year</span><b>$1,320</b></div></div>`;
+}
+function miniScore(){
+  const A=[["Lifting",82,"var(--green)"],["Eating",41,"var(--red)"],["Supplements",55,"#e0a526"]];
+  return `<div class="lmini msc"><div class="msc-n"><b>58</b><span>/100</span><small>Close, but leaking</small></div><div class="msc-b">${A.map(([n,v,k])=>`<div><span>${n}</span><i><u style="--w:${v}%;--k:${k}"></u></i><b>${v}</b></div>`).join("")}</div><div class="msc-f"><small>Your #1 fix</small><b>Hit your protein every day</b></div></div>`;
+}
+function appArt(){
+  return `<div class="aa2">
+    <div class="ac"><div class="ac-k"><span>Week 3 · Trend weight</span><em class="gn">−1.2 lbs/wk</em></div>
+      <svg class="spark" viewBox="0 0 220 70" preserveAspectRatio="none"><path d="M0 12 C30 14 40 22 70 26 S110 36 140 44 S190 52 220 60" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/></svg>
+      <div class="ac-big"><b>186.4</b><span>lbs</span></div></div>
+    <div class="ac"><div class="ac-k"><span>Next set</span><em class="gn">↑ 5 lbs</em></div>
+      <div class="wrow"><span class="lwt">${ico("dumbbell")}</span><b>Bench press</b><em>140 × 8</em></div></div>
+  </div>`;
+}
+
 function renderStart(){
   const imgs=PAIRS.flatMap(([k,n])=>[`<img src="/img/lp/${k}-b.jpg" alt="" loading="lazy">`,`<img src="/img/lp/${k}-a.jpg" alt="" loading="lazy">`]).join("");
   let back=null; try{ const h=JSON.parse(localStorage.getItem("sps_stackscore")||"null"); if(h&&h.at&&Date.now()-h.at<30*864e5&&h.score!=null) back=h; }catch(x){}
   app.innerHTML = `
   ${back?`<div class="welcomeback gut"><div class="in"><span>Welcome back${back.name?`, <b>${esc(back.name)}</b>`:""}. Your last Stack Score was <b>${+back.score}</b>.</span><a class="btn sm" href="${PLAN_URL}">Build my free plan →</a></div></div>`:""}
-  <section class="hero">
-    <div class="in gut">
-      <div class="hero-text">
+  <section class="lph">
+    <div class="lph-in in gut">
+      <div class="lph-text">
         ${VIDEO&&VIDEO.h?`<span class="eyebrow">${esc(VIDEO.eb)}</span>
         <h1>${VIDEO.h}</h1>
-        <p class="sub">${VIDEO.sub}</p>`
-        :VIDEO?`<span class="eyebrow">From the ${esc(VIDEO.t)} video · free 60-second audit</span>
-        <h1>You saw the truth about <em>${esc(VIDEO.t)}</em>. Now score <em>your</em> stack.</h1>
-        <p class="sub">Tell me <b>how you lift, how you eat and what you take.</b> Get your score, my verdict on what you take, and a free Week 1 plan to hit your goal.</p>`
-        :`<span class="eyebrow">Free Stack Score · 60 seconds</span>
+        <p class="lsub">${VIDEO.sub}</p>`
+        :VIDEO?`<span class="eyebrow">From the ${esc(VIDEO.t)} video · free</span>
+        <h1>You saw the truth about <em>${esc(VIDEO.t)}</em>. Now get <em>your</em> plan.</h1>
+        <p class="lsub">Tell me how you lift, eat and what you take. Get your score, my verdict on what you take, and your free Week 1 plan.</p>`
+        :`<span class="lpill"><i></i>Free · 60 seconds · No card</span>
         <h1>Your free <em>Week 1 plan</em>, built in 60 seconds.</h1>
-        <p class="sub">Tell me <b>how you lift, how you eat and what you take.</b> Get your score, your exact calories and protein, your workouts and my verdict on every supplement you take.</p>`}
+        <p class="lsub">Answer a few taps about how you lift, eat and what you take. Get your exact calories and protein, your workouts and my verdict on every supplement.</p>`}
         ${HERO_AB==="b"?heroGoals():cta(VIDEO&&VIDEO.cta?VIDEO.cta:"Get my free plan →")}
-        ${valueRow()}
-        <div class="built"><img src="/boon.jpg" alt="Boon Fay" width="44" height="44"><div><b>Built by Boon Fay</b><span>225 → 175 lbs. No sponsors, no affiliate links.</span></div></div>
+        <div class="lby"><img src="/boon.jpg" alt="Boon Fay" width="40" height="40"><span><b>Built by Boon Fay</b> · 225 → 175 lbs</span></div>
       </div>
-      <div class="stage">${livePanel()}</div>
-    </div>
-    <div class="wall" aria-label="Real client results">${wallCol([0,1,2,3],"up")}${wallCol([2,3,0,1],"down")}${wallCol([1,0,3,2],"up")}</div>
-    <div class="mwall" aria-hidden="true"><div class="rowx l">${imgs}${imgs}</div></div>
-  </section>
-
-  <section class="sec">
-    <div class="in gut grid2">
-      <div class="reveal">
-        <span class="eyebrow">What you get</span>
-        <h2 style="margin-top:10px">A plan you can start today. Free.</h2>
-        <ul class="bullets">
-          <li><span class="tick">✓</span><span><b>Your Stack Score out of 100</b>, plus a score for your lifting, your eating and your supplements</span></li>
-          <li><span class="tick">✓</span><span><b>Your exact calories and protein</b>, from your weight and your goal</span></li>
-          <li><span class="tick">✓</span><span><b>Your Week 1 workouts</b> with sets and reps, built for the days you train</span></li>
-          <li><span class="tick">✓</span><span><b>A day of eating</b> that hits your numbers, including what to order when you eat out</span></li>
-          <li><span class="tick">✓</span><span><b>My verdict on everything you take</b>, and how much you're wasting a year</span></li>
-          <li><span class="tick">✓</span><span><b>Your #1 fix</b>, the change worth the most for your goal</span></li>
-        </ul>
-        ${cta("Get my free plan →")}
-      </div>
-      <div class="reveal" style="display:flex;flex-direction:column;gap:16px">${planPreview()}${exampleLabel()}</div>
+      <div class="lph-art" aria-hidden="true">${phoneArt()}</div>
     </div>
   </section>
 
-  <section class="sec alt">
+  <section class="lsec">
     <div class="in gut">
-      <div class="center reveal"><span class="eyebrow">How it works</span><h2>60 seconds. Almost all taps.</h2><p class="lead">One number (your weight). Everything else is a tap.</p></div>
-      <div class="cards3">
-        <div class="card reveal"><span class="n">1</span><b>Pick your goal</b><p>Lose the fat, show your abs, build muscle, or both.</p></div>
-        <div class="card reveal"><span class="n">2</span><b>How you train, eat and what you take</b><p>A few taps each. Search any supplement by brand.</p></div>
-        <div class="card reveal"><span class="n">3</span><b>Get your score and your Week 1 plan</b><p>On screen right away, with a copy in your inbox to keep.</p></div>
+      <div class="lhead reveal"><span class="eyebrow">Your free plan</span><h2>Everything you need for week 1.</h2><p>Built from your answers. On screen in 60 seconds, and in your inbox to keep.</p></div>
+      <div class="bento">
+        <article class="bx reveal"><div class="bx-t"><b>Your exact numbers</b><p>Calories and protein from your weight and your goal.</p></div>${miniNumbers()}</article>
+        <article class="bx reveal"><div class="bx-t"><b>Your Week 1 workouts</b><p>Sets and reps for the days you can train.</p></div>${miniWorkout()}</article>
+        <article class="bx reveal"><div class="bx-t"><b>A day of eating</b><p>Real meals that hit your numbers, eating out included.</p></div>${miniMeals()}</article>
+        <article class="bx reveal"><div class="bx-t"><b>My verdict on what you take</b><p>Keep, drop or swap, and what you're wasting a year.</p></div>${miniSupps()}</article>
+        <article class="bx wide reveal"><div class="bx-t"><b>Your Stack Score and your #1 fix</b><p>A score out of 100 for your lifting, eating and supplements, and the one change worth the most.</p></div>${miniScore()}</article>
       </div>
+      <div class="lcta reveal">${cta("Get my free plan →")}</div>
     </div>
   </section>
 
-  <section class="sec">
+  <section class="lsec tint">
+    <div class="in gut">
+      <div class="lhead reveal"><span class="eyebrow">How it works</span><h2>Three steps. Almost all taps.</h2></div>
+      <ol class="steps3">
+        <li class="reveal"><span>1</span><b>Pick your goal</b><p>Lose fat, show your abs, build muscle, or both.</p></li>
+        <li class="reveal"><span>2</span><b>Tell me your routine</b><p>How you train, how you eat, what you take. One number: your weight.</p></li>
+        <li class="reveal"><span>3</span><b>Start your plan today</b><p>Your score and Week 1 plan right away, plus a copy by email.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="lsec">
+    <div class="in gut">
+      <div class="lhead reveal"><span class="eyebrow">Real clients</span><h2>Same basics. Real results.</h2><p>No magic product. Just the numbers, the training and cutting what doesn't work.</p></div>
+      <div class="ba reveal">${PAIRS.map(([k,n])=>`<figure><div><img src="/img/lp/${k}-b.jpg" alt="${n}, before" loading="lazy"><img src="/img/lp/${k}-a.jpg" alt="${n}, after" loading="lazy"></div></figure>`).join("")}</div>
+    </div>
+  </section>
+
+  <section class="lsec navy">
+    <div class="in gut lapp">
+      <div class="reveal">
+        <span class="eyebrow">After week 1</span>
+        <h2>Week 1 is free. My app runs all 12.</h2>
+        <p>The Six-Pack Stack app takes your plan and adjusts it every week, so you never have to guess what's next.</p>
+        <ul class="lchk">
+          <li>Log workouts with form videos and smart weight targets</li>
+          <li>Scan your food and hit your numbers</li>
+          <li>Your plan adjusts to your progress every week</li>
+        </ul>
+      </div>
+      <div class="lapp-art reveal" aria-hidden="true">${appArt()}</div>
+    </div>
+  </section>
+
+  <section class="lsec">
     <div class="in gut me">
       <div class="ph reveal"><img src="/img/lp/boon-red.jpg" alt="Boon Fay" loading="lazy"></div>
       <div class="reveal">
@@ -1596,13 +1837,13 @@ function renderStart(){
     </div>
   </section>
 
-  <section class="sec alt">
+  <section class="lsec tint">
     <div class="in gut center">
       <span class="eyebrow reveal">Questions</span><h2 class="reveal">Before you start</h2>
       <div class="faq">
         <details class="reveal"><summary>Is it really free?</summary><p>Yes. No card, no catch. You get your full breakdown on screen and a copy by email.</p></details>
-        <details class="reveal"><summary>Who pays you to say this?</summary><p>Nobody. No sponsors and no affiliate links, so I can tell you what doesn't work.</p></details>
         <details class="reveal"><summary>What's in the free plan?</summary><p>Your calories and protein, your Week 1 workouts with sets and reps, a day of eating that hits your numbers, and my verdict on every supplement you take. It's yours to keep, by email too.</p></details>
+        <details class="reveal"><summary>Who pays you to say this?</summary><p>Nobody. No sponsors and no affiliate links, so I can tell you what doesn't work.</p></details>
         <details class="reveal"><summary>Do I need to sign up first?</summary><p>No. Answer the questions first. You only add your email to see your score and your plan.</p></details>
         <details class="reveal"><summary>Is this medical advice?</summary><p>No. It's general fitness and nutrition guidance. Check with your doctor before changing anything you take for a medical reason.</p></details>
       </div>
@@ -1611,8 +1852,8 @@ function renderStart(){
 
   <section class="final gut">
     <div class="in center reveal" style="gap:18px">
-      <h2>Find out what's holding you back. Get the fix.</h2>
-      <p>Your score and your free Week 1 plan in 60 seconds.</p>
+      <h2>Your Week 1 plan is 60 seconds away.</h2>
+      <p>Your score, your numbers, your workouts. Free.</p>
       <div style="width:100%;max-width:380px">${cta("Get my free plan →")}</div>
     </div>
   </section>`;
@@ -1623,7 +1864,7 @@ function renderStart(){
   sb.innerHTML=`<div class="sb-in"><div><b>Free Week 1 plan</b><span>60 seconds · no card</span></div><button class="btn sm" type="button" tabindex="-1">Start →</button></div>`;
   app.appendChild(sb);
   sb.querySelector("button").onclick=()=>{window.spsTrack&&spsTrack("ss_start",{from:"sticky"});go(1);};
-  const heroBtn=app.querySelector(".hero [data-start], .hero .hgoal");
+  const heroBtn=app.querySelector(".lph [data-start], .lph .hgoal");
   if(heroBtn && "IntersectionObserver" in window){
     new IntersectionObserver(es=>es.forEach(e=>{ const on=!e.isIntersecting && e.boundingClientRect.top<0; sb.classList.toggle("on",on); sb.setAttribute("aria-hidden",String(!on)); sb.querySelector("button").tabIndex=on?0:-1; })).observe(heroBtn);
   }
