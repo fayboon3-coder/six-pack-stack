@@ -961,6 +961,34 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .tz-bars li{grid-template-columns:104px 1fr 24px 14px;gap:8px;font-size:12.5px}
 }
 .inbox-note{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:13.5px;line-height:1.45;opacity:.85}.inbox-note svg{flex:0 0 auto;width:16px;height:16px;margin-top:2px}
+/* weight question */
+.wt{display:flex;flex-direction:column;gap:14px}
+.wt-box{display:flex;align-items:center;gap:10px;border:2px solid var(--line,#e3e6ee);border-radius:18px;padding:8px 18px;background:#fff}
+.wt-box:focus-within{border-color:var(--ink,#141c33)}
+.wt-box input{flex:1;min-width:0;border:0;outline:0;font:800 34px/1.2 inherit;color:var(--ink,#141c33);background:transparent;padding:8px 0}
+.wt-box span{font-weight:700;font-size:18px;color:var(--mute,#5b6584)}
+/* free week 1 plan */
+.wk{display:flex;flex-direction:column;gap:14px;margin:8px 0 6px}
+.wk-h h2{margin:6px 0 0}
+.wk-card{background:#fff;border:1px solid var(--line,#e3e6ee);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.wk-card h3{display:flex;align-items:center;gap:8px;margin:0;font-size:17px}
+.wk-nums{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wk-nums div{background:var(--bg2,#f5f6f9);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.wk-nums span{font-size:13px;font-weight:600;color:var(--mute,#5b6584)}
+.wk-nums b{font-size:30px;font-weight:900;letter-spacing:-.02em;color:var(--ink,#141c33)}
+.wk-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.wk-day{background:var(--bg2,#f5f6f9);border-radius:16px;padding:14px 16px}
+.wk-dh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.wk-dh span{font-size:13px;font-weight:700;color:var(--mute,#5b6584)}
+.wk-day ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.wk-day li{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.wk-day li em{font-style:normal;font-weight:700;white-space:nowrap;color:var(--ink,#141c33)}
+.wk-meals{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
+.wk-meals li{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line,#e3e6ee)}
+.wk-meals li:first-child{border-top:0;padding-top:0}
+.wk-meals li div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.wk-meals li span{font-size:14px;color:var(--mute,#5b6584)}
+.wk-meals li em{font-style:normal;font-weight:800;white-space:nowrap}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -1004,6 +1032,7 @@ const SPLIT_NAME = Object.fromEntries(SPLITS.map(s=>[s.v,s.t]));
 /* 5 questions. Sub-questions each get their own small icon. */
 const STEPS = [
   {id:"goal", label:"Your goal", q:"What's your goal?", i:"target"},
+  {id:"weight", label:"Your goal", q:"What do you weigh right now?", i:"scale", hint:"So your calories and protein are your numbers, not a guess."},
   {id:"days", label:"How you train", q:"How many days a week do you lift?", i:"calendar", opts:[{v:"0–1",t:"0–1 days",s:"Barely, or just starting"},{v:"2–3",t:"2–3 days",s:"A couple of times a week"},{v:"4–6",t:"4–6 days",s:"Most days"}]},
   {id:"split", label:"How you train", q:"What split do you run?", i:"split"},
   {id:"prog", label:"Progressive overload", q:"Are you progressively overloading your lifts?", i:"trend", hint:"Lifting a little more weight, or doing a few more reps, over time.",
@@ -1134,6 +1163,43 @@ function suppArea(a,g,pk){
     verdicts:picked.slice().sort((x,y)=>order[x.k]-order[y.k]),wasteYear,gearSpent,missingCreatine,skips:skips.length+risks.length};
 }
 
+/* ================= the free Week 1 plan ================= */
+const r5 = n => Math.round(n/5)*5, r50 = n => Math.round(n/50)*50;
+const EX = {
+  fbA:["Squat · 3 × 6–8","Bench press · 3 × 6–8","Cable or dumbbell row · 3 × 8–10","Romanian deadlift · 2 × 8–10","Plank · 2 × 30–45 sec"],
+  fbB:["Leg press · 3 × 10–12","Overhead press · 3 × 8–10","Lat pulldown · 3 × 10–12","Hip thrust · 2 × 10","Dumbbell curl · 2 × 12"],
+  fbC:["Deadlift · 3 × 5","Incline dumbbell press · 3 × 8–12","Pull-ups (or assisted) · 3 × max","Walking lunges · 2 × 10 each leg","Lateral raise · 2 × 15"],
+  upA:["Bench press · 3 × 6–8","Barbell or cable row · 3 × 8–10","Overhead press · 2 × 8–10","Lat pulldown · 2 × 10–12","Curls + triceps pushdowns · 2 × 12"],
+  loA:["Squat · 3 × 6–8","Romanian deadlift · 3 × 8–10","Leg press · 2 × 10–12","Leg curl · 2 × 12","Calf raise · 3 × 12–15"],
+  upB:["Incline dumbbell press · 3 × 8–12","Pull-ups (or assisted) · 3 × max","Seated cable row · 3 × 10–12","Lateral raise · 3 × 15","Overhead triceps extension · 2 × 12"],
+  loB:["Deadlift · 3 × 5","Bulgarian split squat · 3 × 8–10 each leg","Hip thrust · 3 × 10","Leg extension · 2 × 12–15","Hanging knee raise · 2 × 12"],
+  push:["Bench press · 3 × 6–8","Overhead press · 3 × 8–10","Incline dumbbell press · 2 × 10–12","Lateral raise · 3 × 15","Triceps pushdown · 2 × 12"],
+  pull:["Pull-ups (or assisted) · 3 × max","Barbell row · 3 × 8–10","Lat pulldown · 2 × 10–12","Face pull · 2 × 15","Dumbbell curl · 3 × 12"],
+  legs:["Squat · 3 × 6–8","Romanian deadlift · 3 × 8–10","Leg press · 2 × 10–12","Leg curl · 2 × 12","Calf raise · 3 × 12–15"]
+};
+function weekPlan(a){
+  if(a.days==="4–6" && a.split==="ppl") return {name:"Push / pull / legs, twice through",days:[["Mon","Push",EX.push],["Tue","Pull",EX.pull],["Wed","Legs",EX.legs]],note:"Run these three, rest a day, then run them again (6 days). Short on time? Do each once and rest in between."};
+  if(a.days==="4–6") return {name:"Upper / lower, 4 days",days:[["Mon","Upper A",EX.upA],["Tue","Lower A",EX.loA],["Thu","Upper B",EX.upB],["Fri","Lower B",EX.loB]],note:"Every muscle twice a week. Same 4 workouts every week; only the weights and reps go up."};
+  return {name:"Full body, 3 days",days:[["Mon","Full body A",EX.fbA],["Wed","Full body B",EX.fbB],["Fri","Full body C",EX.fbC]],note:a.days==="0–1"?"Three 45-minute sessions. That's the minimum that changes how you look, and it's easy to keep.":"Every muscle hit each session, three times a week. Same 3 workouts every week; only the weights and reps go up."};
+}
+function planFor(a,g){
+  const w=Number(a.weight)||0;
+  const act={"0–1":13.5,"2–3":14.5,"4–6":15.5}[a.days]||14.5;
+  const adj={fat:-500,cut:-300,muscle:250,recomp:-200}[g]||0;
+  const kcal=w?Math.max(1500,r50(w*act+adj)):0;
+  const pPer={fat:.8,cut:1,muscle:.9,recomp:1}[g]||.9;
+  const protein=w?Math.min(240,r5(w*pPer)):0;
+  // A day of eating that hits the numbers: protein split over 4 meals, normal food, one takeout option.
+  const P=protein||160, K=kcal||2200, oz=n=>Math.max(4,Math.round(n/8));
+  const meals=[
+    {t:"Breakfast",p:r5(P*.25),k:r50(K*.22),f:`3 whole eggs + ${P>170?"1 cup":"½ cup"} egg whites, toast, fruit. Or a big Greek yogurt bowl with berries.`},
+    {t:"Lunch",p:r5(P*.3),k:r50(K*.3),f:`Chicken rice bowl: ${oz(P*.3)} oz chicken, ${K>2300?"1½ cups":"1 cup"} rice, veggies, salsa.`},
+    {t:"Snack",p:r5(P*.15),k:r50(K*.15),f:"Protein shake + a banana. Or beef jerky + an apple."},
+    {t:"Dinner",p:r5(P*.3),k:r50(K*.33),f:`${oz(P*.3)} oz salmon or lean steak, potatoes, a big pile of veggies.`}
+  ];
+  return {w,kcal,protein,meals,week:weekPlan(a),takeout:"Chipotle bowl: double chicken, rice, black beans, fajita veggies, salsa. About 60 g protein, 800 calories."};
+}
+
 function overall(l,e,s,g){ const w=(g==="muscle")?{l:.45,e:.35,s:.20}:{l:.35,e:.45,s:.20}; return clamp(l*w.l+e*w.e+s*w.s,10,98); }
 function computeResult(){
   const a=state.a, g=a.goal||"cut";
@@ -1153,7 +1219,7 @@ function computeResult(){
   if(score<50){band="Leaking";bandText=`A few big things are standing between you and your goal. The good news: they're all fixable.`;}
   else if(score<75){band="Close, but leaking";bandText=`You've got a decent foundation. A few tweaks are all that's standing between you and your goal.`;}
   else {band="Dialed in";bandText=`Your basics are solid. What's left is the last 10%, and that's where a plan built for you makes the difference.`;}
-  return {score,band,tone:tone(score),bandText,areas,L,E,S,weakest,top,pot1,potAll,goal:g};
+  return {score,band,tone:tone(score),bandText,areas,L,E,S,weakest,top,pot1,potAll,goal:g,plan:planFor(a,g)};
 }
 
 /* ---------- lead source: ?src=video-name from a video link, remembered for this visitor ---------- */
@@ -1193,7 +1259,10 @@ function reportText(r){
   const sec = A => [`${A.name.toUpperCase()}: ${A.score}/100`, ...A.good.map(x=>`Working: ${x}`), ...A.tweaks.map((t,i)=>`${i+1}. ${t.t}. ${t.b}`)].join("\n");
   const v = r.S.verdicts.map(p=>{ const tag=p.k==="risk"?"RISKY":KIND[p.k].toUpperCase(); let l=`- ${p.full}: ${tag}. ${p.h.replace(/\.?$/,".")}`; if((p.k==="skip"||p.k==="situational")&&p.s) l+=` Cheaper swap: ${p.s}.`; return l; });
   if(state.other.trim()) v.push(`- ${state.other.trim()}: CHECK. Look it up in Stack Check in the app.`);
-  return [sec(r.L), sec(r.E)+(r.E.targets?"\nTargets: "+r.E.targets.join(" · "):""), sec(r.S)+(v.length?"\nYour verdicts:\n"+v.join("\n"):"")].join("\n\n");
+  const P=r.plan, nums=P&&P.kcal?`YOUR NUMBERS: ${P.kcal.toLocaleString("en-US")} calories and ${P.protein} g protein a day.`:"";
+  const wk=P?[`YOUR WEEK 1 WORKOUTS (${P.week.name}):`, ...P.week.days.map(([d,n,xs])=>`${d} · ${n}: ${xs.join("; ")}`), P.week.note, "Each week: hit the top of the rep range on every set, then add 5 lbs."].join("\n"):"";
+  const day=P?["A DAY OF EATING:", ...P.meals.map(m=>`${m.t} (~${m.p} g protein): ${m.f}`), "Eating out: "+P.takeout].join("\n"):"";
+  return [nums, sec(r.L), sec(r.E)+(r.E.targets?"\nTargets: "+r.E.targets.join(" · "):""), sec(r.S)+(v.length?"\nYour verdicts:\n"+v.join("\n"):""), wk, day].filter(Boolean).join("\n\n");
 }
 async function sendToKit(r){
   const g=GOALS.find(x=>x.v===state.a.goal);
@@ -1205,7 +1274,8 @@ async function sendToKit(r){
     ss_days:state.a.days||"", ss_split:SPLIT_NAME[state.a.split]||"", ss_overload:({yes:"Hitting PRs",stuck:"Stuck at the same weight",dk:"Not tracking lifts"})[state.a.prog]||"",
     ss_calories:state.a.cals||"", ss_protein:state.a.protein||"", ss_eat_out:state.a.out||"", ss_weekend:state.a.weekend||"",
     ss_supps:state.none?"None":([...state.picked].map(id=>PMAP[id]&&PMAP[id].n).filter(Boolean).concat(state.other?[state.other]:[]).join(", ").slice(0,250)||"None"),
-    ss_weakest:(r.weakest&&r.weakest.name)||"", ss_tweak:(r.top&&r.top.t)||""};
+    ss_weakest:(r.weakest&&r.weakest.name)||"", ss_tweak:(r.top&&r.top.t)||"",
+    ss_weight:state.a.weight?String(state.a.weight):"", ss_calories_target:r.plan&&r.plan.kcal?String(r.plan.kcal):"", ss_protein_target:r.plan&&r.plan.protein?String(r.plan.protein):""};
   try{
     const res = await fetch(`https://api.convertkit.com/v3/forms/${KIT_FORM_ID}/subscribe`,{method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({api_key:KIT_API_KEY,email:state.email,first_name:state.name,fields})});
@@ -1519,6 +1589,7 @@ function renderStep(i){
   const S=STEPS[i];
   window.spsTrack&&spsTrack("ss_step",{n:i+1},true);
   if(S.id==="goal") return renderChoice(i, GOALS.map(g=>({v:g.v,t:g.t,s:g.s,i:g.i})), "goal");
+  if(S.id==="weight") return renderWeight(i);
   if(S.id==="split") return renderChoice(i, SPLITS.map(o=>({v:o.v,t:o.t,s:o.s})), "split");
   if(S.id==="supps") return state.pickOpen ? renderPick(i) : renderYN(i);
   return renderChoice(i, S.opts, S.id);
@@ -1538,6 +1609,24 @@ function renderChoice(i, opts, key){
     app.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
     setTimeout(()=>go(state.step+1),180);
   });
+  document.getElementById("back").onclick=()=>go(state.step-1);
+}
+
+/* body weight: one number, so the plan's calories and protein are theirs (skippable) */
+function renderWeight(i){
+  const S=STEPS[i], cur=state.a.weight||"";
+  app.innerHTML = `<div class="quiz gut"><div class="qwrap">${progress(i)}
+  <section class="qcard fade">
+    ${qhead(S)}
+    <form id="wform" class="wt" novalidate>
+      <div class="wt-box"><input id="wt" type="number" inputmode="numeric" min="80" max="500" placeholder="180" value="${esc(cur)}" aria-label="Your weight in pounds"><span>lbs</span></div>
+      <button class="btn full" id="wnext" type="submit">Next →</button>
+    </form>
+    <div style="display:flex;justify-content:space-between"><button class="link" id="back">← Back</button><button class="link" id="skip">Skip</button></div>
+  </section></div></div>`;
+  const inp=document.getElementById("wt"); setTimeout(()=>{ try{inp.focus();}catch(e){} },250);
+  document.getElementById("wform").onsubmit=e=>{ e.preventDefault(); const n=Math.round(Number(inp.value)); state.a.weight=(n>=80&&n<=500)?n:""; go(state.step+1); };
+  document.getElementById("skip").onclick=()=>{ state.a.weight=""; go(state.step+1); };
   document.getElementById("back").onclick=()=>go(state.step-1);
 }
 
@@ -1660,13 +1749,13 @@ function renderGate(){
       <form id="gate" class="gt-form" novalidate>
         <span class="gt-k"><i></i>Audit complete</span>
         <h2>${esc(VIDEO&&VIDEO.gate?VIDEO.gate:"Your Stack Score is ready.")}</h2>
-        <p class="gt-sub">I scored your training, eating and supplements against your goal to ${esc(GOAL_TEXT[a.goal]||"hit your goal")}. Where should I send your full breakdown?</p>
+        <p class="gt-sub">I scored your training, eating and supplements against your goal to ${esc(GOAL_TEXT[a.goal]||"hit your goal")}. Where should I send your full breakdown and your free Week 1 plan?</p>
         <div class="field"><label for="email">Email</label>
           <input type="email" id="email" autocomplete="email" inputmode="email" placeholder="you@email.com" value="${esc(state.email)}" required>
           <div class="err" id="err" role="alert"></div></div>
         <div class="field"><label for="name">First name <span style="font-weight:600;color:var(--mute)">(optional)</span></label>
           <input type="text" id="name" autocomplete="given-name" placeholder="Your first name" value="${esc(state.name)}"></div>
-        <button class="btn full gt-btn" id="show" type="submit">Unlock my full breakdown <b aria-hidden="true">→</b></button>
+        <button class="btn full gt-btn" id="show" type="submit">Unlock my breakdown and plan <b aria-hidden="true">→</b></button>
         <p class="gt-fine">${ico("shield")}<span>Results on screen right away, plus a copy in your inbox. No spam, and I never sell your email.</span></p>
       </form>
       <aside class="gt-side" aria-label="Your score is ready">
@@ -1678,6 +1767,9 @@ function renderGate(){
         </div>
         <ul class="tz-bars">${[pre.L,pre.E,pre.S].map(A=>`<li><span class="tz-n">${ico(AREA_ICON[A.key],"sm")} ${esc(A.name)}</span><i><u class="t-${tone(A.score)}" style="width:${Math.max(8,A.score)}%"></u></i><b aria-hidden="true">${A.score}</b>${ico("lock","sm")}</li>`).join("")}</ul>
         <ul class="tz-unl">
+          ${a.weight?`<li>${ico("flame","sm")} Your daily calories and protein</li>`:""}
+          <li>${ico("dumbbell","sm")} Your Week 1 workouts, sets and reps</li>
+          <li>${ico("plate","sm")} A day of eating that hits your numbers</li>
           <li>${ico("bolt","sm")} Your #1 tweak, worth the most points</li>
           <li>${ico("check","sm")} ${nT} personal tweaks for your goal</li>
           <li>${ico("pill","sm")} ${nV?`Verdicts on the ${nV} product${nV===1?"":"s"} you take`:"Which supplements are worth it for you"}</li>
@@ -1703,7 +1795,7 @@ function renderGate(){
       prog:a.prog==="yes"?"Yes, I track it":"Not really", progRaw:a.prog||"",
       protein:a.protein||"", cals:a.cals||"", out:a.out||"",
       weekend:{"Same as weekdays":"On track","A bit looser":"A bit loose"}[a.weekend]||a.weekend||"",
-      stack:[...state.picked],score:state.result.score,at:Date.now()})); }catch(x){}
+      weight:a.weight||"", stack:[...state.picked],score:state.result.score,at:Date.now()})); }catch(x){}
     state.sending = sendToKit(state.result).then(ok=>state.sent=ok);
     window.spsTrack&&spsTrack("ss_done",{score:state.result.score,goal:a.goal||"",picked:state.picked.size});
     go(CALC);
@@ -1868,6 +1960,28 @@ function coachOffer(r){
   </section>`;
 }
 
+function planSection(r){
+  const P=r.plan; if(!P) return "";
+  const num = P.kcal ? `<div class="wk-nums">
+      <div><span>Calories a day</span><b>${P.kcal.toLocaleString("en-US")}</b></div>
+      <div><span>Protein a day</span><b>${P.protein} g</b></div>
+    </div>
+    <p class="small muted">From your ${P.w} lbs, ${esc(state.a.days)} training days and your goal to ${esc(GOAL_TEXT[state.a.goal]||"hit your goal")}. Hit the protein every day; the calories within about 100.</p>`
+    : `<p class="small muted">Add your weight (retake the audit) to get your exact calories and protein. Until then: ${esc((r.E.targets||[]).join(" · "))}.</p>`;
+  return `<section class="wk pop" style="animation-delay:.4s" aria-label="Your free Week 1 plan">
+    <div class="wk-h"><span class="eyebrow">Your free Week 1 plan</span><h2>Start this today.</h2></div>
+    <div class="wk-card"><h3>${ico("flame","sm")} Your numbers</h3>${num}</div>
+    <div class="wk-card"><h3>${ico("dumbbell","sm")} Your workouts · ${esc(P.week.name.toLowerCase())}</h3>
+      <div class="wk-days">${P.week.days.map(([d,n,xs])=>`<div class="wk-day"><div class="wk-dh"><b>${esc(n)}</b><span>${esc(d)}</span></div><ol>${xs.map(x=>{const [e,sr]=x.split(" · ");return `<li><span>${esc(e)}</span><em>${esc(sr||"")}</em></li>`;}).join("")}</ol></div>`).join("")}</div>
+      <p class="small muted">${esc(P.week.note)} Start with a weight you could lift for 2 more reps. When you hit the top of the range on every set, add 5 lbs.</p>
+    </div>
+    <div class="wk-card"><h3>${ico("plate","sm")} A day of eating</h3>
+      <ul class="wk-meals">${P.meals.map(m=>`<li><div><b>${esc(m.t)}</b><span>${esc(m.f)}</span></div><em>~${m.p} g</em></li>`).join("")}</ul>
+      <p class="small muted"><b style="color:var(--ink)">Eating out?</b> ${esc(P.takeout)}</p>
+    </div>
+  </section>`;
+}
+
 function renderResults(){
   const r=state.result||computeResult();
   const g=GOALS.find(x=>x.v===state.a.goal);
@@ -1920,6 +2034,8 @@ function renderResults(){
       <span class="prio-gain">+${Math.max(1,r.pot1-r.score)}<small>points</small></span>
     </div>
 
+    ${planSection(r)}
+
     <section class="ans pop" style="animation-delay:.45s" aria-label="Your answers, scored">
       <div class="ans-h"><div><span class="eyebrow">Your answers, scored</span><h2>${nFix?`${nFix} of ${rows.length} habits need a change`:"Every habit is working"}</h2></div>
         <div class="ans-key"><span class="k-good">Working</span><span class="k-fix">Tweak</span><span class="k-leak">Leak</span></div></div>
@@ -1933,7 +2049,7 @@ function renderResults(){
       <div class="aa-copy">
         <span class="aa-k"><i></i>Your next step · free</span>
         <h2>${state.name?esc(state.name)+", here's":"Here's"} your plan to go from <em>${r.score}</em> to <em>${r.potAll}</em>.</h2>
-        <p class="aa-sub">My Six-Pack Stack app turns this report into your full 12-week plan to ${esc(GOAL_TEXT[state.a.goal]||"hit your goal")}, built from the answers you just gave me.</p>
+        <p class="aa-sub">That's week 1. My Six-Pack Stack app runs all 12 weeks and adjusts them for you: your full plan to ${esc(GOAL_TEXT[state.a.goal]||"hit your goal")}, built from the answers you just gave me.</p>
         <ul class="aa-list">
           <li><span>${ico("bolt")}</span><div><b>Your #1 tweak is built into week 1</b><small>${esc(r.top.t)}</small></div></li>
           <li><span>${ico("scan")}</span><div><b>Scan any supplement before you buy it</b><small>Barcode or label, and you see my verdict right there in the store</small></div></li>
@@ -1942,7 +2058,7 @@ function renderResults(){
           <li><span>${ico("chart")}</span><div><b>Calories that adjust to your real trend</b><small>See the date you'll hit your goal, and stop guessing</small></div></li>
         </ul>
         <a class="btn aa-btn" href="${PLAN_URL}">Build my free plan <b aria-hidden="true">→</b></a>
-        <div class="aa-micro"><span>2 minutes</span><span>Your answers carry over</span><span>First 2 weeks free, no card</span></div>
+        <div class="aa-micro"><span>2 minutes</span><span>Your answers carry over</span><span>First 2 weeks free</span></div>
       </div>
       <div class="aa-phones" aria-hidden="true">
         <div class="ph3 p-l"><img src="/img/app/lp-scan.jpg" alt="" loading="lazy"></div>
