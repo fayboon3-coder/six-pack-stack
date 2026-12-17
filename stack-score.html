@@ -1649,6 +1649,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (max-width:900px){.pgx{margin:0 auto}.pgx-photo{aspect-ratio:3/3.1}}
 @media (max-width:420px){.pgx-g{font-size:12px;padding:7px 9px}.pgx-stamp b{font-size:22px}.pgx-stamp em{font-size:38px}}
 @media (prefers-reduced-motion:reduce){.pgx-stamp{transition:none}}
+
+.pgx-photo.fig{background:#d9dde6}
+.pgx-photo.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.pgx-bf{position:absolute;right:12px;top:12px;font-size:13px;font-weight:900;color:var(--ink);background:rgba(255,255,255,.9);border-radius:99px;padding:5px 11px}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -2405,10 +2409,10 @@ function absHero(){
     <div class="pgx-goals" role="tablist" aria-label="Pick your goal">${PG_GOALS.map(([v,t])=>`<button type="button" role="tab" class="pgx-g" data-pgg="${v}" aria-selected="${v===pgS.goal}">${t}</button>`).join("")}</div>
     <div class="pgx-card" id="pgxCard">
       <div class="pgx-top"><span class="pgx-k"><i></i>Progress photo</span><span class="pgx-d" id="pgxDate">Today</span></div>
-      <div class="pgx-photo">
-        <img src="/img/lp/c4-b.jpg" alt="A real client before" class="pgx-b">
-        <img src="/img/lp/c4-a.jpg" alt="The same client after, abs showing" class="pgx-a" id="pgxAfter">
+      <div class="pgx-photo fig">
+        <svg id="figSvg" viewBox="0 0 300 360" aria-label="Illustration of a guy getting leaner until his abs show"></svg>
         <span class="pgx-wk" id="pgxWk">Week 0</span>
+        <span class="pgx-bf" id="pgxBf">Body fat ~22%</span>
         <div class="pgx-stamp" id="pgxStamp" aria-hidden="true"><small id="pgxLbl">Your abs day</small><b id="pgxMon">March</b><em>?</em></div>
       </div>
       <div class="pgx-tl" id="pgxTl" aria-label="Drag through the weeks">
@@ -2417,13 +2421,64 @@ function absHero(){
       </div>
     </div>
     <button type="button" class="btn pgx-cta" data-pgstart>Reveal my exact date <b aria-hidden="true">→</b></button>
-    <p class="pgx-fine">Real client photos. Your date comes from your answers.</p>
+    <p class="pgx-fine">Illustration. Your date comes from your answers.</p>
   </div>`;
+}
+/* the illustrated guy: one outline that morphs from soft to lean, abs fade in near the end */
+const FIG={ // right half of the body, [x,y] soft then lean; mirrored around x=150
+  torso:[[[163,96],[163,96]],[[198,108],[206,104]],[[221,124],[230,120]],[[216,150],[220,144]],[[222,178],[214,168]],[[232,214],[204,206]],[[230,246],[200,240]],[[222,268],[206,268]]],
+  arm:[[[221,124],[230,120]],[[238,140],[246,134]],[[244,190],[248,182]],[[244,240],[244,232]],[[236,286],[236,282]],[[224,288],[224,284]],[[224,240],[226,234]],[[222,188],[222,186]],[[216,150],[220,144]]]
+};
+const lerpP=(a,t)=>a.map(([s,l])=>[s[0]+(l[0]-s[0])*t,s[1]+(l[1]-s[1])*t]);
+function smooth(pts,closed){ // Catmull-Rom to cubic Bezier
+  const P=closed?[pts[pts.length-1],...pts,pts[0],pts[1]]:[pts[0],...pts,pts[pts.length-1]];
+  let d=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for(let i=1;i<P.length-2;i++){ const p0=P[i-1],p1=P[i],p2=P[i+1],p3=P[i+2];
+    d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`; }
+  return d+(closed?"Z":"");
+}
+const mir=pts=>pts.map(([x,y])=>[300-x,y]);
+function figSvg(t){
+  const R=lerpP(FIG.torso,t), body=[...R,...mir(R).reverse()];
+  const A=lerpP(FIG.arm,t);
+  const ab=Math.max(0,Math.min(1,(t-.45)/.5)), pec=.25+.6*t, belly=1-t;
+  const hipY=268, hipX=R[R.length-1][0];
+  const pads=[[184,203],[206,226],[229,250]].map(([y0,y1],r)=>[[152,y0,24,y1-y0-3],[124,y0,24,y1-y0-3]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9"/>`).join("")).join("");
+  return `<defs>
+      <radialGradient id="fgBg" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#eef0f5"/><stop offset="1" stop-color="#c9ced9"/></radialGradient>
+      <linearGradient id="fgSkin" x1="0" x2="1"><stop offset="0" stop-color="#c98b68"/><stop offset=".32" stop-color="#e2a582"/><stop offset=".6" stop-color="#e8ad8a"/><stop offset="1" stop-color="#c4845f"/></linearGradient>
+      <linearGradient id="fgArm" x1="0" x2="1"><stop offset="0" stop-color="#c4845f"/><stop offset=".5" stop-color="#dc9f7c"/><stop offset="1" stop-color="#bf7f5b"/></linearGradient>
+      <radialGradient id="fgBelly" cx="50%" cy="60%" r="55%"><stop offset="0" stop-color="#f1bb98" stop-opacity=".9"/><stop offset="1" stop-color="#f1bb98" stop-opacity="0"/></radialGradient>
+      <linearGradient id="fgShort" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1f2a44"/><stop offset="1" stop-color="#141c33"/></linearGradient>
+    </defs>
+    <rect width="300" height="360" fill="url(#fgBg)"/>
+    <ellipse cx="150" cy="344" rx="${90+16*belly}" ry="10" fill="rgba(20,28,51,.18)"/>
+    <path d="${smooth(A,true)}" fill="url(#fgArm)"/><path d="${smooth(mir(A),true)}" fill="url(#fgArm)"/>
+    <rect x="137" y="70" width="26" height="34" rx="10" fill="#d0916d"/>
+    <ellipse cx="150" cy="52" rx="27" ry="31" fill="#dfa07c"/>
+    <path d="M123 46c0-22 12-33 27-33s28 10 28 31c-6-10-16-14-28-14s-21 5-27 16z" fill="#2b2420"/>
+    <path d="${smooth(body,true)}" fill="url(#fgSkin)"/>
+    <ellipse cx="150" cy="${222+4*belly}" rx="${44+18*belly}" ry="${38+10*belly}" fill="url(#fgBelly)" opacity="${belly}"/>
+    <g fill="none" stroke="#a96648" stroke-linecap="round">
+      <path d="M150 112v${48+18*t}" stroke-width="1.6" opacity="${.35+.4*t}"/>
+      <path d="M118 ${158+6*belly}c12 ${12-4*t} 26 ${12-4*t} 32 0" stroke-width="${2.2*pec}" opacity="${pec}"/>
+      <path d="M182 ${158+6*belly}c-12 ${12-4*t} -26 ${12-4*t} -32 0" stroke-width="${2.2*pec}" opacity="${pec}"/>
+      <path d="M118 112c10 6 22 8 32 8s22-2 32-8" stroke-width="1.4" opacity=".35"/>
+    </g>
+    <g fill="#d99674" stroke="#a5603f" stroke-width="1.4" opacity="${ab}">${pads}</g>
+    <g fill="none" stroke="#a5603f" stroke-linecap="round" opacity="${ab*.8}" stroke-width="2">
+      <path d="M122 186c-6 22-6 50 6 72"/><path d="M178 186c6 22 6 50-6 72"/>
+      <path d="M134 256c6 8 10 10 16 10s10-2 16-10"/>
+    </g>
+    <ellipse cx="150" cy="${244+6*belly}" rx="2.6" ry="${3.4+1.5*belly}" fill="#9c5a3c" opacity=".75"/>
+    <path d="M${300-hipX-3} ${hipY-4}H${hipX+3}l${8+6*belly} 70c-18 6-38 8-52 6l-5-30-5 30c-14 2-34 0-52-6z" fill="url(#fgShort)"/>
+    <rect x="${300-hipX-3}" y="${hipY-6}" width="${2*hipX-297}" height="8" rx="3" fill="#e5342b"/>`;
 }
 function pgPaint(){
   const A=absPlan(pgS.goal), p=pgS.p, wk=Math.round(p*A.wk), d=new Date(); d.setDate(d.getDate()+wk*7);
   const $=id=>document.getElementById(id); if(!$("pgxCard")) return;
-  $("pgxAfter").style.opacity=Math.max(0,Math.min(1,(p-.15)/.8));
+  $("figSvg").innerHTML=figSvg(p);
+  $("pgxBf").textContent=`Body fat ~${Math.round(22-11*p)}%`;
   $("pgxFill").style.width=(p*100)+"%"; $("pgxKnob").style.left=(p*100)+"%";
   $("pgxWk").textContent=wk?`Week ${wk}`:"Week 0";
   $("pgxDate").textContent=!wk?"Today":wk>=A.wk?`${MON[A.date.getMonth()].slice(0,3)} ?`:d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
