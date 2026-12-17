@@ -1653,6 +1653,55 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pgx-photo.fig{background:#d9dde6}
 .pgx-photo.fig svg{position:absolute;inset:0;width:100%;height:100%}
 .pgx-bf{position:absolute;right:12px;top:12px;font-size:13px;font-weight:900;color:var(--ink);background:rgba(255,255,255,.9);border-radius:99px;padding:5px 11px}
+
+/* email gate, in the app's "You're in" look */
+.gy{background:var(--bg);min-height:100%}
+.gy-hero{background:linear-gradient(180deg,#0f1630 0%,#141c33 55%,#1a2245 100%);color:#fff;border-radius:0 0 34px 34px;padding:34px max(16px,env(safe-area-inset-left,0px)) 92px}
+.gy-in{max-width:560px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center}
+.gy-badge{width:64px;height:64px;border-radius:50%;background:#22b46f;border:6px solid rgba(47,209,127,.25);display:grid;place-items:center}
+.gy-badge svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.gy-kick{margin-top:14px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#7ff0b5}
+.gy-h{margin-top:10px;font-size:clamp(32px,7vw,42px);line-height:1.05;font-weight:900;letter-spacing:-.035em;color:#fff}
+.gy-lede{margin-top:8px;font-size:17px;font-weight:600;color:#c7cde0}
+.gy-abs{position:relative;align-self:stretch;margin-top:24px;text-align:left;background:#1b2547;border:1px solid rgba(255,255,255,.08);border-radius:26px;padding:20px 20px 16px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.gy-top{display:flex;justify-content:space-between;align-items:center}
+.gy-k{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#c7cde0}
+.gy-k i{width:8px;height:8px;border-radius:50%;background:#2fd17f}
+.gy-wk{font-size:12.5px;font-weight:700;color:#8f98b5}
+.gy-date{margin-top:6px;font-size:64px;line-height:1.08;font-weight:900;letter-spacing:-.04em;color:#fff}
+.gy-bl{color:#ff6a5f;filter:blur(9px);user-select:none}
+.gy-sub{font-size:14.5px;font-weight:700;color:#ffb4ad}
+.gy-svg{display:block;width:100%;height:120px;margin-top:10px}
+.gy-line{stroke-dasharray:600;stroke-dashoffset:600;animation:ahDraw 1.2s .15s cubic-bezier(.2,.8,.2,1) forwards}
+.gy-ph{display:flex;gap:6px;margin-top:8px}
+.gy-ph span{flex:1;height:30px;border-radius:9px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:12.5px;font-weight:800;color:#c7cde0}
+.gy-ph span.on{background:#fff;color:#141c33}
+.gy-lock{position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;background:#fff;color:#141c33;border-radius:99px;padding:9px 16px;font-size:13px;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.gy-body{margin-top:-58px;padding:0 max(16px,env(safe-area-inset-left,0px)) 48px;position:relative}
+.gy-card{align-self:stretch;text-align:left;background:#fff;border-radius:28px;padding:28px 22px 20px;box-shadow:0 24px 60px rgba(20,28,51,.14);display:flex;flex-direction:column;gap:14px;margin-top:20px}
+.gy-card h3{font-size:26px;line-height:1.1;font-weight:900;letter-spacing:-.025em}
+.gy-p{font-size:15.5px;color:var(--ink2);margin-top:-6px}
+.gy-chips{display:flex;flex-wrap:wrap;gap:8px}
+.gy-chips span{display:inline-flex;align-items:center;gap:7px;background:var(--bg);border-radius:99px;padding:8px 12px;font-size:13.5px;font-weight:700}
+.gy-chips .ico{color:var(--green)}
+.gy-btn{height:60px;font-size:18.5px;border-radius:30px}
+@media (max-width:600px){
+  .gy-hero{padding-top:22px;padding-bottom:84px}
+  .gy-badge{width:48px;height:48px;border-width:5px}.gy-badge svg{width:22px;height:22px}
+  .gy-kick{margin-top:10px;font-size:11px}
+  .gy-h{font-size:30px;margin-top:6px}
+  .gy-lede{display:none}
+  .gy-abs{margin-top:16px;padding:16px 16px 14px}
+  .gy-date{font-size:50px}
+  .gy-svg{height:62px;margin-top:6px}
+  .gy-ph span{height:26px;font-size:11.5px}
+  .gy-card{padding:24px 18px 16px;gap:12px}
+  .gy-card h3{font-size:23px}
+  .gy-p{display:none}
+  .gy-chips{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .gy-chips span{font-size:12px;padding:7px 10px;border-radius:12px}
+}
+@media (prefers-reduced-motion:reduce){.gy-line{animation:none;stroke-dashoffset:0}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -2706,48 +2755,54 @@ function renderGate(){
   const nV=S.verdicts.length+(state.other.trim()?1:0), nBad=S.verdicts.filter(v=>v.k==="skip"||v.k==="risk").length;
   const g=GOALS.find(x=>x.v===a.goal), d0=P.week.days[0];
   const blur=t=>`<span class="gx-bl">${t}</span>`;
-  app.innerHTML = `<div class="quiz gut gx-wrap"><div class="gx fade">
-    <form id="gate" class="gx-card" novalidate>
-      <span class="gx-k"><i>${ico("check")}</i>Your date is worked out</span>
-      <h2>Your ${pre.abs.word} and Week 1 plan are ready.</h2>
-      <p class="gx-sub">Built for your goal to ${esc(GOAL_TEXT[a.goal]||"hit your goal")}. Where should I send them?</p>
-      <ul class="gx-list">
-        <li>${ico("calendar","sm")}<span>Your ${pre.abs.word}</span></li>
-        <li>${ico("flame","sm")}<span>${P.kcal?"Your exact calories and protein":"Your calorie and protein targets"}</span></li>
-        <li>${ico("dumbbell","sm")}<span>${P.week.days.length} workouts with sets and reps</span></li>
-        <li>${ico("plate","sm")}<span>A day of eating, eating out included</span></li>
-        <li>${ico("target","sm")}<span>Your Stack Score and #1 fix${nV?` (+ ${nV} product${nV===1?"":"s"} checked)`:""}</span></li>
-      </ul>
-      <div class="field"><label for="email">Email</label>
-        <input type="email" id="email" autocomplete="email" inputmode="email" placeholder="you@email.com" value="${esc(state.email)}" required>
-        <div class="err" id="err" role="alert"></div></div>
-      <div class="field"><label for="name">First name <span style="font-weight:600;color:var(--mute)">(optional)</span></label>
-        <input type="text" id="name" autocomplete="given-name" placeholder="Your first name" value="${esc(state.name)}"></div>
-      <button class="btn full gx-btn" id="show" type="submit">Show my ${pre.abs.word} <b aria-hidden="true">→</b></button>
-      <p class="gx-fine">${ico("shield","sm")}<span>Free. On screen right away, plus a copy in your inbox. No spam, and I never sell your email.</span></p>
-      <div class="gt-back"><button class="link" id="back" type="button">← Back</button></div>
-    </form>
-    <aside class="gx-prev" aria-label="A locked preview of your plan">
-      <div class="phone gx-phone"><div class="scr">
-        <div class="sbar"><span>9:41</span><span class="sb-r"><i></i><i></i><i></i></span></div>
-        <div class="ph-h"><small>Your Week 1 plan</small><b>${esc(g?g.t:"Your plan")}${P.w?` · ${P.w} lbs`:""}</b></div>
-        <div class="ac ac-cal">
-          <div class="lring" style="width:96px;height:96px">${aRing("",96,10,.72)}<div><b>${blur(P.kcal?P.kcal.toLocaleString("en-US"):"2,250")}</b><small>cal / day</small></div></div>
-          <div class="mac">${[["Protein",M?M.p:150,"var(--red)",78],["Carbs",M?M.c:220,"#4f6bed",60],["Fat",M?M.f:70,"#e0a526",52]].map(([n,v,k,w])=>`<div><span>${n}</span><b>${blur(v+" g")}</b><i style="--w:${w}%;--k:${k}"></i></div>`).join("")}</div>
+  const A=pre.abs, wNow=+a.weight||0, wGoal=wNow?(A.muscle?wNow+(A.gain||6):wNow-A.lbs):0;
+  const W=320,H=120,top=14,bot=100,px=8, pts=[];
+  for(let i=0;i<=24;i++){ const t=i/24, e=A.muscle?t:1-Math.pow(1-t,1.35); pts.push([px+t*(W-2*px), A.muscle?bot-e*(bot-top):top+e*(bot-top)]); }
+  const dP=pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" "), end=pts[24];
+  const [mon]=A.long.split(" ");
+  app.innerHTML = `<div class="gy fade">
+    <section class="gy-hero"><div class="gy-in">
+      <span class="gy-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <span class="gy-kick">Your date is worked out</span>
+      <h2 class="gy-h">Your ${A.word} is ready.</h2>
+      <p class="gy-lede">Built for your goal to ${esc(GOAL_TEXT[a.goal]||"hit your goal")}.</p>
+      <div class="gy-abs" aria-label="Your ${A.word}, locked until you add your email">
+        <div class="gy-top"><span class="gy-k"><i></i>Your ${A.word}</span><span class="gy-wk">${A.wk} weeks</span></div>
+        <div class="gy-date">${mon} <span class="gy-bl">${A.date.getDate()}</span></div>
+        ${wNow?`<div class="gy-sub">${wNow} lbs today → ${Math.round(wGoal)} lbs${A.muscle?"":", abs showing"}</div>`:""}
+        <svg class="gy-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="gyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4f" stop-opacity=".35"/><stop offset="1" stop-color="#ff5a4f" stop-opacity="0"/></linearGradient></defs>
+          ${[.25,.5,.75].map(f=>`<path d="M${px} ${top+f*(bot-top)}H${W-px}" stroke="rgba(255,255,255,.07)"/>`).join("")}
+          <path d="${dP} L${end[0]} ${bot+6} L${pts[0][0]} ${bot+6}Z" fill="url(#gyG)"/>
+          <path d="${dP}" fill="none" stroke="#ff5a4f" stroke-width="3.5" stroke-linecap="round" class="gy-line"/>
+          <circle cx="${end[0]}" cy="${end[1]}" r="11" fill="rgba(47,209,127,.25)"/><circle cx="${end[0]}" cy="${end[1]}" r="6.5" fill="#2fd17f"/>
+          <circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="7" fill="#fff" stroke="#141c33" stroke-width="3"/>
+        </svg>
+        <div class="gy-ph">${["Start","Stack",A.muscle?"Build":"Six-Pack"].map((t,i)=>`<span${i?"":` class="on"`}>${t}</span>`).join("")}</div>
+        <span class="gy-lock">${ico("lock","sm")}Unlocks with your email</span>
+      </div>
+    </div></section>
+    <div class="gy-in gy-body">
+      <form id="gate" class="gy-card" novalidate>
+        <h3>Where should I send it?</h3>
+        <p class="gy-p">Your date shows on screen right away, plus your free Week 1 plan:</p>
+        <div class="gy-chips">
+          <span>${ico("flame","sm")}${P.kcal?"Your calories and protein":"Your calorie targets"}</span>
+          <span>${ico("dumbbell","sm")}${P.week.days.length} workouts, sets and reps</span>
+          <span>${ico("plate","sm")}A day of eating</span>
+          <span>${ico("target","sm")}Your Stack Score and #1 fix</span>
         </div>
-        <div class="ac">
-          <div class="ac-k"><span>Today</span><em>${esc(d0[0])} · ${esc(d0[1])}</em></div>
-          ${d0[2].slice(0,3).map(x=>{const e=exParse(x);return `<div class="wrow"><span class="lwt">${ico("dumbbell")}</span><b>${esc(e.n)}</b><em>${blur(esc(e.sr))}</em></div>`;}).join("")}
-        </div>
-        <div class="ac">
-          <div class="ac-k"><span>Your supplements</span><em>${nV?nV+" checked":"Checked"}</em></div>
-          ${(S.verdicts.length?S.verdicts.slice(0,2):[{n:"Creatine"},{n:"Fat burner"}]).map(v=>`<div class="vr"><b>${esc(v.n)}</b><span class="vk keep gx-bl">Verdict</span></div>`).join("")}
-        </div>
-      </div></div>
-      <div class="fl gx-score"><span class="fl-i m">${ico("calendar")}</span><span><b>Your ${pre.abs.word}</b><small class="gx-bl">${pre.abs.short}, ${pre.abs.date.getFullYear()}</small></span></div>
-      <div class="gx-lock">${ico("lock","sm")}<span>Unlocks with your email</span></div>
-    </aside>
-  </div></div>`;
+        <div class="field"><label for="email">Email</label>
+          <input type="email" id="email" autocomplete="email" inputmode="email" placeholder="you@email.com" value="${esc(state.email)}" required>
+          <div class="err" id="err" role="alert"></div></div>
+        <div class="field"><label for="name">First name <span style="font-weight:600;color:var(--mute)">(optional)</span></label>
+          <input type="text" id="name" autocomplete="given-name" placeholder="Your first name" value="${esc(state.name)}"></div>
+        <button class="btn full gy-btn" id="show" type="submit">Show my ${A.word} <b aria-hidden="true">→</b></button>
+        <p class="gx-fine">${ico("shield","sm")}<span>Free. A copy goes to your inbox too. No spam, and I never sell your email.</span></p>
+        <div class="gt-back"><button class="link" id="back" type="button">← Back</button></div>
+      </form>
+    </div>
+  </div>`;
   document.getElementById("back").onclick=()=>{ state.pickOpen=!!state.takes; go(STEPS.length); };
   document.getElementById("gate").onsubmit=e=>{
     e.preventDefault();
