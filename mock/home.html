@@ -1,0 +1,104 @@
+<meta charset="utf-8">
+<title>Home mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#141c33;--red:#d0362f;--green:#1f9d5f;--g2:#2fd17f;--ink:#0f1424;--mute:#5b6378;--soft:#9aa1b2;--bg:#f3f4f8;--line:#e8eaf0}
+*{box-sizing:border-box}body{margin:0;background:#dfe2ea;font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink)}
+.wrap{padding:24px 26px;display:flex;gap:26px;align-items:flex-start}
+.lab{font-weight:900;font-size:16px;margin:0 0 8px 4px;max-width:390px}.lab small{display:block;font-weight:600;font-size:12.5px;color:var(--mute)}
+.ph{width:390px;background:var(--bg);border-radius:38px;overflow:hidden;position:relative;box-shadow:0 20px 50px rgba(20,28,51,.25);padding-bottom:110px}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:18px 18px 0}
+.hd small{display:block;font-size:12px;font-weight:700;color:var(--soft);letter-spacing:.04em;text-transform:uppercase}
+.hd b{font-size:24px;font-weight:900;letter-spacing:-.02em}
+.av{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900}
+.streak{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 10px;font-size:13px;font-weight:800;margin-right:8px}
+/* hero */
+.hero{margin:14px 14px 0;background:radial-gradient(120% 100% at 0% 0%,#2a3672,#141c33 60%);color:#fff;border-radius:24px;padding:16px;display:flex;gap:16px;align-items:center;position:relative;overflow:hidden}
+.ring{position:relative;width:104px;height:104px;flex:none}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:900;letter-spacing:-.03em;padding-bottom:10px}
+.ring small{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:10px;font-weight:800;letter-spacing:.12em;color:#9aa6c4}
+.hero .k{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#9aa6c4}
+.hero .d{font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.hero .g{margin-top:4px;font-size:13px;font-weight:700;color:#7ff0b5}
+.wk{margin-top:10px;display:flex;gap:3px}.wk i{flex:1;height:5px;border-radius:3px;background:#2c3766}.wk i.on{background:#ff6a5f}
+.hero .w{font-size:11.5px;color:#9aa6c4;font-weight:700;margin-top:5px}
+/* today stack */
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:20px 18px 0}
+.sec h3{margin:0;font-size:19px;font-weight:900;letter-spacing:-.02em}.sec span{font-size:13px;color:var(--mute);font-weight:700}
+.stack{margin:10px 14px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sc{background:#fff;border-radius:18px;padding:12px 10px;text-align:center;box-shadow:0 1px 2px rgba(20,28,51,.04),0 6px 18px rgba(20,28,51,.06)}
+.sc .r{position:relative;width:58px;height:58px;margin:0 auto}
+.sc .r span{position:absolute;inset:0;display:grid;place-items:center;font-size:20px}
+.sc b{display:block;margin-top:6px;font-size:15px;font-weight:900}
+.sc small{display:block;font-size:11.5px;color:var(--mute);font-weight:600}
+/* workout */
+.wo{margin:10px 14px 0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(20,28,51,.08)}
+.wo .im{height:150px;background:linear-gradient(0deg,rgba(14,20,48,.85),rgba(14,20,48,.1)),radial-gradient(120% 120% at 100% 0%,#d0362f 0%,#2b3a78 55%,#141c33 100%);position:relative;color:#fff;padding:14px;display:flex;flex-direction:column;justify-content:flex-end}
+.wo .im .t{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.45);border-radius:99px;padding:5px 10px;font-size:11px;font-weight:800;letter-spacing:.08em}
+.wo .im b{font-size:24px;font-weight:900;letter-spacing:-.02em}.wo .im small{font-size:13px;font-weight:600;color:#d7dbe6}
+.wo .bt{display:flex;gap:10px;align-items:center;padding:12px 14px}
+.wo .bt .mv{flex:1;font-size:13px;color:var(--mute);font-weight:600}
+.go{background:var(--red);color:#fff;border-radius:12px;padding:11px 16px;font-weight:900;font-size:14.5px}
+/* food */
+.food{margin:10px 14px 0;background:#fff;border-radius:22px;padding:14px;box-shadow:0 6px 18px rgba(20,28,51,.08)}
+.fr{display:flex;align-items:center;gap:14px}
+.fr .bars{flex:1}
+.bl{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--mute);margin-top:8px}.bl b{color:var(--ink)}
+.bar{height:7px;border-radius:5px;background:#eef0f5;margin-top:4px;overflow:hidden}.bar i{display:block;height:100%;border-radius:5px}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.qa div{height:46px;border-radius:14px;background:var(--bg);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:14.5px}
+.qa .p{background:var(--navy);color:#fff}
+/* trend */
+.tr{margin:10px 14px 0;background:#fff;border-radius:22px;padding:14px;box-shadow:0 6px 18px rgba(20,28,51,.08)}
+.tr .h{display:flex;justify-content:space-between;align-items:baseline}.tr .h b{font-size:24px;font-weight:900}.tr .h span{font-size:13px;font-weight:800;color:var(--green)}
+.tr small{font-size:12px;color:var(--mute);font-weight:600}
+.coach{margin:10px 14px 0;display:flex;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:12px;border:1px solid var(--line)}
+.coach img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.coach div{flex:1;font-size:13px;color:var(--mute);font-weight:600;line-height:1.35}.coach b{color:var(--ink)}
+.tab{position:absolute;left:12px;right:12px;bottom:14px;height:66px;background:#fff;border-radius:22px;box-shadow:0 10px 30px rgba(20,28,51,.15);display:flex;justify-content:space-around;align-items:center;font-size:10.5px;font-weight:800;color:var(--soft)}
+.tab div{display:flex;flex-direction:column;align-items:center;gap:3px}.tab .on{color:var(--ink)}
+.tab .plus{width:50px;height:50px;border-radius:16px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:700;margin-top:-26px;box-shadow:0 10px 20px rgba(208,54,47,.4)}
+</style>
+<div class="wrap"><div><p class="lab">Home (redesign)<small>One glance: your Abs Day, today's 3 jobs, today's workout, today's food, your trend. Exactly the screen they saw on "Your plan is ready".</small></p>
+<div class="ph">
+  <div class="hd"><div><small>Thursday, Dec 17</small><b>Morning, Boon</b></div><div style="display:flex;align-items:center"><span class="streak">🔥 3</span><div class="av">B</div></div></div>
+
+  <div class="hero">
+    <div class="ring"><svg viewBox="0 0 104 104" width="104" height="104"><circle cx="52" cy="52" r="44" fill="none" stroke="#2c3766" stroke-width="9"/><circle cx="52" cy="52" r="44" fill="none" stroke="#2fd17f" stroke-width="9" stroke-linecap="round" stroke-dasharray="276" stroke-dashoffset="250" transform="rotate(-90 52 52)"/></svg><b>84</b><small>DAYS</small></div>
+    <div style="flex:1;min-width:0"><div class="k">YOUR ABS DAY</div><div class="d">March 11</div><div class="g">190 → 180 lbs · on pace ✓</div>
+      <div class="wk"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="w">Week 1 of 12 · Start</div></div>
+  </div>
+
+  <div class="sec"><h3>Today</h3><span>1 of 3 done</span></div>
+  <div class="stack">
+    <div class="sc"><div class="r"><svg viewBox="0 0 58 58" width="58" height="58"><circle cx="29" cy="29" r="24" fill="none" stroke="#eef0f5" stroke-width="6"/><circle cx="29" cy="29" r="24" fill="none" stroke="#1f9d5f" stroke-width="6" stroke-linecap="round" stroke-dasharray="151" stroke-dashoffset="0" transform="rotate(-90 29 29)"/></svg><span>✓</span></div><b>Workout</b><small>Done</small></div>
+    <div class="sc"><div class="r"><svg viewBox="0 0 58 58" width="58" height="58"><circle cx="29" cy="29" r="24" fill="none" stroke="#eef0f5" stroke-width="6"/><circle cx="29" cy="29" r="24" fill="none" stroke="#d0362f" stroke-width="6" stroke-linecap="round" stroke-dasharray="151" stroke-dashoffset="90" transform="rotate(-90 29 29)"/></svg><span>🥩</span></div><b>62 g</b><small>of 145 g protein</small></div>
+    <div class="sc"><div class="r"><svg viewBox="0 0 58 58" width="58" height="58"><circle cx="29" cy="29" r="24" fill="none" stroke="#eef0f5" stroke-width="6"/><circle cx="29" cy="29" r="24" fill="none" stroke="#4f6bed" stroke-width="6" stroke-linecap="round" stroke-dasharray="151" stroke-dashoffset="60" transform="rotate(-90 29 29)"/></svg><span>👟</span></div><b>4,820</b><small>of 8,000 steps</small></div>
+  </div>
+
+  <div class="sec"><h3>Today's workout</h3><span>Day 1 of 3</span></div>
+  <div class="wo"><div class="im"><span class="t">WEEK 1 · 50 MIN</span><b>Full body A</b><small>6 exercises · Gym</small></div>
+    <div class="bt"><div class="mv">Squat · Bench press · Row + 3</div><div class="go">Start ▶</div></div></div>
+
+  <div class="sec"><h3>Food</h3><span>1,180 left</span></div>
+  <div class="food">
+    <div class="fr">
+      <div style="position:relative;width:86px;height:86px;flex:none"><svg viewBox="0 0 86 86" width="86" height="86"><circle cx="43" cy="43" r="36" fill="none" stroke="#eef0f5" stroke-width="9"/><circle cx="43" cy="43" r="36" fill="none" stroke="#141c33" stroke-width="9" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="100" transform="rotate(-90 43 43)"/></svg><div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-weight:900;font-size:17px;line-height:1">920<br><span style="font-size:10px;color:#9aa1b2;font-weight:700">of 2,100</span></div></div>
+      <div class="bars">
+        <div class="bl"><span>Protein</span><b>62 / 145 g</b></div><div class="bar"><i style="width:43%;background:#d0362f"></i></div>
+        <div class="bl"><span>Carbs</span><b>88 / 205 g</b></div><div class="bar"><i style="width:43%;background:#4f6bed"></i></div>
+        <div class="bl"><span>Fat</span><b>31 / 65 g</b></div><div class="bar"><i style="width:48%;background:#e0a526"></i></div>
+      </div>
+    </div>
+    <div class="qa"><div class="p">📸 Snap a meal</div><div>🍽️ Today's meals</div></div>
+  </div>
+
+  <div class="sec"><h3>Your trend</h3><span>Weigh in ›</span></div>
+  <div class="tr"><div class="h"><b>189.4 lbs</b><span>−0.6 this week</span></div>
+    <svg viewBox="0 0 330 70" width="100%" height="70" style="margin-top:6px"><path d="M4 18 C50 22 80 30 120 32 S200 40 240 46" fill="none" stroke="#d0362f" stroke-width="3" stroke-linecap="round"/><path d="M240 46 S300 56 326 60" fill="none" stroke="#c9cfdc" stroke-width="3" stroke-dasharray="4 5" stroke-linecap="round"/><circle cx="240" cy="46" r="5" fill="#d0362f"/><circle cx="326" cy="60" r="5" fill="#1f9d5f"/><text x="300" y="50" font-size="10" font-weight="800" fill="#1f9d5f" font-family="Inter">Mar 11</text></svg>
+    <small>Weigh in every morning. Your calories adjust every Sunday.</small></div>
+
+  <div class="coach"><img src="../boon.jpg"><div><b>Boon:</b> Week 1 is about learning the moves. Pick weights you could do 2 more reps with.</div></div>
+
+  <div class="tab"><div class="on">⌂<span>Home</span></div><div>🍴<span>Food</span></div><div class="plus">+</div><div>🏋<span>Train</span></div><div>📈<span>Progress</span></div></div>
+</div></div></div>
