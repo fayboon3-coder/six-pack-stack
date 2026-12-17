@@ -1,0 +1,68 @@
+<meta charset="utf-8">
+<title>Cover interaction options</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#dfe2ea;font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased;color:#141c33}
+h1{margin:22px 26px 0;font-size:26px;font-weight:900}
+.row{display:flex;gap:22px;padding:18px 26px 30px;flex-wrap:wrap}
+.lab{font-weight:900;font-size:17px;margin:0 0 8px 4px;max-width:330px}.lab small{display:block;font-weight:600;font-size:13px;color:#4a5470;margin-top:2px;line-height:1.35}
+.ph{width:330px;height:470px;background:#141c33;border-radius:30px;overflow:hidden;color:#fff;position:relative;box-shadow:0 20px 50px rgba(20,28,51,.3);padding:18px 16px}
+.h{text-align:center;font-size:26px;font-weight:900;letter-spacing:-.03em;line-height:1.05}.h em{font-style:normal;color:#ff5a4f}
+.card{margin-top:14px;background:#1b2547;border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:14px;position:relative}
+.k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#c7cde0;display:flex;justify-content:space-between}.k em{font-style:normal;color:#8f98b5;letter-spacing:0;text-transform:none;font-weight:700}
+.date{font-size:46px;font-weight:900;letter-spacing:-.04em;margin-top:4px;line-height:1.05}.date b{color:#ff6a5f;filter:blur(7px)}
+.btn{position:absolute;left:16px;right:16px;bottom:18px;height:50px;border-radius:14px;background:#d0362f;display:grid;place-items:center;font-weight:800;font-size:16px}
+.hand{position:absolute;font-size:30px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+.tag{position:absolute;background:#fff;color:#141c33;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:900;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+/* slot */
+.reels{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.reel{width:118px;height:118px;border-radius:16px;background:#0f1630;overflow:hidden;position:relative;box-shadow:inset 0 10px 20px rgba(0,0,0,.6),inset 0 -10px 20px rgba(0,0,0,.6)}
+.reel div{position:absolute;left:0;right:0;text-align:center;font-weight:900;letter-spacing:-.03em}
+.reel .a{top:-20px;font-size:30px;opacity:.25;filter:blur(1.5px)}.reel .b{top:34px;font-size:44px}.reel .c{top:96px;font-size:30px;opacity:.25;filter:blur(1.5px)}
+.reel.d{width:90px;background:#3a1720}.reel.d .b{color:#ff6a5f;filter:blur(7px)}
+.lever{margin:12px auto 0;width:150px;height:44px;border-radius:99px;background:#fff;color:#141c33;display:grid;place-items:center;font-weight:900}
+/* scratch */
+.sc{margin-top:12px;height:120px;border-radius:16px;position:relative;overflow:hidden;background:#fff;color:#141c33;display:flex;align-items:center;justify-content:center;font-size:50px;font-weight:900;letter-spacing:-.04em}
+.sc b{color:#d0362f;filter:blur(7px);margin-left:10px}
+.foil{position:absolute;inset:0;background:repeating-linear-gradient(135deg,#9aa3bd 0 6px,#b8bfd3 6px 12px);clip-path:polygon(0 0,100% 0,100% 100%,58% 100%,62% 70%,48% 62%,20% 74%,6% 60%,0 62%)}
+/* hold */
+.absg{display:grid;grid-template-columns:repeat(2,62px);grid-auto-rows:46px;gap:7px;justify-content:center;margin-top:14px}
+.absg i{border-radius:12px;background:#26305c}.absg i.on{background:linear-gradient(160deg,#ff7a6f,#d0362f);box-shadow:0 0 18px rgba(255,90,79,.5)}
+.ringh{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px 0 0 -100px}
+/* drag */
+.cv{position:relative;height:120px;margin-top:10px}
+</style>
+
+<h1>Cover graphic: 4 other ways to make it interactive</h1>
+<div class="row">
+
+<div><p class="lab">A · Drag the date yourself<small>They put a thumb on the dot and slide it along their line. The date counts forward under their finger and locks at the end.</small></p>
+<div class="ph"><div class="h">When will you see your <em>abs?</em></div>
+  <div class="card"><div class="k"><span>Your Abs Day</span><em>Drag the dot →</em></div><div class="date">March <b>11</b></div>
+    <div class="cv"><svg viewBox="0 0 300 120" width="100%" height="120"><path d="M8 18 C40 22 60 34 90 40 S140 56 170 64 S230 84 292 96" fill="none" stroke="#ff5a4f" stroke-width="4" stroke-linecap="round"/><path d="M8 18 C40 22 60 34 90 40 S140 56 170 64 S230 84 292 96 L292 120 L8 120Z" fill="rgba(255,90,79,.15)"/><circle cx="8" cy="18" r="6" fill="#fff"/><circle cx="292" cy="96" r="7" fill="#2fd17f"/></svg>
+      <span class="tag" style="left:128px;top:10px">Jan 21 · 184 lbs</span><span style="position:absolute;left:152px;top:48px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,90,79,.45)"></span><span class="hand" style="left:156px;top:64px">👆</span></div>
+  </div><div class="btn">Show me my Abs Day →</div></div></div>
+
+<div><p class="lab">B · Pull the lever<small>A slot machine. Tap "Spin" and the month reel spins and lands on their month. The day reel spins too, but stays blurred and locked.</small></p>
+<div class="ph"><div class="h">When will you see your <em>abs?</em></div>
+  <div class="card"><div class="k"><span>Your Abs Day</span><em>Pick a goal, then spin</em></div>
+    <div class="reels"><div class="reel"><div class="a">FEB</div><div class="b">MAR</div><div class="c">APR</div></div><div class="reel d"><div class="a" style="color:#ff6a5f">10</div><div class="b">11</div><div class="c" style="color:#ff6a5f">12</div></div></div>
+    <div class="lever">🎰 Spin</div>
+  </div><div class="btn">Show me my Abs Day →</div></div></div>
+
+<div><p class="lab">C · Scratch to reveal<small>A lottery scratch card. Scratching with a finger reveals the month underneath. The day under the foil stays locked until the email.</small></p>
+<div class="ph"><div class="h">When will you see your <em>abs?</em></div>
+  <div class="card"><div class="k"><span>Your Abs Day</span><em>Scratch it ✋</em></div>
+    <div class="sc">MARCH<b>11</b><div class="foil"></div></div>
+    <span class="hand" style="left:160px;top:170px">☝️</span>
+    <div style="margin-top:10px;font-size:13px;font-weight:700;color:#c7cde0;text-align:center">The day unlocks with your free plan</div>
+  </div><div class="btn">Show me my Abs Day →</div></div></div>
+
+<div><p class="lab">D · Hold to build your abs<small>Press and hold. A ring fills, the six-pack lights up square by square (with a buzz on each), then the month pops in.</small></p>
+<div class="ph"><div class="h">When will you see your <em>abs?</em></div>
+  <div class="card" style="height:250px"><div class="k"><span>Your Abs Day</span><em>Hold the abs</em></div>
+    <svg class="ringh" viewBox="0 0 200 200" style="top:58%"><circle cx="100" cy="100" r="86" fill="none" stroke="#26305c" stroke-width="10"/><circle cx="100" cy="100" r="86" fill="none" stroke="#ff5a4f" stroke-width="10" stroke-linecap="round" stroke-dasharray="540" stroke-dashoffset="200" transform="rotate(-90 100 100)"/></svg>
+    <div class="absg" style="position:absolute;left:0;right:0;top:62px"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+    <span class="hand" style="left:150px;top:150px">👇</span>
+  </div><div class="btn">Show me my Abs Day →</div></div></div>
+</div>
