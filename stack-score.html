@@ -2021,6 +2021,17 @@ body.cov-on .logo-t{color:#fff}body.cov-on .top .by{color:#9aa3bd}body.cov-on .t
 .cov-date{font-size:clamp(46px,13vw,60px);font-weight:900;letter-spacing:-.04em;margin-top:4px;line-height:1.05;color:#fff}
 .cov-date b{color:#ff6a5f;filter:blur(8px);user-select:none}
 .cov-svg{display:block;width:100%;height:58px;margin-top:6px}
+.cov-ch{position:relative;height:112px;margin-top:8px}
+.cov-ch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cov-line2{fill:none;stroke:#ff5a4f;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.cov-st,.cov-en,.cov-dot{position:absolute;transform:translate(-50%,-50%);border-radius:50%}
+.cov-st{width:12px;height:12px;background:#fff;border:3px solid #141c33}
+.cov-en{width:13px;height:13px;background:#2fd17f;box-shadow:0 0 0 6px rgba(47,209,127,.2)}
+.cov-dot{width:16px;height:16px;background:#fff;box-shadow:0 0 0 5px rgba(255,90,79,.45),0 4px 12px rgba(0,0,0,.4);z-index:2}
+.cov-dot.end{background:#2fd17f;box-shadow:0 0 0 6px rgba(47,209,127,.3)}
+.cov-pill{position:absolute;transform:translate(-50%,-160%);background:#fff;color:#141c33;font-size:13px;font-weight:900;border-radius:99px;padding:5px 11px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35);z-index:3;font-variant-numeric:tabular-nums}
+.cov-pill.end{background:#2fd17f;color:#fff}.cov-pill.dn{transform:translate(-50%,60%)}
+.cov-pill b{filter:blur(4px);display:inline-block}
 .cov-line{fill:none;stroke:#ff5a4f;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;animation:ahDraw 1s .1s cubic-bezier(.2,.8,.2,1) forwards}
 .cov-gl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
 .cov-gl button{min-height:40px;border-radius:11px;border:0;background:rgba(255,255,255,.08);color:#c7cde0;font:inherit;font-size:12px;font-weight:800;line-height:1.1;padding:4px;cursor:pointer}
@@ -2791,13 +2802,44 @@ function covInner(){
   const d=covGoal==="muscle"?"M6 52 C 90 44, 200 22, 314 8":"M6 8 C 90 20, 180 40, 314 50", end=covGoal==="muscle"?[314,8]:[314,50], st=covGoal==="muscle"?[6,52]:[6,8];
   return `<div class="cov-k"><span><i></i>${A.muscle?"Your goal day":"Your Abs Day"}</span><em>${covTouched?A.wk+" weeks":"Tap your goal"}</em></div>
     <div class="cov-date">${mon} <b aria-hidden="true">${A.date.getDate()}</b><span class="sr-only">, day hidden until you finish</span></div>
-    <svg class="cov-svg" viewBox="0 0 320 58" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" class="cov-line"/><circle cx="${st[0]}" cy="${st[1]}" r="6" fill="#fff" stroke="#141c33" stroke-width="3"/><circle cx="${end[0]}" cy="${end[1]}" r="6.5" fill="#2fd17f"/></svg>
+    <div class="cov-ch" id="covCh" aria-hidden="true">
+      <svg viewBox="0 0 320 110" preserveAspectRatio="none"><defs><linearGradient id="covF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4f" stop-opacity=".3"/><stop offset="1" stop-color="#ff5a4f" stop-opacity="0"/></linearGradient></defs>
+        <path id="covA" fill="url(#covF)"/><path id="covL" class="cov-line2"/></svg>
+      <span class="cov-st"></span><span class="cov-en"></span><span class="cov-dot" id="covDot"></span>
+      <span class="cov-pill" id="covPill"></span>
+    </div>
     <div class="cov-gl" role="group" aria-label="Pick your goal">${COV_GOALS.map(([v,t])=>`<button type="button" data-covg="${v}" aria-pressed="${v===covGoal}">${t}</button>`).join("")}</div>`;
 }
+/* the cover chart: a living weight line (daily ups and downs) with the date riding along it */
+let covRAF=0;
+function covAnimate(){
+  cancelAnimationFrame(covRAF);
+  const t0=performance.now(), CYC=5200, HOLD=1400;
+  const step=now=>{
+    const ch=document.getElementById("covCh"); if(!ch){ return; }
+    const A=absPlan(covGoal), up=covGoal==="muscle", L=8,R=312,T=14,B=92, base=t=>up? B-absEase(t)*(B-T) : T+absEase(t)*(B-T);
+    const ph=reduce?0:(now-t0)/700, amp=t=>6*(1-.55*t);
+    const y=t=>base(t)+amp(t)*Math.sin(t*26-ph)*Math.cos(t*7+ph*.4)*(t<.02||t>.98?0:1);
+    let d=""; for(let i=0;i<=64;i++){ const t=i/64; d+=(i?"L":"M")+(L+t*(R-L)).toFixed(1)+" "+y(t).toFixed(1); }
+    ch.querySelector("#covL").setAttribute("d",d); ch.querySelector("#covA").setAttribute("d",d+` L${R} 110 L${L} 110Z`);
+    const st=ch.querySelector(".cov-st"), en=ch.querySelector(".cov-en"); st.style.left=(L/320*100)+"%"; st.style.top=(y(0)/110*100)+"%"; en.style.left=(R/320*100)+"%"; en.style.top=(y(1)/110*100)+"%";
+    const c=reduce?1:((now-t0)%(CYC+HOLD))/CYC, t=Math.min(1,c<0?0:c), e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+    const dot=ch.querySelector("#covDot"), pill=ch.querySelector("#covPill"), px=(L+e*(R-L))/320*100, py=y(e)/110*100;
+    dot.style.left=px+"%"; dot.style.top=py+"%"; pill.style.left=Math.min(84,Math.max(12,px))+"%"; pill.style.top=py+"%";
+    const dd=new Date(); dd.setDate(dd.getDate()+Math.round(e*A.wk*7));
+    const done=e>=.999, mon=dd.toLocaleDateString("en-US",{month:"short"});
+    pill.classList.toggle("end",done); dot.classList.toggle("end",done);
+    pill.classList.toggle("dn",py<38);
+    pill.innerHTML=done?`${mon} <b>${String(dd.getDate()).padStart(2,"0")}</b> 🔒`:`${mon} ${dd.getDate()}`;
+    if(!reduce) covRAF=requestAnimationFrame(step);
+  };
+  covRAF=requestAnimationFrame(step);
+}
 function wireCover(){
+  covAnimate();
   const box=document.getElementById("covCard"); if(!box) return;
   box.addEventListener("click",e=>{ const t=e.target.closest("[data-covg]"); if(!t) return;
-    covGoal=t.dataset.covg; if(!covTouched){ covTouched=true; window.spsTrack&&spsTrack("ss_preview_tap",{},true); } box.innerHTML=covInner(); });
+    covGoal=t.dataset.covg; if(!covTouched){ covTouched=true; window.spsTrack&&spsTrack("ss_preview_tap",{},true); } box.innerHTML=covInner(); covAnimate(); });
   const b=app.querySelector("[data-covstart]");
   b&&(b.onclick=()=>{ window.spsTrack&&spsTrack("ss_start",{from:covTouched?"cover-goal":"cover"});
     if(covTouched){ state.a.goal=covGoal; window.spsTrack&&spsTrack("ss_step",{n:1},true); go(2); } else go(1); });
