@@ -21,7 +21,7 @@
   "redirects": [
     {
       "source": "/free-stack",
-      "destination": "/stack-score",
+      "destination": "/app/lead",
       "permanent": false
     },
     {
