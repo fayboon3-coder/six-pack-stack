@@ -2263,11 +2263,10 @@ function weekPlan(a){
 }
 function planFor(a,g){
   const w=Number(a.weight)||0;
-  const act={"0–1":13.5,"2–3":14.5,"4–6":15.5}[a.days]||14.5;
-  const adj={fat:-500,cut:-400,muscle:250,recomp:-300}[g]||0;
-  const kcal=w?Math.max(1500,r50(w*act+adj)):0;
-  const pPer={fat:.8,cut:1,muscle:.9,recomp:1}[g]||.9;
-  const protein=w?Math.min(240,r5(w*pPer)):0;
+  /* same numbers as the app: calories from body weight, protein from goal weight (so they never change between the two) */
+  const build=g==="muscle", lbs={fat:20,cut:10,recomp:10}[g]||0;
+  const kcal=w?Math.max(1500,r50(w*(build?14:11))):0;
+  const protein=w?r5((build?w:w-lbs)*.8):0;
   // A day of eating that hits the numbers: protein split over 4 meals, normal food, one takeout option.
   const P=protein||160, K=kcal||2200, oz=n=>Math.max(4,Math.round(n/8));
   const meals=[
@@ -3277,7 +3276,7 @@ function renderGate(){
       prog:a.prog==="yes"?"Yes, I track it":"Not really", progRaw:a.prog||"",
       protein:a.protein||"", cals:a.cals||"", out:a.out||"",
       weekend:{"Same as weekdays":"On track","A bit looser":"A bit loose"}[a.weekend]||a.weekend||"",
-      weight:a.weight||"", stack:[...state.picked],score:state.result.score,at:Date.now()})); }catch(x){}
+      weight:a.weight||"", absWeeks:state.result&&state.result.abs?state.result.abs.wk:"", absGoal:(()=>{ const w=+a.weight; if(!w) return ""; const A=state.result&&state.result.abs; if(!A) return ""; return A.muscle?w:w-A.lbs; })(), stack:[...state.picked],score:state.result.score,at:Date.now()})); }catch(x){}
     state.sending = sendToKit(state.result).then(ok=>state.sent=ok);
     window.spsTrack&&spsTrack("ss_done",{score:state.result.score,goal:a.goal||"",picked:state.picked.size});
     go(CALC);
@@ -3356,7 +3355,7 @@ function renderGateNew(){
       prog:a.prog==="yes"?"Yes, I track it":"Not really", progRaw:a.prog||"",
       protein:a.protein||"", cals:a.cals||"", out:a.out||"",
       weekend:{"Same as weekdays":"On track","A bit looser":"A bit loose"}[a.weekend]||a.weekend||"",
-      weight:a.weight||"", stack:[...state.picked],score:state.result.score,at:Date.now()})); }catch(x){}
+      weight:a.weight||"", absWeeks:state.result&&state.result.abs?state.result.abs.wk:"", absGoal:(()=>{ const w=+a.weight; if(!w) return ""; const A=state.result&&state.result.abs; if(!A) return ""; return A.muscle?w:w-A.lbs; })(), stack:[...state.picked],score:state.result.score,at:Date.now()})); }catch(x){}
     state.sending = sendToKit(state.result).then(ok=>state.sent=ok);
     window.spsTrack&&spsTrack("ss_done",{score:state.result.score,goal:a.goal||"",picked:state.picked.size});
     go(CALC);
