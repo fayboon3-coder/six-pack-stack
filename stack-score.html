@@ -2021,12 +2021,12 @@ body.cov-on .logo-t{color:#fff}body.cov-on .top .by{color:#9aa3bd}body.cov-on .t
 .cov-date{font-size:clamp(46px,13vw,60px);font-weight:900;letter-spacing:-.04em;margin-top:4px;line-height:1.05;color:#fff}
 .cov-date b{color:#ff6a5f;filter:blur(8px);user-select:none}
 .cov-date .cd-m,.cov-date .cd-d{display:inline-block}
-.cov-date .cd-m{display:inline-grid;vertical-align:bottom;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em;transition:width .8s}
-.cov-date .cd-i{grid-area:1/1;display:inline-block}
-.cov-date .cd-i.out{animation:cdOut .85s cubic-bezier(.65,0,.35,1) forwards}
-.cov-date .cd-i.in{animation:cdIn .85s cubic-bezier(.65,0,.35,1) both}
-@keyframes cdOut{to{transform:translateY(-70%);opacity:0;filter:blur(6px)}}
-@keyframes cdIn{from{transform:translateY(70%);opacity:0;filter:blur(6px)}to{transform:none;opacity:1;filter:none}}
+.cov-date .cd-m{display:inline-block;vertical-align:bottom;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.cov-date .cd-i{display:inline-block}
+.cov-date .cd-i.out{animation:cdOut .38s cubic-bezier(.55,0,.75,.2) forwards}
+.cov-date .cd-i.in{animation:cdIn .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cdOut{to{transform:translateY(-105%);opacity:0}}
+@keyframes cdIn{from{transform:translateY(105%);opacity:0}to{transform:none;opacity:1}}
 .cov-date{white-space:nowrap}.cov-date.cyc{font-size:clamp(38px,11.5vw,56px)}
 .cov-date .roll{animation:cdRoll .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes cdRoll{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}
@@ -2853,8 +2853,10 @@ function covAnimate(){
       dd.classList.remove("roll"); void dd.offsetWidth; dd.innerHTML=`<b aria-hidden="true">${1+Math.floor(Math.random()*last)}</b>`; dd.classList.add("roll"); return; }
     d.setDate(d.getDate()+5+Math.floor(Math.random()*9)); const lim=new Date(); lim.setDate(lim.getDate()+24*7); if(d>lim){ d=new Date(); d.setDate(d.getDate()+7); }
     const m=el.querySelector(".cd-m"), dd=el.querySelector(".cd-d"), nm=d.toLocaleDateString("en-US",{month:"long"});
-    const cur=m.querySelector(".cd-i:not(.out)");
-    if(cur&&cur.textContent!==nm){ cur.classList.add("out"); const n=document.createElement("span"); n.className="cd-i in"; n.textContent=nm; m.appendChild(n); setTimeout(()=>cur.remove(),900); }
+    const cur=m.querySelector(".cd-i");
+    if(cur&&cur.textContent!==nm){ /* one month at a time: the old one leaves, then the new one arrives (never both on screen) */
+      cur.classList.remove("in"); cur.classList.add("out");
+      setTimeout(()=>{ cur.textContent=nm; cur.classList.remove("out"); void cur.offsetWidth; cur.classList.add("in"); },380); }
     dd.classList.remove("roll"); void dd.offsetWidth; dd.innerHTML=`<b aria-hidden="true">${d.getDate()}</b>`; dd.classList.add("roll");
   },1400);
 }
