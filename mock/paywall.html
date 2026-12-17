@@ -1,0 +1,68 @@
+<meta charset="utf-8">
+<title>Paywall mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#141c33;--red:#d0362f;--green:#1f9d5f;--g2:#2fd17f;--mute:#4a5470;--soft:#8a92a8;--bg:#f3f4f8;--line:#e6e8ef;--line2:#d7dbe6}
+*{box-sizing:border-box}body{margin:0;background:#dfe2ea;font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased;color:var(--navy)}
+.wrap{padding:24px 26px;display:flex;gap:26px;align-items:flex-start}
+.lab{font-weight:900;font-size:16px;margin:0 0 8px 4px;max-width:390px}.lab small{display:block;font-weight:600;font-size:12.5px;color:var(--mute)}
+.ph{width:390px;height:844px;background:var(--bg);border-radius:38px;overflow:hidden;position:relative;box-shadow:0 20px 50px rgba(20,28,51,.3)}
+.top{background:radial-gradient(120% 90% at 50% 0%,#2a3672 0%,#141c33 60%);color:#fff;padding:18px 18px 64px;text-align:center;border-radius:0 0 30px 30px}
+.x{position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#c7cde0;font-weight:700}
+.badge{display:inline-flex;gap:6px;align-items:center;background:rgba(47,209,127,.14);color:#7ff0b5;border-radius:99px;padding:6px 12px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.h{margin:10px 0 0;font-size:30px;line-height:1.05;font-weight:900;letter-spacing:-.035em}.h em{font-style:normal;color:#7ff0b5}
+.sub{margin:6px 0 0;font-size:14px;color:#c7cde0;font-weight:600}
+.card{position:relative;margin:-48px 14px 0;background:#fff;border-radius:22px;padding:16px;box-shadow:0 14px 34px rgba(20,28,51,.14)}
+.tl{position:relative;padding-left:4px}
+.st{display:flex;gap:12px;position:relative;padding-bottom:14px}
+.st:last-child{padding-bottom:0}
+.st .d{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:15px;position:relative;z-index:1}
+.st:not(:last-child)::after{content:"";position:absolute;left:15px;top:32px;bottom:0;width:3px;border-radius:2px;background:linear-gradient(#2fd17f,#d7dbe6)}
+.st b{display:block;font-size:15px;font-weight:900}.st span{font-size:13px;color:var(--mute);font-weight:600;line-height:1.35}
+.st small{float:right;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 14px 0}
+.pl{position:relative;background:#fff;border:2px solid var(--line2);border-radius:18px;padding:14px 12px 12px}
+.pl.on{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy) inset}
+.pl .tag{position:absolute;top:-10px;left:12px;background:var(--green);color:#fff;font-size:10px;font-weight:900;letter-spacing:.08em;border-radius:99px;padding:3px 8px}
+.pl .rd{position:absolute;right:12px;top:14px;width:20px;height:20px;border-radius:50%;border:2px solid var(--line2)}
+.pl.on .rd{border:6px solid var(--navy)}
+.pl small{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.pl b{display:block;font-size:24px;font-weight:900;letter-spacing:-.02em;margin-top:4px}
+.pl b span{font-size:13px;color:var(--mute);font-weight:700}
+.pl em{display:block;font-style:normal;font-size:12px;color:var(--mute);font-weight:600;margin-top:2px}
+.pl em.g{color:var(--green);font-weight:800}
+.inc{margin:12px 16px 0;display:flex;flex-wrap:wrap;gap:6px}
+.inc span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 10px;font-size:12px;font-weight:700}
+.foot{position:absolute;left:0;right:0;bottom:0;padding:12px 16px 22px;background:linear-gradient(180deg,rgba(243,244,248,0),#f3f4f8 22%)}
+.due{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;padding:0 4px;font-size:13px;font-weight:700;color:var(--mute)}
+.due b{font-size:18px;color:var(--green);font-weight:900}
+.cta{height:58px;border-radius:16px;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px;box-shadow:0 12px 28px rgba(208,54,47,.4)}
+.fine{display:flex;justify-content:space-between;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--soft);padding:0 6px}
+.fine u{color:var(--mute)}
+</style>
+<div class="wrap">
+<div><p class="lab">Paywall: one screen, no scrolling<small>Their date on top, how the trial works as a timeline, yearly picked by default, one button.</small></p>
+<div class="ph">
+  <div class="top"><div class="x">✕</div>
+    <span class="badge">● 2 weeks free</span>
+    <h2 class="h">Start your plan to<br><em>March 18.</em></h2>
+    <p class="sub">Boon, everything unlocks today. $0 now.</p>
+  </div>
+  <div class="card"><div class="tl">
+    <div class="st"><div class="d" style="background:#2fd17f;color:#fff">🔓</div><div style="flex:1"><small>Today</small><b>Your whole plan unlocks</b><span>36 workouts, your meals, food logging, Weekly Adjust</span></div></div>
+    <div class="st"><div class="d" style="background:#eef1f8">🔔</div><div style="flex:1"><small>Dec 29</small><b>I email you a reminder</b><span>2 days before your trial ends. No surprises.</span></div></div>
+    <div class="st"><div class="d" style="background:#eef1f8">⭐</div><div style="flex:1"><small>Dec 31</small><b>Your plan keeps going</b><span>Cancel before this and you pay $0.</span></div></div>
+  </div></div>
+  <div class="plans">
+    <div class="pl on"><span class="tag">BEST VALUE · SAVE 59%</span><span class="rd"></span><small>Yearly</small><b>$99<span>/yr</span></b><em class="g">$1.90 a week</em></div>
+    <div class="pl"><span class="rd"></span><small>Monthly</small><b>$19.99<span>/mo</span></b><em>Cancel anytime</em></div>
+  </div>
+  <div class="inc"><span>✓ All 12 weeks</span><span>✓ Form videos</span><span>✓ Snap to log</span><span>✓ Photo compare</span></div>
+  <div style="margin:16px 16px 0;display:flex;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:12px;border:1px solid #e6e8ef"><img src="../boon.jpg" style="width:46px;height:46px;border-radius:50%;object-fit:cover"><div style="font-size:13px;line-height:1.4;color:#4a5470;font-weight:600"><b style="color:#141c33">"This is the exact system I used to go 225 → 175."</b><br>Boon · no sponsors, no supplements to buy</div></div>
+  <div class="foot">
+    <div class="due"><span>Due today</span><b>$0.00</b></div>
+    <div class="cta">Start my 2 free weeks →</div>
+    <div class="fine"><span>Restore</span><span>Then $99/yr · cancel anytime</span><u>Not now</u></div>
+  </div>
+</div></div>
+</div>
