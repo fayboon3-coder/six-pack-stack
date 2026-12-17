@@ -1816,7 +1816,7 @@ const SPLIT_NAME = Object.fromEntries(SPLITS.map(s=>[s.v,s.t]));
 const STEPS = [
   {id:"goal", label:"Your goal", q:"What's your goal?", i:"target"},
   {id:"weight", label:"About you", q:"What do you weigh right now?", i:"scale", hint:"Drag the ruler. Roughly is fine."},
-  {id:"days", label:"How you train", q:"How many days a week do you lift?", i:"calendar", tiles:true, opts:[{v:"0–1",t:"0–1",s:"Just starting",e:"🛋️"},{v:"2–3",t:"2–3",s:"A couple a week",e:"🏋️"},{v:"4–6",t:"4–6",s:"Most days",e:"💪"}]},
+  {id:"days", label:"How you train", q:"How many days a week do you lift?", i:"calendar", tiles:true, opts:[{v:"0–1",t:"0–1",s:"Just starting",e:"🛋️"},{v:"2–3",t:"2–3",s:"A couple a week",e:"🏋️"},{v:"4–5",m:"4–6",t:"4–5",s:"Most days",e:"💪"},{v:"6+",m:"4–6",t:"6+",s:"Every day",e:"🔥"}]},
   {id:"prog", label:"How you train", q:"Are your lifts going up?", i:"trend", hint:"A little more weight, or a few more reps, over time.", tiles:true,
     opts:[{v:"yes",t:"Hitting PRs",s:"Numbers keep going up",e:"📈"},{v:"stuck",t:"Stuck",s:"Same weight for weeks",e:"🧱"},{v:"dk",t:"Don't know",s:"I don't track lifts",e:"🤷"}]},
   {id:"cals", label:"How you eat", q:"Do you know how many calories you eat?", i:"flame", tiles:true, opts:[{v:"Yes, I track",t:"I track",s:"Every day",e:"📊"},{v:"Roughly",t:"Roughly",s:"Ballpark",e:"👌"},{v:"No idea",t:"No idea",s:"Never counted",e:"❓"}]},
@@ -2694,13 +2694,13 @@ function renderChoice(i, opts, key){
   app.innerHTML = `<div class="quiz gut"><div class="qwrap">${progress(i)}
   <section class="qcard fade">
     ${qhead(S)}
-    ${S.tiles?`<div class="tiles t${opts.length}">${opts.map(o=>`<button type="button" class="opt tile" data-v="${esc(o.v)}" aria-pressed="${cur===o.v}"><span class="te">${o.e}</span><b>${esc(o.t)}</b><small>${esc(o.s)}</small></button>`).join("")}</div>`
+    ${S.tiles?`<div class="tiles t${opts.length}">${opts.map(o=>`<button type="button" class="opt tile" data-v="${esc(o.v)}" aria-pressed="${(state.a[key+"_t"]||cur)===o.v}"><span class="te">${o.e}</span><b>${esc(o.t)}</b><small>${esc(o.s)}</small></button>`).join("")}</div>`
       :`<div class="opts">${opts.map(o=>optBtn(o.v,o.t,o.s,o.i,cur===o.v)).join("")}</div>`}
     <div><button class="link" id="back">← Back</button></div>
   </section></div></div>`;
   app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
     const before=state.a.goal?absPlan(state.a.goal,state.a).wk:0;
-    state.a[key]=b.dataset.v; state.note=noteFor(key,b.dataset.v,before);
+    const o=opts.find(x=>x.v===b.dataset.v)||{}; state.a[key]=o.m||b.dataset.v; state.a[key+"_t"]=b.dataset.v; state.note=noteFor(key,b.dataset.v,before);
     app.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
     setTimeout(()=>go(state.step+1),180);
   });
