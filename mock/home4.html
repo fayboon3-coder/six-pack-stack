@@ -1,0 +1,105 @@
+<meta charset="utf-8">
+<title>Home v4</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#dfe2ea;font-family:Inter,-apple-system,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{padding:24px 26px;display:flex;gap:30px;align-items:flex-start}
+.lab{font-weight:900;font-size:17px;margin:0 0 8px 4px;color:#0f1424}.lab small{display:block;font-weight:600;font-size:12.5px;color:#5b6378;max-width:390px}
+.ph{width:390px;height:844px;border-radius:46px;overflow:hidden;position:relative;box-shadow:0 24px 60px rgba(20,28,51,.3);background:#000;color:#fff}
+.sb{height:46px;display:flex;justify-content:space-between;align-items:center;padding:0 30px;font-size:15px;font-weight:700}
+.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.top{display:flex;justify-content:space-between;align-items:center;padding:0 18px}
+.av{width:34px;height:34px;border-radius:50%;background:#1a1d24;display:grid;place-items:center;font-weight:800;font-size:14px}
+.day{display:flex;align-items:center;gap:6px;background:#15181f;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:800;letter-spacing:.08em}
+.fl{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:800}.fl .ic{width:16px;height:16px;fill:#ff7a5c;stroke:none}
+/* three dials */
+.dials{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 10px 0}
+.dl{display:flex;flex-direction:column;align-items:center}
+.dl .r{position:relative;width:96px;height:96px}
+.dl .r b{position:absolute;inset:0;display:grid;place-items:center;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.dl small{margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.14em;color:#8b92a6}
+.dl span{font-size:11.5px;font-weight:600;color:#5d6377;margin-top:1px}
+/* hero gauge */
+.hero{margin:18px 14px 0;background:linear-gradient(180deg,#101318,#0a0c10);border:1px solid #1a1e27;border-radius:24px;padding:16px 16px 14px;position:relative;overflow:hidden}
+.hero .k{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.14em;color:#8b92a6}
+.g{position:relative;width:230px;height:140px;margin:6px auto 0}
+.g .n{position:absolute;left:0;right:0;top:58px;text-align:center}
+.g .n b{font-size:54px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.g .n b sup{font-size:20px;vertical-align:24px;margin-left:2px}
+.g .n div{font-size:12px;font-weight:800;letter-spacing:.14em;color:#2fd17f;margin-top:4px}
+.hint{display:flex;gap:8px;align-items:center;margin-top:2px;background:#15181f;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:600;color:#c3c8d4}
+.hint b{color:#fff}
+/* abs day strip */
+.abs{margin:10px 14px 0;background:#101318;border:1px solid #1a1e27;border-radius:20px;padding:14px 16px}
+.abs .row{display:flex;justify-content:space-between;align-items:baseline}
+.abs small{font-size:11px;font-weight:800;letter-spacing:.14em;color:#8b92a6}
+.abs b{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.abs .p{font-size:12.5px;font-weight:700;color:#2fd17f}
+.bars{display:flex;gap:4px;align-items:flex-end;height:34px;margin-top:10px}
+.bars i{flex:1;border-radius:3px;background:#1f232d}
+.bars i.d{background:#3a404f}.bars i.t{background:#ff5a4f}
+.bl{display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;color:#5d6377;margin-top:6px}
+/* activities */
+.sec{margin:18px 18px 8px;font-size:11px;font-weight:800;letter-spacing:.14em;color:#8b92a6}
+.act{margin:0 14px;background:#101318;border:1px solid #1a1e27;border-radius:20px;overflow:hidden}
+.ar{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #1a1e27}
+.ar:last-child{border-bottom:0}
+.ar .ii{width:38px;height:38px;border-radius:12px;display:grid;place-items:center}
+.ar b{display:block;font-size:15px;font-weight:800}.ar span{font-size:12.5px;color:#8b92a6;font-weight:600}
+.ar .go{margin-left:auto;background:#fff;color:#000;border-radius:99px;padding:8px 14px;font-weight:800;font-size:13px}
+.ar .v{margin-left:auto;font-weight:800;font-size:15px}
+.tb{position:absolute;left:0;right:0;bottom:0;height:86px;background:linear-gradient(180deg,rgba(0,0,0,0),#000 30%);display:flex;justify-content:space-around;align-items:center;padding-bottom:12px}
+.tb div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:#5d6377;width:58px}
+.tb .on{color:#fff}
+.tb .plus{width:52px;height:52px;border-radius:50%;background:#ff5a4f;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(255,90,79,.5)}
+.tb .plus .ic{width:24px;height:24px;stroke-width:2.6}
+.scroll{height:calc(844px - 46px);overflow:hidden}
+</style>
+
+<div class="wrap">
+<div><p class="lab">Home · Whoop-style "Day Score"<small>One number for today: how much today moved you toward your Abs Day. Three dials feed it. Everything else is one tap away.</small></p>
+<div class="ph">
+  <div class="sb"><span>9:41</span><span>▮▮▮ ◔ ▬</span></div>
+  <div class="scroll">
+  <div class="top"><div class="av">B</div><div class="day">‹ &nbsp;TODAY&nbsp; ›</div><div class="fl"><svg class="ic" viewBox="0 0 24 24"><path d="M12 22c-4 0-7-2.8-7-6.6 0-3.6 2.8-5.6 3.9-8.8.4 1.9 1.5 3 2.5 3.8.3-2.8 1.7-5 3.6-6.4-.1 2.8 4 5.3 4 10.8 0 3.9-2.9 7.2-7 7.2z"/></svg>3</div></div>
+
+  <div class="dials">
+    <div class="dl"><div class="r"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="none" stroke="#1f232d" stroke-width="8"/><circle cx="48" cy="48" r="40" fill="none" stroke="#ff5a4f" stroke-width="8" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="110" transform="rotate(-90 48 48)"/></svg><b>56%</b></div><small>FUEL</small><span>1,180 cal · 83 g left</span></div>
+    <div class="dl"><div class="r"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="none" stroke="#1f232d" stroke-width="8"/><circle cx="48" cy="48" r="40" fill="none" stroke="#2fd17f" stroke-width="8" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="0" transform="rotate(-90 48 48)"/></svg><b>100%</b></div><small>TRAIN</small><span>Workout done</span></div>
+    <div class="dl"><div class="r"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="none" stroke="#1f232d" stroke-width="8"/><circle cx="48" cy="48" r="40" fill="none" stroke="#6a8cff" stroke-width="8" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="100" transform="rotate(-90 48 48)"/></svg><b>60%</b></div><small>MOVE</small><span>4,820 / 8,000</span></div>
+  </div>
+
+  <div class="hero">
+    <div class="k"><span>DAY SCORE</span><span>ⓘ</span></div>
+    <div class="g"><svg width="230" height="140" viewBox="0 0 230 140">
+        <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff5a4f"/><stop offset=".5" stop-color="#f5c542"/><stop offset="1" stop-color="#2fd17f"/></linearGradient></defs>
+        <path d="M20 125 A95 95 0 0 1 210 125" fill="none" stroke="#1f232d" stroke-width="16" stroke-linecap="round"/>
+        <path d="M20 125 A95 95 0 0 1 210 125" fill="none" stroke="url(#gg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="298" stroke-dashoffset="83"/>
+        <circle cx="175.6" cy="51.8" r="10" fill="#000" stroke="#fff" stroke-width="4"/></svg>
+      <div class="n"><b>72<sup>%</sup></b><div>ON PACE</div></div></div>
+    <div class="hint"><span>🎯</span><span>Hit <b>83 g more protein</b> and <b>3,200 steps</b> for 100%.</span></div>
+  </div>
+
+  <div class="abs">
+    <div class="row"><small>ABS DAY</small><span class="p">● On pace</span></div>
+    <div class="row" style="margin-top:3px"><b>March 11 · 84 days</b><span style="font-size:13px;font-weight:700;color:#8b92a6">189.4 lbs</span></div>
+    <div class="bars"><i class="d" style="height:70%"></i><i class="d" style="height:85%"></i><i class="d" style="height:60%"></i><i class="t" style="height:72%"></i><i style="height:100%"></i><i style="height:100%"></i><i style="height:100%"></i></div>
+    <div class="bl"><span>M</span><span>T</span><span>W</span><span style="color:#fff">T</span><span>F</span><span>S</span><span>S</span></div>
+  </div>
+
+  <div class="sec">TODAY'S ACTIVITIES</div>
+  <div class="act">
+    <div class="ar"><div class="ii" style="background:#2a1416;color:#ff7a5c"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></div><div><b>Full body A</b><span>Done · 48 min · +2 PRs</span></div><div class="v" style="color:#2fd17f">✓</div></div>
+    <div class="ar"><div class="ii" style="background:#10261b;color:#2fd17f"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><div><b>Meals</b><span>2 of 4 logged · 920 cal</span></div><div class="go">+ Log</div></div>
+  </div>
+  </div>
+
+  <div class="tb">
+    <div class="on"><svg class="ic" viewBox="0 0 24 24"><path d="M3.5 11l8.5-7 8.5 7M5.5 9.5V20h13V9.5"/></svg>Home</div>
+    <div><svg class="ic" viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M16 3c-1.5 1-2.5 3-2.5 6s1 4 2.5 4v8"/></svg>Food</div>
+    <div class="plus"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+    <div><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>Train</div>
+    <div><svg class="ic" viewBox="0 0 24 24"><path d="M4 19l5-6 4 3 7-9"/></svg>Progress</div>
+  </div>
+</div></div>
+</div>
