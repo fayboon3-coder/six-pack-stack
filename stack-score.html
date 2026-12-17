@@ -2843,11 +2843,14 @@ function covAnimate(){
     if(!reduce) covRAF=requestAnimationFrame(step);
   };
   covRAF=requestAnimationFrame(step);
-  if(covTouched||reduce) return;
+  if(reduce) return;
   /* roll the date forward a few days at a time, like a calendar flipping */
   let d=new Date(); d.setDate(d.getDate()+7);
   covTick=setInterval(()=>{
-    const el=document.getElementById("covDate"); if(!el||!el.classList.contains("cyc")){ clearInterval(covTick); return; }
+    const el=document.getElementById("covDate"); if(!el){ clearInterval(covTick); return; }
+    if(!el.classList.contains("cyc")){ /* goal picked: the month is theirs, the locked day keeps shuffling */
+      const dd=el.querySelector(".cd-d"), A=absPlan(covGoal), last=new Date(A.date.getFullYear(),A.date.getMonth()+1,0).getDate();
+      dd.classList.remove("roll"); void dd.offsetWidth; dd.innerHTML=`<b aria-hidden="true">${1+Math.floor(Math.random()*last)}</b>`; dd.classList.add("roll"); return; }
     d.setDate(d.getDate()+5+Math.floor(Math.random()*9)); const lim=new Date(); lim.setDate(lim.getDate()+24*7); if(d>lim){ d=new Date(); d.setDate(d.getDate()+7); }
     const m=el.querySelector(".cd-m"), dd=el.querySelector(".cd-d"), nm=d.toLocaleDateString("en-US",{month:"long"});
     const cur=m.querySelector(".cd-i:not(.out)");
