@@ -1432,6 +1432,227 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .dv-absd small{font-size:16px;color:var(--mute);font-weight:700}
 .dv-hd h1 em{font-style:normal;color:var(--red)}
 .dv-tabs.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* ===== Dec 2026 visual v2: abs date hero, proof, receipt, 12 weeks ===== */
+.lph.v2 h1{font-size:clamp(44px,6vw,76px);line-height:.98}
+.lph.v2 .lph-in{padding-block:64px 72px}
+.lby-faces{display:flex;flex:none}
+.lby-faces img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-10px;box-shadow:0 2px 6px rgba(20,28,51,.15)}
+.lby-faces img:first-child{margin-left:0}
+.lph.v2 .lby{font-size:13px;line-height:1.35;max-width:420px}
+.ah{position:relative;width:420px;max-width:100%}
+.ah-card{background:linear-gradient(160deg,#141c33 0%,#1d2850 70%,#2a1a33 100%);color:#fff;border-radius:30px;padding:20px 20px 18px;box-shadow:0 40px 90px rgba(20,28,51,.35),0 0 0 1px rgba(255,255,255,.06) inset;display:flex;flex-direction:column;gap:14px}
+#ahIn{display:flex;flex-direction:column;gap:14px}
+.ah-top{display:flex;justify-content:space-between;align-items:center}
+.ah-k{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#c7cde0}
+.ah-k i{width:8px;height:8px;border-radius:50%;background:#22c37a;box-shadow:0 0 0 4px rgba(34,195,122,.18)}
+.ah-try{font-size:12px;font-weight:700;color:#8f98b5}
+.ah-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:rgba(255,255,255,.07);border-radius:12px;padding:3px}
+.ah-tab{appearance:none;border:0;background:transparent;color:#aeb6cf;font:inherit;font-size:12.5px;font-weight:800;border-radius:9px;padding:8px 4px;cursor:pointer;white-space:nowrap;transition:all .2s}
+.ah-tab[aria-selected="true"]{background:#fff;color:var(--ink)}
+.ah-date{display:flex;flex-direction:column;gap:2px}
+.ah-date small{font-size:13px;font-weight:700;color:#aeb6cf}
+.ah-date b{font-size:80px;font-weight:900;letter-spacing:-.04em;line-height:1;animation:ahIn .5s cubic-bezier(.2,.8,.2,1)}
+.ah-date b span{font-size:24px;color:#8f98b5;letter-spacing:-.01em}
+.ah-date em{font-style:normal;font-size:13.5px;font-weight:700;color:#ffb4ad}
+@keyframes ahIn{from{opacity:0;transform:translateY(8px)}}
+.ah-chart{background:rgba(255,255,255,.04);border-radius:18px;padding:10px 10px 8px}
+.ah-svg{width:100%;height:150px;display:block}
+.ah-line{stroke-dasharray:600;stroke-dashoffset:600;animation:ahDraw 1.2s .15s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes ahDraw{to{stroke-dashoffset:0}}
+.ah-end{animation:ahPulse 1.8s 1.2s infinite}
+@keyframes ahPulse{50%{r:9}}
+.ah-ph{fill:#c7cde0;font-size:10.5px;font-weight:800;font-family:var(--f)}
+.ah-ax{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:#8f98b5;padding:4px 2px 0}
+.ah-cta{width:100%;height:54px;font-size:17px;border-radius:14px}
+.ah-fine{font-size:11.5px;color:#8f98b5;text-align:center;margin:-4px 0 0}
+.ah-f1{top:-30px;left:-120px;animation-delay:-1s}
+.ah-f2{bottom:96px;right:-70px;animation-delay:-3s}
+.pf{background:#fff;padding-block:44px;border-bottom:1px solid var(--line)}
+.pf-k{text-align:center;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:22px}
+.pf-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pf-c{margin:0;background:var(--bg);border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.pf-ba{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.pf-ba img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.pf-tag{position:absolute;top:10px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(20,28,51,.75);color:#fff;border-radius:99px;padding:3px 9px}
+.pf-tag.b{left:10px}.pf-tag.a{left:calc(50% + 10px);background:var(--green)}
+.pf-c figcaption{display:flex;flex-direction:column;padding:14px 16px}
+.pf-c figcaption b{font-size:24px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.pf-c figcaption span{font-size:13.5px;color:var(--mute);font-weight:600}
+.pf-f{text-align:center;font-size:12px;color:var(--soft);margin-top:14px}
+.rcw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.rcw-t{display:flex;flex-direction:column;gap:14px}
+.rcw-t p{font-size:17px;color:var(--ink2)}
+.rcw-mini{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.rcw-mini .lmini{margin-top:0}
+.rc{background:#fff;border-radius:24px;padding:22px;box-shadow:var(--shadow-lg);border:1px solid var(--line);position:relative}
+.rc::after{content:"";position:absolute;left:18px;right:18px;bottom:-9px;height:18px;background:radial-gradient(circle at 9px -2px,transparent 9px,#fff 10px) repeat-x;background-size:18px 18px;filter:drop-shadow(0 4px 4px rgba(20,28,51,.06))}
+.rc-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px dashed var(--line2);padding-bottom:12px}
+.rc-h b{font-size:17px;font-weight:900}.rc-h span{font-size:12.5px;color:var(--mute);font-weight:600}
+.rc ul{list-style:none;margin:0;padding:6px 0;display:flex;flex-direction:column}
+.rc li{display:grid;grid-template-columns:34px 1fr 24px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.rc li:last-child{border-bottom:0}
+.rc-i{width:34px;height:34px;border-radius:10px;background:#eef1f8;display:grid;place-items:center}
+.rc-t b{display:block;font-size:15px}.rc-t small{display:block;font-size:12.5px;color:var(--mute);font-weight:600}
+.rc-c{width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center}
+.rc-c .ico{width:13px;height:13px}
+.rc-tot{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed var(--line2);padding-top:12px;margin-top:4px}
+.rc-tot span{font-size:14px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.rc-tot b{font-size:40px;font-weight:900;color:var(--green);letter-spacing:-.03em}
+.rc-f{font-size:12.5px;color:var(--mute);margin:4px 0 6px}
+.rcw .lcta{margin:30px 0 0;max-width:none}
+.dmw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.dmw-t{display:flex;flex-direction:column;gap:14px}
+.dmw-t p{font-size:17px;color:var(--ink2)}
+.dmw-art{display:flex;justify-content:center}
+.lchk.dark li{color:var(--ink)}
+.lchk.dark li::before{background:var(--green-bg);color:var(--green)}
+.p12{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:20px;margin-bottom:40px}
+.p12-bar{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:4px;padding-right:96px}
+.p12-bar i{height:14px;border-radius:4px}
+.p12-bar i.s1{background:#ff6b61}.p12-bar i.s2{background:#e8a92a}.p12-bar i.s3{background:#22c37a}
+.p12-flag{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:#fff;background:rgba(34,195,122,.2);border-radius:99px;padding:4px 10px}
+.p12-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.p12-cols small{display:block;font-size:12px;font-weight:800;color:#8f98b5;text-transform:uppercase;letter-spacing:.1em}
+.p12-cols b{display:block;font-size:22px;font-weight:900;margin:2px 0 6px}
+.p12-cols p{font-size:14.5px;color:#c7cde0;margin:0}
+.p12-cols div:nth-child(1) b{color:#ff8a80}.p12-cols div:nth-child(2) b{color:#f2c05a}.p12-cols div:nth-child(3) b{color:#5fd39a}
+.lsec.navy .lhead p{color:#c7cde0}
+.lapp.v2{grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}
+.lapp.v2 .lchk{margin:0}
+.fin-date{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:8px 16px;font-weight:700;color:#c7cde0}
+.fin-date b{color:#fff;font-size:18px}
+@media (max-width:1100px){.ah-f1{left:-40px}}
+@media (max-width:900px){
+  .lph.v2 .lph-in{padding-block:30px 32px;gap:26px}
+  .lph.v2 h1{font-size:clamp(42px,12vw,60px)}
+  .ah{width:100%;max-width:440px;margin:0 auto}
+  .ah-f1,.ah-f2{display:none}
+  .pf-row{grid-template-columns:1fr;max-width:440px;margin:0 auto}
+  .pf-c{display:grid;grid-template-columns:1.2fr 1fr;align-items:center}
+  .pf-c figcaption b{font-size:20px}
+  .rcw,.dmw,.lapp.v2{grid-template-columns:1fr;gap:32px}
+  .dmw-art{order:-1}
+  .p12-cols{grid-template-columns:1fr;gap:14px}
+  .p12-bar{padding-right:0;margin-bottom:26px}
+  .p12-flag{top:auto;bottom:-30px;transform:none}
+}
+@media (max-width:420px){
+  .ah-card{padding:16px 14px 14px;border-radius:26px}
+  .ah-date b{font-size:54px}
+  .ah-tab{font-size:11.5px;padding:8px 2px}
+  .rcw-mini{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.ah-line{animation:none;stroke-dashoffset:0}.ah-end{animation:none}.ah-date b{animation:none}}
+
+/* abs date calculator v3 */
+.ah-w{display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:700;color:#aeb6cf}
+.ah-w span{display:flex;justify-content:space-between}
+.ah-w b{color:#fff;font-size:15px}.ah-w i{font-style:normal}
+.ah-w input{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;background:linear-gradient(90deg,#ff5a4f var(--v,40%),rgba(255,255,255,.14) var(--v,40%));outline:none;margin:4px 0}
+.ah-w input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:5px solid #ff5a4f;box-shadow:0 4px 12px rgba(0,0,0,.35);cursor:grab}
+.ah-w input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:5px solid #ff5a4f;cursor:grab}
+.ah-mid{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ah-packw{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none}
+.ah-packw small{font-size:11px;font-weight:800;color:#8f98b5;letter-spacing:.04em}
+.ah-pack{width:54px;height:78px}
+.ah-pack rect{fill:rgba(255,255,255,.08);transition:fill .25s}
+.ah-pack rect.on{fill:#22c37a}
+.ah-scrub{position:relative;background:rgba(255,255,255,.04);border-radius:18px;padding:12px 10px 6px}
+.ah-wk{position:absolute;top:10px;left:14px;display:flex;gap:8px;align-items:baseline;font-size:12.5px}
+.ah-wk b{color:#fff}.ah-wk span{color:#ffb4ad;font-weight:800}
+.ah-chart{touch-action:none;cursor:ew-resize;padding-top:14px}
+.ah-svg{width:100%;height:auto;display:block}
+.ah-hint{text-align:center;font-size:11.5px;color:#8f98b5;margin:2px 0 0}
+.ah-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ah-stats div{background:rgba(255,255,255,.06);border-radius:12px;padding:8px 10px}
+.ah-stats small{display:block;font-size:11px;color:#8f98b5;font-weight:700}
+.ah-stats b{font-size:16px;font-weight:900}
+.ah-date b{animation:none}
+
+/* hero calendar */
+.cal{position:relative;width:440px;max-width:100%;display:flex;flex-direction:column;align-items:center;gap:18px}
+.cal-goals{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px}
+.cal-goals>span{font-size:13px;font-weight:800;color:var(--mute);margin-right:2px}
+.cal-g{appearance:none;font:inherit;font-size:13px;font-weight:800;color:var(--ink);background:#fff;border:1.5px solid var(--line2);border-radius:99px;padding:7px 12px;cursor:pointer;transition:all .15s}
+.cal-g:hover{border-color:var(--ink)}
+.cal-g[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cal-stage{position:relative;width:340px;max-width:86vw;margin-top:8px}
+.cal-pg{background:#fff;border-radius:22px;box-shadow:0 30px 70px rgba(20,28,51,.22),0 0 0 1px rgba(20,28,51,.06)}
+.cal-b2,.cal-b1{position:absolute;inset:0}
+.cal-b2{transform:rotate(-6deg) translate(-10px,10px);background:#f6f7fb}
+.cal-b1{transform:rotate(3deg) translate(8px,6px);background:#fbfbfd}
+.cal-main{position:relative;overflow:visible;transform-origin:50% 0}
+.cal-main.flip{animation:calFlip .25s ease-out}
+.cal-main.land{animation:calLand .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes calFlip{0%{transform:rotateX(0)}45%{transform:perspective(700px) rotateX(-22deg)}100%{transform:rotateX(0)}}
+@keyframes calLand{0%{transform:scale(.96)}100%{transform:scale(1)}}
+.cal-rings{position:absolute;top:-14px;left:0;right:0;display:flex;justify-content:space-between;padding:0 70px;z-index:2}
+.cal-rings i{width:14px;height:34px;border-radius:8px;background:linear-gradient(#2b3450,#0f1527);box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.cal-head{background:#e5342b;color:#fff;border-radius:22px 22px 0 0;padding:26px 20px 16px;display:flex;justify-content:space-between;align-items:baseline}
+.cal-head b{font-size:34px;font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+.cal-head span{font-size:20px;font-weight:800;opacity:.85}
+.cal-body{position:relative;display:flex;flex-direction:column;align-items:center;padding:16px 20px 22px}
+.cal-lbl{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.cal-day{font-size:170px;line-height:1;font-weight:900;letter-spacing:-.06em;color:var(--ink);margin:6px 0 4px;min-height:170px;display:flex;align-items:center}
+.cal-circle{position:absolute;left:50%;top:36px;width:220px;height:172px;transform:translateX(-50%) rotate(-4deg);pointer-events:none}
+.cal-circle path{stroke-dasharray:640;stroke-dashoffset:640;animation:calDraw 1s .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes calDraw{to{stroke-dashoffset:0}}
+.cal-foot{font-size:15px;font-weight:800;color:#e5342b;background:#fdf0ef;border-radius:99px;padding:6px 14px}
+.cal-note{position:absolute;right:-150px;top:150px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;transform:rotate(-4deg)}
+.cal-note svg{width:90px;height:60px}
+.cal-note span{font-size:17px;font-weight:800;color:#e5342b;line-height:1.15;font-family:"Comic Sans MS","Marker Felt","Segoe Print",var(--f)}
+.cal-cta{width:100%;max-width:360px;height:58px;font-size:18px;border-radius:14px;margin-top:22px;position:relative;z-index:3}
+.cal-fine{font-size:13px;color:var(--mute);font-weight:600;margin-top:-8px}
+@media (max-width:1100px){.cal-note{right:-110px}}
+@media (max-width:900px){
+  .cal{margin:0 auto}
+  .cal-note{position:static;transform:none;align-items:center;margin-top:22px}
+  .cal-note svg{display:none}
+  .cal-note span{font-size:15px;text-align:center}
+  .cal-note span br{display:none}
+  .cal-goals>span{display:none}
+  .cal-g{font-size:12px;padding:7px 10px}
+  .cal-goals{flex-wrap:nowrap;gap:5px}
+  .cal-cta{margin-top:10px}
+}
+@media (max-width:420px){.cal-day{font-size:130px;min-height:136px}.cal-head b{font-size:28px}.cal-stage{width:300px}.cal-circle{top:30px;width:190px;height:150px}}
+@media (prefers-reduced-motion:reduce){.cal-main.flip,.cal-main.land{animation:none}.cal-circle path{animation:none;stroke-dashoffset:0}}
+
+/* hero: progress photo to your abs day */
+.pgx{position:relative;width:400px;max-width:100%;display:flex;flex-direction:column;align-items:center;gap:16px}
+.pgx-goals{display:flex;gap:5px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px;box-shadow:var(--shadow)}
+.pgx-g{appearance:none;border:0;background:transparent;font:inherit;font-size:13px;font-weight:800;color:var(--mute);border-radius:99px;padding:8px 12px;cursor:pointer;white-space:nowrap;transition:all .15s}
+.pgx-g[aria-selected="true"]{background:var(--ink);color:#fff}
+.pgx-card{width:100%;background:#fff;border-radius:28px;padding:12px;box-shadow:0 36px 80px rgba(20,28,51,.25),0 0 0 1px rgba(20,28,51,.06);display:flex;flex-direction:column;gap:12px}
+.pgx-top{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 0}
+.pgx-k{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.pgx-k i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--red-bg)}
+.pgx-d{font-size:14px;font-weight:900;color:var(--ink);background:var(--bg);border-radius:99px;padding:4px 12px;min-width:74px;text-align:center}
+.pgx-photo{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/3.6;background:#ddd;touch-action:none;cursor:ew-resize;user-select:none}
+.pgx-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;pointer-events:none}
+.pgx-a{opacity:0}
+.pgx-wk{position:absolute;left:12px;top:12px;font-size:13px;font-weight:900;color:#fff;background:rgba(20,28,51,.72);border-radius:99px;padding:5px 11px}
+.pgx-stamp{position:absolute;right:14px;bottom:16px;display:flex;flex-direction:column;align-items:center;gap:0;background:#fff;color:var(--ink);border:4px solid #e5342b;border-radius:16px;padding:8px 14px 6px;transform:rotate(-8deg) scale(.4);opacity:0;transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .2s;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.pgx-stamp small{font-size:10.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#e5342b}
+.pgx-stamp b{font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1.05;text-transform:uppercase}
+.pgx-stamp em{font-style:normal;font-size:44px;font-weight:900;line-height:1;color:#e5342b}
+.pgx-card.done .pgx-stamp{opacity:1;transform:rotate(-8deg) scale(1)}
+.pgx-tl{padding:6px 8px 4px;cursor:ew-resize;touch-action:none}
+.pgx-track{position:relative;height:10px;border-radius:99px;background:#e9ecf3}
+.pgx-track u{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#ff6b61,#22c37a)}
+.pgx-knob{position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:#fff;border:5px solid var(--ink);transform:translate(-50%,-50%);box-shadow:0 4px 12px rgba(20,28,51,.3)}
+.pgx-ends{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--mute);margin-top:10px}
+.pgx-ends span:last-child{color:#e5342b}
+.pgx-cta{width:100%;height:58px;font-size:18px;border-radius:14px}
+.pgx-fine{font-size:12px;color:var(--mute);font-weight:600;margin-top:-6px}
+@media (max-width:900px){.pgx{margin:0 auto}.pgx-photo{aspect-ratio:3/3.1}}
+@media (max-width:420px){.pgx-g{font-size:12px;padding:7px 9px}.pgx-stamp b{font-size:22px}.pgx-stamp em{font-size:38px}}
+@media (prefers-reduced-motion:reduce){.pgx-stamp{transition:none}}
+
+.pgx-photo.fig{background:#d9dde6}
+.pgx-photo.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.pgx-bf{position:absolute;right:12px;top:12px;font-size:13px;font-weight:900;color:var(--ink);background:rgba(255,255,255,.9);border-radius:99px;padding:5px 11px}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -2020,7 +2241,6 @@ function demoPhone(){
       <div class="dm-tabs" role="tablist"><button type="button" role="tab" data-tab="workout">Workout</button><button type="button" role="tab" data-tab="meals">Meals</button></div>
       <div class="dm-panel" id="dmPanel"></div>
     </div></div>
-    <div class="fl fl1" aria-hidden="true"><span class="fl-i m">${ico("calendar")}</span><span><b>Abs date: ${absPlan("fat").short}</b><small>If you follow the plan</small></span></div>
     <p class="dm-note">Example plan. Yours is built from your answers.</p>
   </div>`;
 }
@@ -2124,76 +2344,144 @@ function appArt(){
   </div>`;
 }
 
+/* ---------- hero graphic: your abs date, live by goal (example weights; the real date comes from their answers) ---------- */
+const AH_GOALS=[["cut","Last 10 lbs"],["fat","20+ lbs"],["recomp","Both"],["muscle","Build muscle"]];
+const AH_W={cut:[190,180],fat:[215,195],recomp:[190,180],muscle:[170,176]};
+let ahGoal="cut";
+function ahChart(g){
+  const A=absPlan(g), [w0,w1]=AH_W[g], n=A.wk, W=320, H=150, px=10, top=18, bot=118;
+  const lo=Math.min(w0,w1)-2, hi=Math.max(w0,w1)+2, y=v=>top+(hi-v)/(hi-lo)*(bot-top), x=i=>px+i/n*(W-2*px);
+  const pts=[]; for(let i=0;i<=n;i++){ const t=i/n, e=g==="muscle"?t:1-Math.pow(1-t,1.35); pts.push([x(i),y(w0+(w1-w0)*e)]); }
+  const d=pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" ");
+  const area=d+` L ${x(n)} ${bot} L ${x(0)} ${bot} Z`;
+  const ph=[["Start",0,1/3],["Stack",1/3,2/3],[g==="muscle"?"Build":"Six-Pack",2/3,1]];
+  const end=pts[n];
+  return `<svg class="ah-svg" viewBox="0 0 ${W} 150" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="ahG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4f" stop-opacity=".35"/><stop offset="1" stop-color="#ff5a4f" stop-opacity="0"/></linearGradient></defs>
+    ${ph.map(([t,a0,a1],i)=>`<rect x="${x(n*a0)}" y="${bot+8}" width="${x(n*a1)-x(n*a0)-3}" height="22" rx="6" fill="rgba(255,255,255,${.06+i*.04})"/><text x="${(x(n*a0)+x(n*a1))/2}" y="${bot+23}" text-anchor="middle" class="ah-ph">${t}</text>`).join("")}
+    <path d="${area}" fill="url(#ahG)"/>
+    <path d="${d}" class="ah-line" fill="none" stroke="#ff5a4f" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="4.5" fill="#fff"/>
+    <circle cx="${end[0]}" cy="${end[1]}" r="7" fill="#22c37a" class="ah-end"/><circle cx="${end[0]}" cy="${end[1]}" r="3" fill="#fff"/>
+  </svg>
+  <div class="ah-ax"><span>Today · ${w0} lbs</span><span>${A.short} · ${w1} lbs</span></div>`;
+}
+function ahInner(){
+  const A=absPlan(ahGoal);
+  return `<div class="ah-tabs" role="tablist" aria-label="Pick a goal">${AH_GOALS.map(([v,t])=>`<button type="button" role="tab" class="ah-tab" data-ahg="${v}" aria-selected="${v===ahGoal}">${t}</button>`).join("")}</div>
+    <div class="ah-date"><small>${A.muscle?"Your goal date":"Your abs date"}</small><b>${A.short}<span>, ${A.date.getFullYear()}</span></b><em>${A.wk} weeks · ${A.muscle?"about +"+A.gain+" lbs of size":"about "+A.rate+" lb of fat a week"}</em></div>
+    <div class="ah-chart">${ahChart(ahGoal)}</div>
+    <button type="button" class="btn ah-cta" data-ahstart>Get my exact date <b aria-hidden="true">→</b></button>
+    <p class="ah-fine">Example for a ${AH_W[ahGoal][0]} lb guy. Yours comes from your answers.</p>`;
+}
+function absHero(){
+  return `<div class="ah">
+    <div class="ah-card" id="ahCard"><div class="ah-top"><span class="ah-k"><i></i>Abs date preview</span><span class="ah-try">Tap a goal</span></div><div id="ahIn">${ahInner()}</div></div>
+    <div class="fl ah-f1" aria-hidden="true"><span class="fl-i">${ico("check")}</span><span><b>Week 1 plan included</b><small>Calories, workouts, meals</small></span></div>
+  </div>`;
+}
+function wireAbsHero(){
+  const box=document.getElementById("ahCard"); if(!box) return; let touched=false;
+  box.addEventListener("click",e=>{
+    const t=e.target.closest("[data-ahg]");
+    if(t){ ahGoal=t.dataset.ahg; document.getElementById("ahIn").innerHTML=ahInner(); if(!touched){ touched=true; window.spsTrack&&spsTrack("ss_preview_tap",{},true); } return; }
+    if(e.target.closest("[data-ahstart]")){ state.a.goal=ahGoal; window.spsTrack&&spsTrack("ss_start",{from:"abs-card"}); window.spsTrack&&spsTrack("ss_step",{n:1},true); go(2); }
+  });
+}
+const PROOF=[["gerardo","Gerardo, 22","−40 lbs","in 4 months"],["robert","Robert","−30+ lbs","in 3 months"],["james","James, 24","+10 lbs muscle","in 4 months"]];
+function receipt(){
+  const R=[["calendar","Your abs date","When you'll see them, if you follow the plan"],["target","Your Stack Score","How your training and eating stack up, out of 100"],["flame","Your numbers","Daily calories and protein for your body"],["dumbbell","Your Week 1 workouts","Sets and reps for the days you can train"],["plate","Your day of eating","Food you like, Chipotle included"],["bolt","Your #1 fix","The one change worth the most this week"]];
+  return `<div class="rc"><div class="rc-h"><b>Your Stack Score</b><span>${new Date().toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}</span></div>
+    <ul>${R.map(([i,t,d])=>`<li><span class="rc-i">${ico(i,"sm")}</span><span class="rc-t"><b>${t}</b><small>${d}</small></span><span class="rc-c">${ico("check","sm")}</span></li>`).join("")}</ul>
+    <div class="rc-tot"><span>Your price</span><b>$0</b></div><p class="rc-f">No card. On screen in 60 seconds, and in your inbox to keep.</p></div>`;
+}
+
 function renderStart(){
-  const imgs=PAIRS.flatMap(([k,n])=>[`<img src="/img/lp/${k}-b.jpg" alt="" loading="lazy">`,`<img src="/img/lp/${k}-a.jpg" alt="" loading="lazy">`]).join("");
   let back=null; try{ const h=JSON.parse(localStorage.getItem("sps_stackscore")||"null"); if(h&&h.at&&Date.now()-h.at<30*864e5&&h.score!=null) back=h; }catch(x){}
   app.innerHTML = `
-  ${back?`<div class="welcomeback gut"><div class="in"><span>Welcome back${back.name?`, <b>${esc(back.name)}</b>`:""}. Your last Stack Score was <b>${+back.score}</b>.</span><a class="btn sm" href="${PLAN_URL}">Start my 12-week plan →</a></div></div>`:""}
-  <section class="lph">
+  ${back?`<div class="welcomeback gut"><div class="in"><span>Welcome back${back.name?`, <b>${esc(back.name)}</b>`:""}. Your plan is saved.</span><a class="btn sm" href="${PLAN_URL}">Start my 12-week plan →</a></div></div>`:""}
+  <section class="lph v2">
     <div class="lph-in in gut">
       <div class="lph-text">
         ${VIDEO&&VIDEO.h?`<span class="eyebrow">${esc(VIDEO.eb)}</span>
         <h1>${VIDEO.h}</h1>
         <p class="lsub">${VIDEO.sub}</p>`
         :VIDEO?`<span class="eyebrow">From the ${esc(VIDEO.t)} video · free · 60 seconds</span>
-        <h1>When will you see your <em>abs?</em> Find out in 60 seconds.</h1>
-        <p class="lsub">Get your abs date and your free Week 1 plan: your calories, your workouts and a day of eating built around food you like.</p>`
+        <h1>When will you see your <em>abs?</em></h1>
+        <p class="lsub">Find out in 60 seconds. Get your abs date and your free Week 1 plan: your calories, your workouts and a day of eating built around food you like.</p>`
         :`<span class="lpill"><i></i>Free · 60 seconds · No card</span>
-        <h1>When will you see your <em>abs?</em> Find out in 60 seconds.</h1>
-        <p class="lsub">Get your abs date and your free Week 1 plan: your calories, your workouts and a day of eating built around food you like.</p>`}
+        <h1>When will you see your <em>abs?</em></h1>
+        <p class="lsub">Find out in 60 seconds. Get your abs date and your free Week 1 plan: your calories, your workouts and a day of eating built around food you like.</p>`}
         ${HERO_AB==="b"?heroGoals():cta(VIDEO&&VIDEO.cta?VIDEO.cta:"Get my abs date →")}
-        <div class="lby"><img src="/boon.jpg" alt="Boon Fay" width="40" height="40"><span><b>Built by Boon Fay</b> · 225 → 175 lbs</span></div>
+        <div class="lby"><span class="lby-faces">${PROOF.map(([k])=>`<img src="/img/lp/${k}-a.jpg" alt="" width="36" height="36">`).join("")}<img src="/boon.jpg" alt="" width="36" height="36"></span><span><b>Built by Boon Fay</b> (225 → 175 lbs) and the plan behind these guys' results</span></div>
       </div>
-      <div class="lph-art">${demoPhone()}</div>
+      <div class="lph-art">${absHero()}</div>
+    </div>
+  </section>
+
+  <section class="pf">
+    <div class="in gut">
+      <p class="pf-k reveal">Real clients. Same plan. No magic product.</p>
+      <div class="pf-row">${PROOF.map(([k,n,r,t])=>`<figure class="pf-c reveal"><div class="pf-ba"><img src="/img/lp/${k}-b.jpg" alt="${n}, before" loading="lazy"><img src="/img/lp/${k}-a.jpg" alt="${n}, after" loading="lazy"><span class="pf-tag b">Before</span><span class="pf-tag a">After</span></div><figcaption><b>${r}</b><span>${n} · ${t}</span></figcaption></figure>`).join("")}</div>
+      <p class="pf-f reveal">Results vary and depend on following the plan.</p>
     </div>
   </section>
 
   <section class="lsec">
-    <div class="in gut">
-      <div class="lhead reveal"><span class="eyebrow">What you get, free</span><h2>Your date, and the plan to hit it.</h2><p>Built from your answers, not a template. On screen in 60 seconds, and in your inbox to keep.</p></div>
-      <div class="bento">
-        <article class="bx reveal"><div class="bx-t"><b>Your abs date</b><p>When you'll see your abs if you follow the plan, worked out from your goal.</p></div>${miniAbs()}</article>
-        <article class="bx reveal"><div class="bx-t"><b>Your numbers</b><p>Your daily calories and protein, set from your weight and your goal.</p></div>${miniNumbers()}</article>
-        <article class="bx reveal"><div class="bx-t"><b>Your Week 1 workouts</b><p>Sets and reps for the days you can actually train.</p></div>${miniWorkout()}</article>
-        <article class="bx reveal"><div class="bx-t"><b>Your day of eating</b><p>Food you already like that hits your numbers. Chipotle included.</p></div>${miniMeals()}</article>
-        <article class="bx wide reveal"><div class="bx-t"><b>Your Stack Score and your #1 fix</b><p>How well your training and eating stack up today, out of 100, and the one change that gets you to your date fastest.</p></div>${miniScore()}</article>
+    <div class="in gut rcw">
+      <div class="rcw-t reveal">
+        <span class="eyebrow">What you get, free</span>
+        <h2>Your date, and the plan to hit it.</h2>
+        <p>Not a template. Every number is built from your answers: your weight, your goal, the days you can train and the way you eat now.</p>
+        <div class="rcw-mini">${miniNumbers()}${miniWorkout()}</div>
       </div>
-      <div class="lcta reveal">${cta("Get my abs date →")}</div>
+      <div class="reveal">${receipt()}<div class="lcta">${cta("Get my abs date →")}</div></div>
     </div>
   </section>
 
   <section class="lsec tint">
-    <div class="in gut">
-      <div class="lhead reveal"><span class="eyebrow">How it works</span><h2>Three steps. Almost all taps.</h2></div>
-      <ol class="steps3">
-        <li class="reveal"><span>1</span><b>Pick your goal</b><p>Lose fat, show your abs, build muscle, or both.</p></li>
-        <li class="reveal"><span>2</span><b>Tell me your routine</b><p>How you train, how you eat, what you take. One number: your weight.</p></li>
-        <li class="reveal"><span>3</span><b>Get your date and start</b><p>Your abs date and Week 1 plan right away, plus a copy by email.</p></li>
-      </ol>
+    <div class="in gut dmw">
+      <div class="dmw-t reveal">
+        <span class="eyebrow">Try it</span>
+        <h2>This is your plan, in your pocket.</h2>
+        <p>Log your sets, tap your meals, watch your numbers fill up. Your Week 1 plan works exactly like this.</p>
+        <ul class="lchk dark"><li>A form video and today's target on every lift</li><li>Meals from food you already like</li><li>Eating out? Swap dinner for a Chipotle order</li></ul>
+      </div>
+      <div class="dmw-art reveal">${demoPhone()}</div>
     </div>
   </section>
 
   <section class="lsec">
     <div class="in gut">
-      <div class="lhead reveal"><span class="eyebrow">Real clients</span><h2>Same basics. Real results.</h2><p>No magic product. Just the numbers, the training and cutting what doesn't work.</p></div>
-      <div class="ba reveal">${PAIRS.map(([k,n])=>`<figure><div><img src="/img/lp/${k}-b.jpg" alt="${n}, before" loading="lazy"><img src="/img/lp/${k}-a.jpg" alt="${n}, after" loading="lazy"></div></figure>`).join("")}</div>
+      <div class="lhead reveal"><span class="eyebrow">How it works</span><h2>60 seconds. Almost all taps.</h2></div>
+      <ol class="steps3">
+        <li class="reveal"><span>1</span><b>Pick your goal</b><p>Lose the last 10 lbs, lose 20+, build muscle, or both.</p></li>
+        <li class="reveal"><span>2</span><b>Tell me your routine</b><p>How you train and how you eat. One number: your weight.</p></li>
+        <li class="reveal"><span>3</span><b>Get your date and start</b><p>Your abs date and Week 1 plan on screen, plus a copy by email.</p></li>
+      </ol>
     </div>
   </section>
 
   <section class="lsec navy">
-    <div class="in gut lapp">
-      <div class="reveal">
-        <span class="eyebrow">After week 1</span>
-        <h2>Week 1 is free. My app gets you to your date.</h2>
-        <p>Six-Pack Stack is the 12-week plan to see your abs. It adjusts every week to your real progress, so you stay on pace.</p>
-        <ul class="lchk">
-          <li>Every workout logged, with a form video and today's target on every lift</li>
-          <li>Snap your food to log it. Calories and protein fill in</li>
-          <li>Your calories re-set to your trend every week, so you never stall</li>
-          <li>Days Stacked, your trend and your date, all in one place</li>
-        </ul>
+    <div class="in gut">
+      <div class="lhead reveal"><span class="eyebrow">After week 1</span><h2>Week 1 is free. My app gets you to your date.</h2><p>Six-Pack Stack is the 12-week plan to see your abs. It adjusts every week to your real progress, so you stay on pace.</p></div>
+      <div class="p12 reveal">
+        <div class="p12-bar">${Array.from({length:12},(_,i)=>`<i class="${i<4?"s1":i<8?"s2":"s3"}"></i>`).join("")}<span class="p12-flag">${ico("calendar","sm")} Your date</span></div>
+        <div class="p12-cols">
+          <div><small>Weeks 1–4</small><b>Start</b><p>Cut out the guessing, the liquid calories and the random workouts. Your first 4 to 8 lbs.</p></div>
+          <div><small>Weeks 5–8</small><b>Stack</b><p>Stack good weeks. Hit your numbers, beat last week's lifts. Your clothes fit different.</p></div>
+          <div><small>Weeks 9–12</small><b>Six-Pack</b><p>The final cut. Your date, and your before and after side by side.</p></div>
+        </div>
       </div>
-      <div class="lapp-art reveal" aria-hidden="true">${appArt()}</div>
+      <div class="lapp v2 reveal">
+        <ul class="lchk">
+          <li>Weekly Adjust: your calories re-set to your trend, so you never stall</li>
+          <li>Form Coach: a video and today's target on every lift</li>
+          <li>Snap-to-Log: snap your plate, calories and protein fill in</li>
+          <li>Days Stacked: your streak, your trend and your date in one place</li>
+        </ul>
+        <div class="lapp-art" aria-hidden="true">${appArt()}</div>
+      </div>
     </div>
   </section>
 
@@ -2226,6 +2514,7 @@ function renderStart(){
 
   <section class="final gut">
     <div class="in center reveal" style="gap:18px">
+      <span class="fin-date">${ico("calendar")}<span>Your abs date: <b>?</b></span></span>
       <h2>Find out when you'll see your abs.</h2>
       <p>Your date and your Week 1 plan, free, in 60 seconds.</p>
       <div style="width:100%;max-width:380px">${cta("Get my abs date →")}</div>
@@ -2244,6 +2533,7 @@ function renderStart(){
   }
   wireLive();
   wireDemo();
+  wireAbsHero();
   try{
     const els=app.querySelectorAll(".reveal");
     if(!("IntersectionObserver" in window) || reduce){ els.forEach(el=>el.classList.add("on")); }
