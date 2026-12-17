@@ -1,0 +1,148 @@
+<meta charset="utf-8">
+<title>Graphic options</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#141c33;--red:#d0362f;--green:#1f9d5f;--g2:#2fd17f;--mute:#4a5470;--soft:#8a92a8;--bg:#f3f4f8}
+*{box-sizing:border-box}body{margin:0;background:#dfe2ea;font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased;color:#141c33}
+.row{display:flex;gap:26px;padding:20px 26px}
+h1{margin:22px 26px 0;font-size:26px;font-weight:900}
+.lab{font-weight:900;font-size:17px;margin:0 0 8px 4px}.lab small{display:block;font-weight:600;font-size:13px;color:#4a5470}
+.ph{width:390px;height:700px;background:#141c33;border-radius:32px;overflow:hidden;color:#fff;position:relative;box-shadow:0 20px 50px rgba(20,28,51,.3);flex:none}
+.top{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-weight:900;font-size:15px}.top span:first-child b{color:var(--red)}.top small{font-size:13px;color:#9aa3bd;font-weight:600}.top small b{color:#fff}
+.in{padding:6px 18px 0;text-align:center}
+.k{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7ff0b5}
+.h{margin:6px 0 0;font-size:30px;line-height:1.05;font-weight:900;letter-spacing:-.035em}
+.h em{font-style:normal;color:#7ff0b5}
+.bl{filter:blur(7px);display:inline-block}
+.email{margin:14px 0 0;height:54px;border-radius:14px;background:#fff;color:#8a92a8;display:flex;align-items:center;padding:0 16px;font-size:16px;font-weight:600}
+.btn{margin-top:10px;height:54px;border-radius:14px;background:var(--red);display:grid;place-items:center;font-weight:800;font-size:17px;box-shadow:0 14px 30px rgba(208,54,47,.45)}
+.card{margin-top:14px;background:#1d2750;border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:14px;text-align:left}
+.ck{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#9aa6c4;display:flex;justify-content:space-between}
+/* curve */
+svg text{font-family:Inter,Arial,sans-serif}
+/* ring */
+.ring{position:relative;width:210px;height:210px;margin:14px auto 0}
+.ring svg{position:absolute;inset:0}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .c b{font-size:64px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.ring .c small{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#9aa6c4}
+.ring .c span{margin-top:6px;font-size:15px;font-weight:800}
+/* abs grid */
+.abs{display:grid;grid-template-columns:repeat(2,92px);gap:8px;justify-content:center;margin:16px auto 0}
+.abs div{height:62px;border-radius:16px;background:#26305c;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:11px;color:#9aa6c4;letter-spacing:.06em;text-transform:uppercase}
+.abs div b{font-size:17px;color:#fff;letter-spacing:-.01em;text-transform:none}
+.abs .on{background:linear-gradient(160deg,#ff7a6f,#d0362f);color:#ffe1de}
+.abs .lk{background:#1d2750;border:2px dashed #4a5684}
+.abs .gd{background:linear-gradient(160deg,#3be08f,#1f9d5f);color:#dffbea}
+/* light results */
+.ph.lt{background:#f3f4f8;color:#141c33}
+.lt .hero{background:#141c33;color:#fff;padding:6px 18px 20px;border-radius:0 0 28px 28px;text-align:center}
+.wcard{background:#fff;border-radius:20px;margin:14px 16px 0;padding:14px;box-shadow:0 8px 24px rgba(20,28,51,.08);text-align:left}
+.ms{display:flex;gap:8px;margin-top:10px}
+.ms div{flex:1;background:#f3f4f8;border-radius:12px;padding:8px;font-size:12px;font-weight:700;color:#4a5470}
+.ms div b{display:block;font-size:16px;color:#141c33}
+.story{margin:12px auto 0;width:236px;height:420px;border-radius:26px;background:linear-gradient(170deg,#ff6a5f 0%,#d0362f 45%,#141c33 100%);padding:20px 18px;text-align:left;position:relative;box-shadow:0 26px 50px rgba(0,0,0,.4)}
+.story .t{font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.story .n{margin-top:40px;font-size:15px;font-weight:700;opacity:.9}
+.story .d{font-size:52px;font-weight:900;line-height:.95;letter-spacing:-.04em;margin-top:4px}
+.story .y{font-size:20px;font-weight:800;opacity:.8}
+.story .w{position:absolute;left:18px;right:18px;bottom:62px;display:flex;justify-content:space-between;align-items:flex-end}
+.story .w div{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.8}.story .w b{display:block;font-size:30px;opacity:1;letter-spacing:-.03em}
+.story .f{position:absolute;left:18px;bottom:20px;font-size:11px;font-weight:700;opacity:.75}
+.share{display:flex;gap:8px;margin:14px 16px 0}.share div{flex:1;height:48px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:15px}
+.cd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.cd div{background:#1d2750;border-radius:16px;padding:12px 4px}
+.cd b{display:block;font-size:40px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.cd small{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9aa6c4}
+.strip{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:12px}
+.strip i{height:30px;border-radius:6px;background:#26305c}.strip i.on{background:#fff}.strip i.end{background:#2fd17f}
+.today{margin:14px 16px 0;background:#fff;border-radius:20px;padding:14px;text-align:left;box-shadow:0 8px 24px rgba(20,28,51,.08)}
+.today li{list-style:none;display:flex;gap:10px;align-items:center;padding:7px 0;font-weight:700;font-size:15px;border-bottom:1px solid #eef0f5}
+.today li i{width:22px;height:22px;border-radius:7px;border:2px solid #c9d0e2;flex:none}
+</style>
+
+<h1>Email capture: 3 more options (the boarding pass is live)</h1>
+<div class="row">
+
+<div><p class="lab">B · Prediction curve<small>Your weight line to the date, end hidden</small></p>
+<div class="ph"><div class="top"><span>ABS <b>DAY</b></span><small>by <b>Boon Fay</b></small></div><div class="in">
+  <div class="k">✓ Your plan is built</div><h2 class="h">You're 12 weeks from abs.</h2>
+  <div class="card">
+    <div class="ck"><span>Your weight</span><span>12 weeks</span></div>
+    <svg viewBox="0 0 330 170" width="100%">
+      <defs><linearGradient id="cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4f" stop-opacity=".35"/><stop offset="1" stop-color="#ff5a4f" stop-opacity="0"/></linearGradient>
+      <filter id="bf"><feGaussianBlur stdDeviation="5"/></filter></defs>
+      <path d="M10 30 H320 M10 80 H320 M10 130 H320" stroke="rgba(255,255,255,.07)"/>
+      <path d="M18 34 C90 44 170 92 300 124 L300 150 L18 150Z" fill="url(#cf)"/>
+      <path d="M18 34 C90 44 170 92 300 124" fill="none" stroke="#ff5a4f" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="18" cy="34" r="7" fill="#fff" stroke="#141c33" stroke-width="3"/>
+      <text x="18" y="20" fill="#fff" font-size="13" font-weight="800">190 lbs · today</text>
+      <circle cx="118" cy="62" r="5" fill="#fff" opacity=".8"/><circle cx="210" cy="98" r="5" fill="#fff" opacity=".8"/>
+      <g filter="url(#bf)"><text x="98" y="84" fill="#fff" font-size="12" font-weight="800">187</text><text x="190" y="120" fill="#fff" font-size="12" font-weight="800">183</text></g>
+      <circle cx="300" cy="124" r="13" fill="rgba(47,209,127,.25)"/><circle cx="300" cy="124" r="7" fill="#2fd17f"/>
+      <rect x="214" y="138" width="108" height="26" rx="13" fill="#fff"/><text x="232" y="156" fill="#141c33" font-size="13" font-weight="900">MAR</text><text x="266" y="156" fill="#d0362f" font-size="13" font-weight="900" filter="url(#bf)">11 🔒</text>
+    </svg>
+  </div>
+  <div class="email">Your email</div><div class="btn">Unlock my Abs Day →</div>
+</div></div></div>
+
+<div><p class="lab">C · Countdown ring<small>Days to abs, date locked underneath</small></p>
+<div class="ph"><div class="top"><span>ABS <b>DAY</b></span><small>by <b>Boon Fay</b></small></div><div class="in">
+  <div class="k">✓ Your plan is built</div><h2 class="h">Your abs are 84 days away.</h2>
+  <div class="ring"><svg viewBox="0 0 210 210"><circle cx="105" cy="105" r="92" fill="none" stroke="#26305c" stroke-width="16"/><circle cx="105" cy="105" r="92" fill="none" stroke="#2fd17f" stroke-width="16" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="530" transform="rotate(-90 105 105)"/></svg>
+    <div class="c"><small>Days left</small><b>84</b><span>MAR <span class="bl" style="color:#ff6a5f">11</span> 🔒</span></div></div>
+  <div style="margin-top:10px;font-size:14px;font-weight:700;color:#c7cde0">190 lbs → <span style="color:#7ff0b5">180 lbs</span> · 12 weeks</div>
+  <div class="email">Your email</div><div class="btn">Unlock my Abs Day →</div>
+</div></div></div>
+
+<div><p class="lab">D · Watch your abs come in<small>One ab per 2 weeks, last one locked</small></p>
+<div class="ph"><div class="top"><span>ABS <b>DAY</b></span><small>by <b>Boon Fay</b></small></div><div class="in">
+  <div class="k">✓ Your plan is built</div><h2 class="h">6 abs. 12 weeks.<br>Here's when.</h2>
+  <div class="abs">
+    <div class="on"><span>Wk 2</span><b>188</b></div><div class="on"><span>Wk 4</span><b>187</b></div>
+    <div><span>Wk 6</span><b class="bl">185</b></div><div><span>Wk 8</span><b class="bl">183</b></div>
+    <div><span>Wk 10</span><b class="bl">182</b></div><div class="lk"><span>Abs Day</span><b>🔒</b></div>
+  </div>
+  <div style="margin-top:10px;font-size:14px;font-weight:700;color:#c7cde0">Your Abs Day: <b style="color:#fff">MAR <span class="bl" style="color:#ff6a5f">11</span></b></div>
+  <div class="email">Your email</div><div class="btn">Unlock my Abs Day →</div>
+</div></div></div>
+</div>
+
+<h1>Results page: 3 more options (unlocked pass + path is built)</h1>
+<div class="row">
+
+<div><p class="lab">B · The full prediction curve<small>Same curve, now unlocked, with the look at each stop</small></p>
+<div class="ph lt"><div class="top" style="background:#141c33;color:#fff"><span>ABS <b>DAY</b></span><small>by <b>Boon Fay</b></small></div>
+  <div class="hero"><div class="k">✓ Unlocked</div><h2 class="h">Boon, your Abs Day is <em>March 11</em>.</h2></div>
+  <div class="wcard">
+    <svg viewBox="0 0 330 160" width="100%">
+      <path d="M18 30 C90 40 170 88 300 120 L300 146 L18 146Z" fill="rgba(208,54,47,.1)"/>
+      <path d="M18 30 C90 40 170 88 300 120" fill="none" stroke="#d0362f" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="18" cy="30" r="6" fill="#141c33"/><text x="28" y="22" font-size="12" font-weight="800" fill="#141c33">190 today</text>
+      <circle cx="118" cy="58" r="6" fill="#141c33"/><text x="96" y="84" font-size="12" font-weight="800" fill="#141c33">187 · wk 4</text>
+      <circle cx="210" cy="94" r="6" fill="#141c33"/><text x="180" y="120" font-size="12" font-weight="800" fill="#141c33">183 · wk 8</text>
+      <circle cx="300" cy="120" r="12" fill="rgba(31,157,95,.2)"/><circle cx="300" cy="120" r="7" fill="#1f9d5f"/>
+      <text x="232" y="104" font-size="13" font-weight="900" fill="#1f9d5f">180 · Mar 11</text>
+    </svg>
+    <div class="ms"><div><b>Wk 4</b>Waist tightens</div><div><b>Wk 8</b>Lines show</div><div><b>Mar 11</b>Abs out</div></div>
+  </div>
+</div></div>
+
+<div><p class="lab">C · Countdown + Day 1 checklist<small>Turns the date into "start today"</small></p>
+<div class="ph lt"><div class="top" style="background:#141c33;color:#fff"><span>ABS <b>DAY</b></span><small>by <b>Boon Fay</b></small></div>
+  <div class="hero"><div class="k">✓ Unlocked</div><h2 class="h">Abs Day: <em>March 11</em>.</h2>
+    <div class="cd"><div><b>84</b><small>Days</small></div><div><b>12</b><small>Weeks</small></div><div><b>−10</b><small>Lbs</small></div></div>
+    <div class="strip"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="end"></i></div>
+  </div>
+  <div class="today"><b style="font-size:17px">Day 1 starts today</b>
+    <ul style="margin:8px 0 0;padding:0"><li><i></i>Eat 2,350 calories, 190 g protein</li><li><i></i>Full body A: squat, bench, row</li><li><i></i>Walk 8,000 steps</li><li style="border:0"><i></i>Weigh in tomorrow morning</li></ul></div>
+</div></div>
+
+<div><p class="lab">D · Your Abs Day card<small>A story-sized card they save and share</small></p>
+<div class="ph lt"><div class="top" style="background:#141c33;color:#fff"><span>ABS <b>DAY</b></span><small>by <b>Boon Fay</b></small></div>
+  <div class="story"><div class="t">▦ Abs Day</div><div class="n">Boon's abs arrive</div><div class="d">March<br>11</div><div class="y">2027</div>
+    <div class="w"><div>From<b>190</b></div><div style="font-size:20px;opacity:.7">→</div><div style="text-align:right">To<b>180</b></div></div>
+    <div class="f">boonfay.com/abs · find yours</div></div>
+  <div class="share"><div style="background:#d0362f;color:#fff">Save my card</div><div style="background:#fff;border:1.5px solid #d7dbe6">Share</div></div>
+</div></div>
+</div>
