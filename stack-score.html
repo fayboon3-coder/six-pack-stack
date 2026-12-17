@@ -2020,6 +2020,12 @@ body.cov-on .logo-t{color:#fff}body.cov-on .top .by{color:#9aa3bd}body.cov-on .t
 .cov-k em{font-style:normal;letter-spacing:0;text-transform:none;color:#8f98b5;font-weight:700;font-size:12.5px}
 .cov-date{font-size:clamp(46px,13vw,60px);font-weight:900;letter-spacing:-.04em;margin-top:4px;line-height:1.05;color:#fff}
 .cov-date b{color:#ff6a5f;filter:blur(8px);user-select:none}
+.cov-date .cd-m,.cov-date .cd-d{display:inline-block}
+.cov-date.cyc .cd-d{color:#ff6a5f}
+.cov-date{white-space:nowrap}.cov-date.cyc{font-size:clamp(38px,11.5vw,56px)}
+.cov-date .roll{animation:cdRoll .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes cdRoll{from{transform:translateY(55%);opacity:0;filter:blur(3px)}to{transform:none;opacity:1;filter:none}}
+.cov-ch .cov-en{width:16px;height:16px;background:#fff;box-shadow:0 0 0 6px rgba(255,90,79,.45),0 4px 12px rgba(0,0,0,.4)}
 .cov-svg{display:block;width:100%;height:58px;margin-top:6px}
 .cov-ch{position:relative;height:112px;margin-top:8px}
 .cov-ch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -2801,39 +2807,39 @@ function covInner(){
   const A=absPlan(covGoal), mon=A.date.toLocaleDateString("en-US",{month:"long"});
   const d=covGoal==="muscle"?"M6 52 C 90 44, 200 22, 314 8":"M6 8 C 90 20, 180 40, 314 50", end=covGoal==="muscle"?[314,8]:[314,50], st=covGoal==="muscle"?[6,52]:[6,8];
   return `<div class="cov-k"><span><i></i>${A.muscle?"Your goal day":"Your Abs Day"}</span><em>${covTouched?A.wk+" weeks":"Tap your goal"}</em></div>
-    <div class="cov-date">${mon} <b aria-hidden="true">${A.date.getDate()}</b><span class="sr-only">, day hidden until you finish</span></div>
+    <div class="cov-date${covTouched?"":" cyc"}" id="covDate"><span class="cd-m">${covTouched?mon:"January"}</span> <span class="cd-d">${covTouched?`<b aria-hidden="true">${A.date.getDate()}</b>`:"14"}</span><span class="sr-only">, day hidden until you finish</span></div>
     <div class="cov-ch" id="covCh" aria-hidden="true">
       <svg viewBox="0 0 320 110" preserveAspectRatio="none"><defs><linearGradient id="covF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4f" stop-opacity=".3"/><stop offset="1" stop-color="#ff5a4f" stop-opacity="0"/></linearGradient></defs>
         <path id="covA" fill="url(#covF)"/><path id="covL" class="cov-line2"/></svg>
-      <span class="cov-st"></span><span class="cov-en"></span><span class="cov-dot" id="covDot"></span>
-      <span class="cov-pill" id="covPill"></span>
+      <span class="cov-en"></span>
     </div>
     <div class="cov-gl" role="group" aria-label="Pick your goal">${COV_GOALS.map(([v,t])=>`<button type="button" data-covg="${v}" aria-pressed="${v===covGoal}">${t}</button>`).join("")}</div>`;
 }
-/* the cover chart: a living weight line (daily ups and downs) with the date riding along it */
-let covRAF=0;
+/* the cover chart: a wave flowing top to bottom, and the date rolling until they tap a goal */
+let covRAF=0, covTick=0;
 function covAnimate(){
-  cancelAnimationFrame(covRAF);
-  const t0=performance.now(), CYC=5200, HOLD=1400;
+  cancelAnimationFrame(covRAF); clearInterval(covTick);
+  const t0=performance.now();
   const step=now=>{
-    const ch=document.getElementById("covCh"); if(!ch){ return; }
-    const A=absPlan(covGoal), up=covGoal==="muscle", L=8,R=312,T=14,B=92, base=t=>up? B-absEase(t)*(B-T) : T+absEase(t)*(B-T);
-    const ph=reduce?0:(now-t0)/700, amp=t=>6*(1-.55*t);
-    const y=t=>base(t)+amp(t)*Math.sin(t*26-ph)*Math.cos(t*7+ph*.4)*(t<.02||t>.98?0:1);
-    let d=""; for(let i=0;i<=64;i++){ const t=i/64; d+=(i?"L":"M")+(L+t*(R-L)).toFixed(1)+" "+y(t).toFixed(1); }
+    const ch=document.getElementById("covCh"); if(!ch) return;
+    const L=8,R=312,T=10,B=100, mid=(T+B)/2, amp=(B-T)/2, ph=reduce?0:(now-t0)/900;
+    const y=t=>mid+amp*(.78*Math.sin(t*9.4-ph)+.22*Math.sin(t*3.1+ph*.6));
+    let d=""; for(let i=0;i<=80;i++){ const t=i/80; d+=(i?"L":"M")+(L+t*(R-L)).toFixed(1)+" "+y(t).toFixed(1); }
     ch.querySelector("#covL").setAttribute("d",d); ch.querySelector("#covA").setAttribute("d",d+` L${R} 110 L${L} 110Z`);
-    const st=ch.querySelector(".cov-st"), en=ch.querySelector(".cov-en"); st.style.left=(L/320*100)+"%"; st.style.top=(y(0)/110*100)+"%"; en.style.left=(R/320*100)+"%"; en.style.top=(y(1)/110*100)+"%";
-    const c=reduce?1:((now-t0)%(CYC+HOLD))/CYC, t=Math.min(1,c<0?0:c), e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-    const dot=ch.querySelector("#covDot"), pill=ch.querySelector("#covPill"), px=(L+e*(R-L))/320*100, py=y(e)/110*100;
-    dot.style.left=px+"%"; dot.style.top=py+"%"; pill.style.left=Math.min(84,Math.max(12,px))+"%"; pill.style.top=py+"%";
-    const dd=new Date(); dd.setDate(dd.getDate()+Math.round(e*A.wk*7));
-    const done=e>=.999, mon=dd.toLocaleDateString("en-US",{month:"short"});
-    pill.classList.toggle("end",done); dot.classList.toggle("end",done);
-    pill.classList.toggle("dn",py<38);
-    pill.innerHTML=done?`${mon} <b>${String(dd.getDate()).padStart(2,"0")}</b> 🔒`:`${mon} ${dd.getDate()}`;
+    const en=ch.querySelector(".cov-en"); en.style.left=(R/320*100)+"%"; en.style.top=(y(1)/110*100)+"%";
     if(!reduce) covRAF=requestAnimationFrame(step);
   };
   covRAF=requestAnimationFrame(step);
+  if(covTouched||reduce) return;
+  /* roll the date forward a few days at a time, like a calendar flipping */
+  let d=new Date(); d.setDate(d.getDate()+7);
+  covTick=setInterval(()=>{
+    const el=document.getElementById("covDate"); if(!el||!el.classList.contains("cyc")){ clearInterval(covTick); return; }
+    d.setDate(d.getDate()+5+Math.floor(Math.random()*9)); const lim=new Date(); lim.setDate(lim.getDate()+24*7); if(d>lim){ d=new Date(); d.setDate(d.getDate()+7); }
+    const m=el.querySelector(".cd-m"), dd=el.querySelector(".cd-d"), nm=d.toLocaleDateString("en-US",{month:"long"});
+    if(m.textContent!==nm){ m.classList.remove("roll"); void m.offsetWidth; m.textContent=nm; m.classList.add("roll"); }
+    dd.classList.remove("roll"); void dd.offsetWidth; dd.textContent=d.getDate(); dd.classList.add("roll");
+  },1100);
 }
 function wireCover(){
   covAnimate();
