@@ -2025,11 +2025,15 @@ body.cov-on .logo-t{color:#fff}body.cov-on .top .by{color:#9aa3bd}body.cov-on .t
 .cov-date{white-space:nowrap}.cov-date.cyc{font-size:clamp(38px,11.5vw,56px)}
 .cov-date .roll{animation:cdRoll .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes cdRoll{from{transform:translateY(55%);opacity:0;filter:blur(3px)}to{transform:none;opacity:1;filter:none}}
-.cov-ch .cov-en{width:16px;height:16px;background:#fff;box-shadow:0 0 0 6px rgba(255,90,79,.45),0 4px 12px rgba(0,0,0,.4)}
+.cov-ch .cov-en{width:16px;height:16px;background:#fff;border:3px solid #2fd17f;box-shadow:0 0 14px rgba(47,209,127,.8)}
+.cov-ch .cov-en::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid rgba(47,209,127,.6);animation:covP 1.6s ease-out infinite}
+@keyframes covP{from{transform:scale(.5);opacity:1}to{transform:scale(1.4);opacity:0}}
 .cov-svg{display:block;width:100%;height:58px;margin-top:6px}
 .cov-ch{position:relative;height:112px;margin-top:8px}
 .cov-ch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.cov-line2{fill:none;stroke:#ff5a4f;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.cov-grid{stroke:rgba(255,255,255,.07);stroke-dasharray:3 5;vector-effect:non-scaling-stroke}
+.cov-echo{fill:none;stroke:rgba(255,138,92,.22);stroke-width:2;vector-effect:non-scaling-stroke}
+.cov-line2{fill:none;stroke-width:4.5;filter:drop-shadow(0 0 6px rgba(255,90,79,.65)) drop-shadow(0 6px 10px rgba(0,0,0,.35));stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .cov-st,.cov-en,.cov-dot{position:absolute;transform:translate(-50%,-50%);border-radius:50%}
 .cov-st{width:12px;height:12px;background:#fff;border:3px solid #141c33}
 .cov-en{width:13px;height:13px;background:#2fd17f;box-shadow:0 0 0 6px rgba(47,209,127,.2)}
@@ -2809,8 +2813,11 @@ function covInner(){
   return `<div class="cov-k"><span><i></i>${A.muscle?"Your goal day":"Your Abs Day"}</span><em>${covTouched?A.wk+" weeks":"Tap your goal"}</em></div>
     <div class="cov-date${covTouched?"":" cyc"}" id="covDate"><span class="cd-m">${covTouched?mon:"January"}</span> <span class="cd-d">${covTouched?`<b aria-hidden="true">${A.date.getDate()}</b>`:"14"}</span><span class="sr-only">, day hidden until you finish</span></div>
     <div class="cov-ch" id="covCh" aria-hidden="true">
-      <svg viewBox="0 0 320 110" preserveAspectRatio="none"><defs><linearGradient id="covF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4f" stop-opacity=".3"/><stop offset="1" stop-color="#ff5a4f" stop-opacity="0"/></linearGradient></defs>
-        <path id="covA" fill="url(#covF)"/><path id="covL" class="cov-line2"/></svg>
+      <svg viewBox="0 0 320 110" preserveAspectRatio="none"><defs>
+        <linearGradient id="covF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4f" stop-opacity=".34"/><stop offset=".7" stop-color="#ff5a4f" stop-opacity=".04"/><stop offset="1" stop-color="#ff5a4f" stop-opacity="0"/></linearGradient>
+        <linearGradient id="covS" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="312" y2="0"><stop offset="0" stop-color="#ff5a4f" stop-opacity=".25"/><stop offset=".35" stop-color="#ff5a4f"/><stop offset=".75" stop-color="#ff8a5c"/><stop offset="1" stop-color="#2fd17f"/></linearGradient></defs>
+        ${[22,55,88].map(y=>`<path d="M8 ${y}H312" class="cov-grid"/>`).join("")}
+        <path id="covA" fill="url(#covF)"/><path id="covE" class="cov-echo"/><path id="covL" class="cov-line2" stroke="url(#covS)"/></svg>
       <span class="cov-en"></span>
     </div>
     <div class="cov-gl" role="group" aria-label="Pick your goal">${COV_GOALS.map(([v,t])=>`<button type="button" data-covg="${v}" aria-pressed="${v===covGoal}">${t}</button>`).join("")}</div>`;
@@ -2826,6 +2833,7 @@ function covAnimate(){
     const y=t=>mid+amp*(.78*Math.sin(t*9.4-ph)+.22*Math.sin(t*3.1+ph*.6));
     let d=""; for(let i=0;i<=80;i++){ const t=i/80; d+=(i?"L":"M")+(L+t*(R-L)).toFixed(1)+" "+y(t).toFixed(1); }
     ch.querySelector("#covL").setAttribute("d",d); ch.querySelector("#covA").setAttribute("d",d+` L${R} 110 L${L} 110Z`);
+    let e=""; for(let i=0;i<=80;i++){ const t=i/80; e+=(i?"L":"M")+(L+t*(R-L)).toFixed(1)+" "+(mid+amp*.8*Math.sin(t*9.4-ph-.9)).toFixed(1); } ch.querySelector("#covE").setAttribute("d",e);
     const en=ch.querySelector(".cov-en"); en.style.left=(R/320*100)+"%"; en.style.top=(y(1)/110*100)+"%";
     if(!reduce) covRAF=requestAnimationFrame(step);
   };
