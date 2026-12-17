@@ -1,0 +1,94 @@
+<meta charset="utf-8">
+<title>Plan ready mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#141c33;--red:#d0362f;--green:#1f9d5f;--g2:#2fd17f;--mute:#4a5470;--soft:#8a92a8;--bg:#f3f4f8}
+*{box-sizing:border-box}body{margin:0;background:#dfe2ea;font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased;color:#141c33}
+.row{display:flex;gap:26px;padding:24px 26px;align-items:flex-start}
+.lab{font-weight:900;font-size:16px;margin:0 0 8px 4px}.lab small{display:block;font-weight:600;font-size:12.5px;color:var(--mute)}
+.ph{width:375px;background:var(--navy);border-radius:36px;overflow:hidden;position:relative;box-shadow:0 20px 50px rgba(20,28,51,.3);color:#fff;padding-bottom:110px}
+.hero{padding:22px 18px 0;text-align:center;position:relative}
+.conf{position:absolute;inset:0;pointer-events:none}
+.conf i{position:absolute;width:7px;height:12px;border-radius:2px;opacity:.9}
+.k{display:inline-flex;align-items:center;gap:6px;background:rgba(47,209,127,.14);color:#7ff0b5;border-radius:99px;padding:6px 12px;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.h{margin:12px 0 0;font-size:31px;line-height:1.04;font-weight:900;letter-spacing:-.035em}.h em{font-style:normal;color:#7ff0b5}
+.pass{margin:16px 0 0;background:#fff;color:var(--navy);border-radius:22px;padding:14px 16px;text-align:left;box-shadow:0 24px 40px rgba(0,0,0,.4)}
+.ph1{display:flex;justify-content:space-between;font-size:10.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}.ph1 span:first-child{color:var(--red)}
+.rt{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:8px}
+.rt small{display:block;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.rt b{display:block;font-size:40px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.rt .to b{color:var(--green)}.rt .to{text-align:right}
+.ln{position:relative;height:56px}
+.ln svg{position:absolute;inset:0}
+.ln span{position:absolute;left:50%;top:-2px;transform:translateX(-50%);font-size:11px;font-weight:800;color:var(--mute);background:#fff;padding:0 6px;white-space:nowrap}
+.pb{display:flex;justify-content:space-between;border-top:2px dashed #d7dbe6;margin-top:10px;padding-top:10px;font-size:12px;font-weight:700;color:var(--mute)}
+.pb b{display:block;font-size:16px;color:var(--navy);font-weight:900}
+.stamp{align-self:center;transform:rotate(-10deg);border:2.5px solid var(--green);color:var(--green);border-radius:8px;padding:3px 7px;font-size:11px;font-weight:900;letter-spacing:.12em}
+.sec{margin:20px 18px 0;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#9aa6c4;display:flex;justify-content:space-between}
+.rings{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 16px 0}
+.rg{background:#1b2547;border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:12px 6px 10px;text-align:center}
+.rg .r{position:relative;width:64px;height:64px;margin:0 auto}
+.rg .r b{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-weight:900}
+.rg small{display:block;margin-top:6px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9aa6c4}
+.wk{margin:10px 16px 0;background:#1b2547;border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:12px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.days div{border-radius:10px;padding:7px 0;text-align:center;font-size:10.5px;font-weight:800;color:#8f98b5;background:#232d55}
+.days div b{display:block;font-size:13px;color:#c7cde0;margin-top:1px}
+.days .l{background:#2c3766}.days .l b{color:#fff}
+.days .t{background:var(--red);color:#ffd9d6}.days .t b{color:#fff}
+.today{display:flex;gap:12px;align-items:center;margin-top:10px;background:#fff;color:var(--navy);border-radius:14px;padding:10px}
+.today img{width:54px;height:54px;border-radius:10px;object-fit:cover;object-position:top}
+.today b{display:block;font-size:15px;font-weight:900}.today span{font-size:12.5px;color:var(--mute);font-weight:600}
+.feat{display:flex;gap:10px;margin:10px 0 0;padding:0 16px;overflow:hidden}
+.fc{flex:none;width:138px;background:#1b2547;border:1px solid rgba(255,255,255,.07);border-radius:18px;overflow:hidden}
+.fc img{display:block;width:100%;height:170px;object-fit:cover;object-position:top}
+.fc div{padding:9px 10px 11px;font-size:12.5px;font-weight:800;line-height:1.25}.fc div small{display:block;font-weight:600;color:#9aa6c4;font-size:11px;margin-top:2px}
+.saved{margin:16px 16px 0;display:flex;gap:10px;align-items:center;font-size:12.5px;color:#c7cde0}
+.saved i{width:30px;height:30px;border-radius:50%;background:var(--g2);display:grid;place-items:center;font-style:normal;color:#fff;font-weight:900;flex:none}
+.saved b{color:#fff}
+.foot{position:absolute;left:0;right:0;bottom:0;padding:12px 16px 18px;background:linear-gradient(180deg,rgba(20,28,51,0),#141c33 30%)}
+.cta{height:56px;border-radius:15px;background:var(--red);display:grid;place-items:center;font-weight:900;font-size:17px;box-shadow:0 14px 30px rgba(208,54,47,.5)}
+.fine{text-align:center;font-size:11.5px;color:#9aa6c4;margin-top:8px}.fine b{color:#fff}
+</style>
+
+<div class="row">
+<div><p class="lab">Your plan is ready: full screen, scrolls<small>The reveal moment of the app. Same pass and Abs Day as the Stack Score, now "confirmed".</small></p>
+<div class="ph">
+  <div class="hero">
+    <div class="conf"><i style="left:8%;top:30px;background:#ff6a5f;transform:rotate(20deg)"></i><i style="left:20%;top:70px;background:#2fd17f;transform:rotate(-30deg)"></i><i style="left:82%;top:24px;background:#ffd166;transform:rotate(40deg)"></i><i style="left:90%;top:80px;background:#ff6a5f;transform:rotate(-15deg)"></i><i style="left:70%;top:110px;background:#7ff0b5;transform:rotate(60deg)"></i><i style="left:4%;top:120px;background:#ffd166;transform:rotate(-50deg)"></i></div>
+    <span class="k">✓ Your plan is ready</span>
+    <h2 class="h">Boon, you're set for<br><em>March 11.</em></h2>
+    <div class="pass">
+      <div class="ph1"><span>▦ Abs Day</span><span>12-week plan</span></div>
+      <div class="rt"><div><small>Today</small><b>190</b></div>
+        <div class="ln"><svg viewBox="0 0 120 56" preserveAspectRatio="none" width="100%" height="56"><path d="M2 14 C30 18 50 30 70 36 S100 44 118 46" fill="none" stroke="#d0362f" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="118" cy="46" r="4" fill="#1f9d5f"/></svg><span>12 weeks</span></div>
+        <div class="to"><small>Abs Day</small><b>180</b></div></div>
+      <div class="pb"><div>Arrives<b>MAR 11</b></div><div>Week 4<b>186</b></div><div>Week 8<b>182</b></div><span class="stamp">CONFIRMED</span></div>
+    </div>
+  </div>
+
+  <div class="sec"><span>Your daily numbers</span><span>Set for 5′10″ · 190 lbs</span></div>
+  <div class="rings">
+    <div class="rg"><div class="r"><svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="27" fill="none" stroke="#26305c" stroke-width="7"/><circle cx="32" cy="32" r="27" fill="none" stroke="#ff6a5f" stroke-width="7" stroke-linecap="round" stroke-dasharray="170" stroke-dashoffset="30" transform="rotate(-90 32 32)"/></svg><b>2,100</b></div><small>Calories</small></div>
+    <div class="rg"><div class="r"><svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="27" fill="none" stroke="#26305c" stroke-width="7"/><circle cx="32" cy="32" r="27" fill="none" stroke="#2fd17f" stroke-width="7" stroke-linecap="round" stroke-dasharray="170" stroke-dashoffset="50" transform="rotate(-90 32 32)"/></svg><b>145 g</b></div><small>Protein</small></div>
+    <div class="rg"><div class="r"><svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="27" fill="none" stroke="#26305c" stroke-width="7"/><circle cx="32" cy="32" r="27" fill="none" stroke="#6a8cff" stroke-width="7" stroke-linecap="round" stroke-dasharray="170" stroke-dashoffset="70" transform="rotate(-90 32 32)"/></svg><b>8k</b></div><small>Steps</small></div>
+  </div>
+
+  <div class="sec"><span>Your week 1</span><span>3 gym days · 50 min</span></div>
+  <div class="wk">
+    <div class="days"><div class="t">Thu<b>A</b></div><div>Fri<b>–</b></div><div class="l">Sat<b>B</b></div><div>Sun<b>–</b></div><div>Mon<b>–</b></div><div class="l">Tue<b>C</b></div><div>Wed<b>–</b></div></div>
+    <div class="today"><img src="../img/app/lp-workout.jpg" alt=""><div><b>Today: Full body A</b><span>Squat, bench, row + 3 more · 50 min</span></div></div>
+  </div>
+
+  <div class="sec"><span>Inside your app</span><span>Swipe →</span></div>
+  <div class="feat">
+    <div class="fc"><img src="../img/app/lp-scan.jpg" alt=""><div>Snap a meal<small>Calories fill in</small></div></div>
+    <div class="fc"><img src="../img/app/lp-workout.jpg" alt=""><div>Every set logged<small>Beat last week</small></div></div>
+    <div class="fc"><img src="../img/app/lp-progress.jpg" alt=""><div>Your date, tracked<small>Weekly Adjust</small></div></div>
+  </div>
+
+  <div class="saved"><i>✓</i><span><b>Saved to fayboon3@gmail.com.</b> No password. Open it on any device.</span></div>
+
+  <div class="foot"><div class="cta">Start my 2 free weeks →</div><div class="fine"><b>$0 today</b> · I'll remind you 2 days before it ends · cancel anytime</div></div>
+</div></div>
+</div>
