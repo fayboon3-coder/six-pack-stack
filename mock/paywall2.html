@@ -1,0 +1,89 @@
+<meta charset="utf-8">
+<title>Paywall v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#141c33;--red:#d0362f;--green:#1f9d5f;--g2:#2fd17f;--mute:#4a5470;--soft:#8a92a8;--bg:#f3f4f8;--line:#e6e8ef;--line2:#d7dbe6}
+*{box-sizing:border-box}body{margin:0;background:#dfe2ea;font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased;color:var(--navy)}
+.wrap{padding:24px 26px;display:flex;gap:26px;align-items:flex-start}
+.lab{font-weight:900;font-size:16px;margin:0 0 8px 4px;max-width:390px}.lab small{display:block;font-weight:600;font-size:12.5px;color:var(--mute)}
+.ph{width:390px;height:844px;background:radial-gradient(130% 70% at 50% 0%,#2a3672 0%,#141c33 52%,#0e1430 100%);border-radius:38px;overflow:hidden;position:relative;box-shadow:0 20px 50px rgba(20,28,51,.3);color:#fff}
+.x{position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#c7cde0;font-weight:700;font-size:14px}
+.top{padding:18px 18px 0;text-align:center}
+.badge{display:inline-flex;gap:6px;align-items:center;background:rgba(47,209,127,.14);color:#7ff0b5;border-radius:99px;padding:6px 12px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.h{margin:8px 0 0;font-size:28px;line-height:1.05;font-weight:900;letter-spacing:-.035em}.h em{font-style:normal;color:#7ff0b5}
+/* receipt */
+.rc{position:relative;margin:14px 22px 0;background:#fffdf8;color:#141c33;padding:14px 16px 12px;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;transform:rotate(-1.2deg);box-shadow:0 26px 40px rgba(0,0,0,.45)}
+.rc::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;background:linear-gradient(-45deg,transparent 6px,#fffdf8 0) 0 0/12px 10px,linear-gradient(45deg,transparent 6px,#fffdf8 0) 0 0/12px 10px;background-repeat:repeat-x}
+.rh{display:flex;justify-content:space-between;font-size:10px;font-weight:800;letter-spacing:.12em;color:#8a92a8;text-transform:uppercase}
+.rh b{color:#d0362f}
+.li{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;margin-top:8px;align-items:baseline}
+.li span:first-child{flex:1;min-width:0}
+.li s{color:#8a92a8;font-weight:500;white-space:nowrap}
+.li em{font-style:normal;color:#1f9d5f;font-weight:800;margin-left:6px}
+.dash{border-top:2px dashed #d7dbe6;margin:10px 0 8px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:800}
+.tot b{font-family:Inter,Arial,sans-serif;font-size:30px;font-weight:900;color:#1f9d5f;letter-spacing:-.03em}
+.then{font-size:11px;color:#4a5470;font-weight:600;margin-top:2px}
+.stamp{position:absolute;left:150px;bottom:58px;transform:rotate(-14deg);border:3px solid #1f9d5f;color:#1f9d5f;border-radius:8px;padding:3px 8px;font-family:Inter,Arial,sans-serif;font-size:13px;font-weight:900;letter-spacing:.1em;opacity:.9}
+.small{font-size:9.5px;color:#8a92a8;margin-top:6px;font-weight:500}
+/* plans */
+.plans{display:grid;grid-template-columns:1.15fr 1fr;gap:8px;margin:22px 14px 0}
+.pl{position:relative;background:#1b2547;border:2px solid #2c3766;border-radius:18px;padding:13px 12px 11px}
+.pl.on{background:#fff;color:#141c33;border-color:#fff;box-shadow:0 0 0 3px rgba(47,209,127,.55)}
+.pl .tag{position:absolute;top:-10px;left:10px;background:#2fd17f;color:#0b3d24;font-size:10px;font-weight:900;letter-spacing:.06em;border-radius:99px;padding:3px 8px}
+.pl .rd{position:absolute;right:11px;top:12px;width:20px;height:20px;border-radius:50%;border:2px solid #4a5684}
+.pl.on .rd{border:6px solid #1f9d5f}
+.pl small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9aa6c4}.pl.on small{color:#8a92a8}
+.pl b{display:block;font-size:22px;font-weight:900;letter-spacing:-.02em;margin-top:3px}
+.pl b span{font-size:12px;font-weight:700;color:#9aa6c4}.pl.on b span{color:#4a5470}
+.pl em{display:block;font-style:normal;font-size:12px;font-weight:700;color:#9aa6c4;margin-top:1px}.pl.on em{color:#1f9d5f;font-weight:800}
+/* timeline */
+.tl{display:flex;margin:14px 18px 0;position:relative}
+.tl::before{content:"";position:absolute;left:12%;right:12%;top:11px;height:2px;background:linear-gradient(90deg,#2fd17f,#4a5684)}
+.tl div{flex:1;text-align:center;position:relative;font-size:11px;font-weight:700;color:#aab2cc;line-height:1.3}
+.tl i{display:block;width:22px;height:22px;margin:0 auto 5px;border-radius:50%;background:#26305c;border:2px solid #4a5684;font-style:normal;font-size:11px;line-height:18px}
+.tl div:first-child i{background:#2fd17f;border-color:#2fd17f}
+.tl b{display:block;color:#fff;font-size:11.5px}
+.foot{position:absolute;left:0;right:0;bottom:0;padding:12px 16px 20px}
+.cta{height:58px;border-radius:16px;background:var(--red);display:grid;place-items:center;font-weight:900;font-size:18px;box-shadow:0 14px 30px rgba(208,54,47,.55)}
+.alt{margin-top:10px;height:48px;border-radius:14px;border:1.5px solid #3a4570;display:grid;place-items:center;font-weight:800;font-size:15px;color:#e7eaf3}
+.fine{text-align:center;margin-top:9px;font-size:11.5px;color:#8f98b5;font-weight:600}
+</style>
+<div class="wrap">
+<div><p class="lab">Paywall: "great deal" version<small>A receipt shows what this would cost elsewhere vs $0 today. Yearly picked. Big trial button, clear no-card option under it.</small></p>
+<div class="ph">
+  <div class="x">✕</div>
+  <div class="top">
+    <span class="badge">● Your plan is ready</span>
+    <h2 class="h">Get to <em>March 18</em><br>for $0 today.</h2>
+  </div>
+  <div class="rc">
+    <div class="rh"><span>Your plan · Boon</span><b>12 weeks</b></div>
+    <div class="li"><span>Trainer-built program, 36 workouts</span><s>$240</s></div>
+    <div class="li"><span>Meal plan from foods you like</span><s>$150</s></div>
+    <div class="li"><span>Weekly check-in + calorie adjust</span><s>$100</s></div>
+    <div class="li"><span>Snap-to-log food tracking</span><s>$30</s></div>
+    <div class="li"><span>Form videos, photo compare</span><s>$20</s></div>
+    <div class="dash"></div>
+    <div class="tot"><span>DUE TODAY</span><b>$0.00</b></div>
+    <div class="then">Then $1.90 a week · that's $99 a year</div>
+    <div class="small">Crossed-out prices: typical cost of each from a trainer, nutrition coach or app.</div>
+    <span class="stamp">2 WEEKS FREE</span>
+  </div>
+  <div class="plans">
+    <div class="pl on"><span class="tag">BEST DEAL · SAVE 59%</span><span class="rd"></span><small>Yearly</small><b>$1.90<span>/week</span></b><em>$99 billed yearly</em></div>
+    <div class="pl"><span class="rd"></span><small>Monthly</small><b>$19.99<span>/mo</span></b><em>Cancel anytime</em></div>
+  </div>
+  <div class="tl">
+    <div><i>✓</i><b>Today</b>All unlocked, $0</div>
+    <div><i>🔔</i><b>Dec 29</b>I email a reminder</div>
+    <div><i>★</i><b>Dec 31</b>Plan continues</div>
+  </div>
+  <div style="margin:18px 16px 0;display:flex;gap:12px;align-items:center;background:#1b2547;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:10px 12px"><img src="../boon.jpg" style="width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none"><div style="font-size:12.5px;line-height:1.4;color:#aab2cc;font-weight:600"><b style="color:#fff">"The exact system I used to go 225 → 175."</b><br>Boon · no sponsors, nothing else to buy</div></div>
+  <div class="foot">
+    <div class="cta">Start my 2 free weeks →</div>
+    <div class="alt">Not now, try it free with no card</div>
+    <div class="fine">Cancel anytime before Dec 31 and pay nothing · Restore</div>
+  </div>
+</div></div>
+</div>
