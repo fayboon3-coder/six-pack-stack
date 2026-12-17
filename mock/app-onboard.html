@@ -1,0 +1,142 @@
+<meta charset="utf-8">
+<title>App onboarding mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#141c33;--red:#d0362f;--green:#1f9d5f;--g2:#2fd17f;--ink:#141c33;--mute:#4a5470;--soft:#8a92a8;--bg:#f3f4f8;--line:#e6e8ef;--line2:#d7dbe6}
+*{box-sizing:border-box}body{margin:0;background:#dfe2ea;font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink)}
+h1{margin:22px 26px 0;font-size:26px;font-weight:900}
+.row{display:flex;gap:22px;padding:18px 26px 30px}
+.lab{font-weight:900;font-size:16px;margin:0 0 8px 4px;max-width:360px}.lab small{display:block;font-weight:600;font-size:12.5px;color:var(--mute);margin-top:2px;line-height:1.35}
+.ph{width:360px;height:760px;background:var(--bg);border-radius:34px;overflow:hidden;position:relative;box-shadow:0 20px 50px rgba(20,28,51,.3);flex:none}
+.ph.dk{background:var(--navy);color:#fff}
+.tb{display:flex;align-items:center;gap:10px;padding:14px 14px 0}
+.bk{width:36px;height:36px;border-radius:11px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-weight:900}
+.dots{flex:1;display:flex;gap:5px}.dots i{flex:1;height:5px;border-radius:9px;background:var(--line2)}.dots i.on{background:var(--navy)}
+.tb small{font-size:12px;font-weight:800;color:var(--mute)}
+.ad{margin:12px 14px 0;background:var(--navy);color:#fff;border-radius:16px;padding:11px 14px;display:flex;align-items:center;gap:12px}
+.ad .l{width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.1);display:grid;place-items:center}
+.ad .k{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#9aa6c4}
+.ad .d{font-size:19px;font-weight:900;line-height:1.15}.ad .d em{font-style:normal;color:#7ff0b5}
+.ad .w{margin-left:auto;text-align:right;font-size:11.5px;font-weight:700;color:#c9d0e2}.ad .w b{display:block;font-size:21px;color:#fff;line-height:1}
+.note{margin:10px 14px 0;background:#e9f7f0;color:#14603c;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:700}
+.card{margin:10px 14px 0;background:#fff;border-radius:22px;padding:16px;box-shadow:0 1px 2px rgba(20,28,51,.05),0 8px 24px rgba(20,28,51,.07)}
+h2{margin:0;font-size:24px;line-height:1.1;font-weight:900;letter-spacing:-.02em}
+.sub{margin:5px 0 0;color:var(--mute);font-size:14px;font-weight:500}
+.sec{margin-top:14px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.t{border:1.5px solid var(--line2);border-radius:14px;padding:12px 10px;text-align:center;font-weight:800;font-size:15px;background:#fff}
+.t .e{font-size:24px;display:block;margin-bottom:2px}
+.t small{display:block;font-size:11.5px;color:var(--mute);font-weight:600;margin-top:1px}
+.t.on{border-color:var(--navy);background:#eef1f8;box-shadow:0 0 0 1px var(--navy) inset}
+.rul{margin-top:8px;display:flex;align-items:center;gap:10px}
+.rul .v{font-size:30px;font-weight:900;letter-spacing:-.03em;min-width:96px}.rul .v span{font-size:14px;color:var(--soft);margin-left:3px}
+.rb{flex:1;height:46px;border-radius:12px;background:var(--bg);position:relative;overflow:hidden;background-image:linear-gradient(90deg,var(--ink) 0 2px,transparent 2px),linear-gradient(90deg,#9aa1b5 0 1.5px,transparent 1.5px);background-size:40px 22px,8px 13px;background-repeat:repeat-x;background-position:calc(50% + 20px) 0,calc(50% + 4px) 0}
+.rb::after{content:"";position:absolute;left:50%;top:0;bottom:6px;width:3px;margin-left:-1.5px;background:var(--red);border-radius:3px}
+.fill{display:flex;align-items:center;gap:10px;margin-top:8px;background:#e9f7f0;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700;color:#14603c}
+.fill b{font-size:20px;color:var(--ink)}
+.cta{position:absolute;left:14px;right:14px;bottom:18px;height:54px;border-radius:14px;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;box-shadow:0 12px 26px rgba(208,54,47,.35)}
+.pills{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.pills div{height:42px;border-radius:12px;border:1.5px solid var(--line2);display:grid;place-items:center;font-weight:900;font-size:16px;background:#fff}.pills .on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.three .t{padding:10px 4px;font-size:13px}
+.inj{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}.inj .t{padding:12px 4px;font-size:13.5px}
+.big{margin-top:12px;height:56px;border-radius:14px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900;font-size:16px}
+.fine{font-size:12px;color:var(--mute);margin-top:10px}
+/* loading */
+.ring{position:relative;width:180px;height:180px;margin:56px auto 0}
+.ring svg{position:absolute;inset:0}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+.abs{display:grid;grid-template-columns:repeat(2,16px);grid-auto-rows:13px;gap:4px}.abs i{border-radius:4px;background:#26305c}.abs i.on{background:#ff6a5f}
+.ring b{font-size:28px;font-weight:900}
+.dkh{text-align:center;font-size:23px;font-weight:900;margin:18px 18px 0;line-height:1.15}
+.ll{margin:16px 16px 0;display:flex;flex-direction:column;gap:7px}
+.ll div{display:flex;align-items:center;gap:10px;background:#1b2547;border-radius:13px;padding:10px 12px;font-size:13.5px;font-weight:700;color:#c7cde0}
+.ll div b{margin-left:auto;color:#fff}.ll div i{width:20px;height:20px;border-radius:50%;background:#26305c;display:grid;place-items:center;font-style:normal;font-size:11px;color:#fff}
+.ll div.on i{background:var(--g2)}.ll div.off{opacity:.35}
+/* ready */
+.rk{margin:20px 18px 0;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7ff0b5}
+.rh{margin:6px 18px 0;font-size:28px;font-weight:900;line-height:1.08;letter-spacing:-.03em}.rh em{font-style:normal;color:#7ff0b5}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 16px 0}
+.nums div{background:#1b2547;border-radius:14px;padding:10px 4px;text-align:center}.nums b{display:block;font-size:22px;font-weight:900}.nums small{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9aa6c4}
+.wk{margin:12px 16px 0;background:#fff;color:var(--ink);border-radius:18px;padding:12px}
+.wk .h{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.days div{border-radius:9px;padding:6px 0;text-align:center;font-size:10.5px;font-weight:800;background:var(--bg);color:var(--mute)}
+.days div b{display:block;font-size:13px;color:var(--ink)}
+.days .l{background:var(--navy);color:#9aa6c4}.days .l b{color:#fff}
+.me{margin:12px 16px 0;display:flex;gap:10px;align-items:center;background:#1b2547;border-radius:14px;padding:10px 12px;font-size:13px;color:#c7cde0}
+.me .a{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:900}
+.me b{color:#fff;display:block;font-size:14px}
+.dkf{position:absolute;left:0;right:0;bottom:84px;text-align:center;font-size:11.5px;color:#9aa6c4}
+</style>
+
+<h1>App onboarding: after "Start my plan" (mockup)</h1>
+<div class="row">
+
+<div><p class="lab">1 · Your body<small>Weight already filled in from the Stack Score. Sex and height are taps or drags. Goal weight is pre-set to your Abs Day weight.</small></p>
+<div class="ph">
+  <div class="tb"><div class="bk">‹</div><div class="dots"><i class="on"></i><i></i><i></i></div><small>1 of 3</small></div>
+  <div class="ad"><div class="l">🔒</div><div><div class="k">Your Abs Day</div><div class="d">March 11</div></div><div class="w"><b>12</b>weeks</div></div>
+  <div class="note">✓ Boon, your goal, weight and training are in. 3 quick taps.</div>
+  <div class="card">
+    <h2>Your body</h2><p class="sub">Sets your exact calories and protein.</p>
+    <div class="two"><div class="t on"><span class="e">♂</span>Male</div><div class="t"><span class="e">♀</span>Female</div></div>
+    <div class="sec">Height</div>
+    <div class="rul"><div class="v">5′10″</div><div class="rb"></div></div>
+    <div class="sec">Weight</div>
+    <div class="fill"><span>From your Stack Score</span><b style="margin-left:auto">190 lbs</b><span style="text-decoration:underline;font-weight:600;color:var(--mute)">Edit</span></div>
+    <div class="sec">Goal weight</div>
+    <div class="rul"><div class="v">180<span>lbs</span></div><div class="rb"></div></div>
+  </div>
+  <div class="cta">Next →</div>
+</div></div>
+
+<div><p class="lab">2 · Your week<small>Gym or home, days per week and how much you move, all on one screen. Days come from the Stack Score.</small></p>
+<div class="ph">
+  <div class="tb"><div class="bk">‹</div><div class="dots"><i class="on"></i><i class="on"></i><i></i></div><small>2 of 3</small></div>
+  <div class="ad"><div class="l">🔒</div><div><div class="k">Your Abs Day</div><div class="d">March 11</div></div><div class="w"><b>12</b>weeks</div></div>
+  <div class="note">✓ 5′10″, 190 → 180 lbs. 2,100 calories a day.</div>
+  <div class="card">
+    <h2>Your week</h2><p class="sub">Every workout uses only what you have.</p>
+    <div class="sec">Where you train</div>
+    <div class="three"><div class="t on"><span class="e">🏋️</span>Gym</div><div class="t"><span class="e">🏠</span>Home +<br>dumbbells</div><div class="t"><span class="e">🤸</span>No<br>equipment</div></div>
+    <div class="sec">Workouts a week</div>
+    <div class="pills"><div class="on">3</div><div>4</div><div>5</div><div>6</div></div>
+    <div class="sec">Outside the gym</div>
+    <div class="two"><div class="t">Mostly sitting<small>Desk, &lt;5k steps</small></div><div class="t on">On my feet some<small>5–8k steps</small></div><div class="t">On my feet all day<small>Retail, nursing</small></div><div class="t">Physical job<small>Trades, warehouse</small></div></div>
+  </div>
+  <div class="cta">Next →</div>
+</div></div>
+
+<div><p class="lab">3 · Train around<small>One tap for most people. Big "Nothing, build my plan" button.</small></p>
+<div class="ph">
+  <div class="tb"><div class="bk">‹</div><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></div><small>3 of 3</small></div>
+  <div class="ad"><div class="l">🔒</div><div><div class="k">Your Abs Day</div><div class="d">March 11</div></div><div class="w"><b>12</b>weeks</div></div>
+  <div class="note">✓ 3 gym workouts a week, about 50 minutes each.</div>
+  <div class="card">
+    <h2>Anything I should train around?</h2><p class="sub">Tap any that bug you. I'll swap the exercises.</p>
+    <div class="inj"><div class="t">Lower back</div><div class="t">Knees</div><div class="t">Shoulders</div><div class="t">Wrists</div><div class="t">Hips</div><div class="t">Other</div></div>
+    <div class="big">✓ Nothing, build my plan</div>
+    <p class="fine">Medical condition or prescription meds? Check with your doctor first.</p>
+  </div>
+</div></div>
+
+<div><p class="lab">4 · Building your plan<small>Same navy ring and six-pack as the Stack Score, with their real numbers ticking in.</small></p>
+<div class="ph dk">
+  <div class="ring"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="78" fill="none" stroke="#26305c" stroke-width="11"/><circle cx="90" cy="90" r="78" fill="none" stroke="#ff5a4f" stroke-width="11" stroke-linecap="round" stroke-dasharray="490" stroke-dashoffset="170" transform="rotate(-90 90 90)"/></svg>
+    <div class="c"><div class="abs"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><b>66%</b></div></div>
+  <div class="dkh">Building your plan, Boon…</div>
+  <div class="ll"><div class="on"><i>✓</i>Calories<b>2,100 a day</b></div><div class="on"><i>✓</i>Protein<b>145 g</b></div><div class="on"><i>✓</i>Workouts<b>3 gym days</b></div><div class="on"><i>✓</i>Meals<b>From foods you like</b></div><div class="off"><i></i>Your week 1–12<b>190 → 180</b></div><div class="off"><i></i>Your Abs Day<b>Locking in</b></div></div>
+</div></div>
+
+<div><p class="lab">5 · Your plan is ready<small>Navy, same date as the Stack Score. Shows the week ahead. Saves to their email with no password, then one button to the 2 free weeks.</small></p>
+<div class="ph dk">
+  <div class="rk">● Your plan is ready</div>
+  <div class="rh">Boon, you're set for <em>March 11</em>.</div>
+  <div class="nums"><div><b>2,100</b><small>Calories</small></div><div><b>145 g</b><small>Protein</small></div><div><b>3</b><small>Gym days</small></div></div>
+  <div class="wk"><div class="h"><span>Your Week 1</span><span>Starts today</span></div>
+    <div class="days"><div class="l">Thu<b>A</b></div><div>Fri<b>–</b></div><div class="l">Sat<b>B</b></div><div>Sun<b>–</b></div><div>Mon<b>–</b></div><div class="l">Tue<b>A</b></div><div>Wed<b>–</b></div></div>
+    <div style="margin-top:8px;font-size:13px;font-weight:700">Today: Full body A · squat, bench, row · 50 min</div></div>
+  <div class="me"><div class="a">B</div><div><b>Saved to fayboon3@gmail.com</b>No password needed. Open it on any device.</div></div>
+  <div class="dkf">2 weeks free, then $19.99/mo · cancel anytime</div>
+  <div class="cta">Start my 2 free weeks →</div>
+</div></div>
+</div>
