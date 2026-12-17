@@ -1,0 +1,107 @@
+<meta charset="utf-8">
+<title>Home v5</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#dfe2ea;font-family:Inter,-apple-system,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{padding:24px 26px}
+.ph{width:390px;height:844px;border-radius:48px;overflow:hidden;position:relative;box-shadow:0 24px 60px rgba(20,28,51,.3);background:#000;color:#fff}
+.sb{height:47px;display:flex;justify-content:space-between;align-items:center;padding:4px 32px 0;font-size:15px;font-weight:700}
+.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.top{display:flex;justify-content:space-between;align-items:center;padding:4px 20px 0;height:40px}
+.av{width:32px;height:32px;border-radius:50%;background:#1a1d24;display:grid;place-items:center;font-weight:800;font-size:13px;color:#c9cdd8}
+.day{display:flex;align-items:center;gap:14px;font-size:13px;font-weight:800;letter-spacing:.12em;color:#fff}
+.day span{color:#4d5263;font-size:15px}
+.fl{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:800;min-width:32px;justify-content:flex-end}.fl .ic{width:15px;height:15px;fill:#ff7a5c;stroke:none}
+/* dials */
+.dials{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 12px 0}
+.dl{display:flex;flex-direction:column;align-items:center}
+.dl .r{position:relative;width:84px;height:84px}
+.dl .r b{position:absolute;inset:0;display:grid;place-items:center;font-size:21px;font-weight:800;letter-spacing:-.03em}
+.dl small{margin-top:9px;font-size:10.5px;font-weight:800;letter-spacing:.16em;color:#9aa0b2}
+.dl span{font-size:11.5px;font-weight:600;color:#5d6377;margin-top:2px}
+/* score */
+.card{background:#0e1015;border:1px solid #191c24;border-radius:24px}
+.score{margin:18px 14px 0;padding:14px 16px 12px}
+.lbl{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:800;letter-spacing:.16em;color:#9aa0b2}
+.lbl .i{width:18px;height:18px;border-radius:50%;border:1.5px solid #3a3f4c;display:grid;place-items:center;font-size:10px;color:#6b7183;letter-spacing:0}
+.g{position:relative;width:220px;height:120px;margin:4px auto 0}
+.g .n{position:absolute;left:0;right:0;top:50px;text-align:center}
+.g .n b{font-size:50px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.g .n b em{font-style:normal;font-size:20px;letter-spacing:0;margin-left:1px;color:#9aa0b2}
+.g .n div{font-size:11px;font-weight:800;letter-spacing:.16em;color:#2fd17f;margin-top:5px}
+.next{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:12px;border-top:1px solid #191c24}
+.next .t{flex:1;font-size:13px;font-weight:600;color:#9aa0b2;line-height:1.35}.next .t b{color:#fff;font-weight:700}
+.btn{background:#fff;color:#000;border-radius:99px;padding:9px 14px;font-weight:800;font-size:13px;white-space:nowrap}
+/* abs day */
+.abs{margin:10px 14px 0;padding:14px 16px;display:flex;gap:16px;align-items:center}
+.abs .l{flex:1;min-width:0}
+.abs .d{font-size:21px;font-weight:800;letter-spacing:-.02em;margin-top:4px}
+.abs .s{font-size:12.5px;font-weight:700;color:#2fd17f;margin-top:2px}
+.wk{display:flex;gap:5px;align-items:flex-end;height:46px}
+.wk div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.wk i{width:12px;border-radius:4px;background:#2a2e39;display:block}
+.wk i.t{background:#ff5a4f}.wk i.f{background:#16181f}
+.wk span{font-size:9.5px;font-weight:700;color:#4d5263}.wk .tt span{color:#fff}
+/* activities */
+.sec{margin:16px 20px 8px;font-size:10.5px;font-weight:800;letter-spacing:.16em;color:#9aa0b2}
+.act{margin:0 14px}
+.ar{display:flex;align-items:center;gap:12px;padding:11px 14px}
+.ar+.ar{border-top:1px solid #191c24}
+.ar .ii{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none}
+.ar .ii .ic{width:18px;height:18px}
+.ar .tx{flex:1;min-width:0}.ar b{display:block;font-size:14.5px;font-weight:800}.ar span{font-size:12px;color:#7d8396;font-weight:600}
+.ok{width:24px;height:24px;border-radius:50%;background:#123322;display:grid;place-items:center;color:#2fd17f}
+.ok .ic{width:14px;height:14px;stroke-width:3}
+.sm{background:#1a1d24;color:#fff;border-radius:99px;padding:7px 12px;font-weight:800;font-size:12.5px}
+/* tab bar */
+.tb{position:absolute;left:0;right:0;bottom:0;height:84px;background:#07080b;border-top:1px solid #15171d;display:flex;justify-content:space-around;align-items:flex-start;padding-top:10px}
+.tb div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:700;color:#4d5263;width:60px}
+.tb .on{color:#fff}
+.tb .plus{width:46px;height:46px;border-radius:15px;background:#ff5a4f;color:#fff;display:grid;place-items:center;margin-top:-2px}
+.tb .plus .ic{width:22px;height:22px;stroke-width:2.6}
+.hi{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#fff}
+</style>
+
+<div class="wrap"><div class="ph">
+  <div class="sb"><span>9:41</span><span>▮▮▮ ◔ ▬</span></div>
+  <div class="top"><div class="av">B</div><div class="day"><span>‹</span>TODAY<span>›</span></div><div class="fl"><svg class="ic" viewBox="0 0 24 24"><path d="M12 22c-4 0-7-2.8-7-6.6 0-3.6 2.8-5.6 3.9-8.8.4 1.9 1.5 3 2.5 3.8.3-2.8 1.7-5 3.6-6.4-.1 2.8 4 5.3 4 10.8 0 3.9-2.9 7.2-7 7.2z"/></svg>3</div></div>
+
+  <div class="dials">
+    <div class="dl"><div class="r"><svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="#1a1d24" stroke-width="7"/><circle cx="42" cy="42" r="36" fill="none" stroke="#ff5a4f" stroke-width="7" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="100" transform="rotate(-90 42 42)"/></svg><b>56%</b></div><small>FUEL</small><span>83 g protein left</span></div>
+    <div class="dl"><div class="r"><svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="#1a1d24" stroke-width="7"/><circle cx="42" cy="42" r="36" fill="none" stroke="#2fd17f" stroke-width="7" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="0" transform="rotate(-90 42 42)"/></svg><b>100%</b></div><small>TRAIN</small><span>Workout done</span></div>
+    <div class="dl"><div class="r"><svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="#1a1d24" stroke-width="7"/><circle cx="42" cy="42" r="36" fill="none" stroke="#6a8cff" stroke-width="7" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="90" transform="rotate(-90 42 42)"/></svg><b>60%</b></div><small>MOVE</small><span>4,820 steps</span></div>
+  </div>
+
+  <div class="card score">
+    <div class="lbl"><span>DAY SCORE</span><span class="i">i</span></div>
+    <div class="g"><svg width="220" height="120" viewBox="0 0 220 120">
+        <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff5a4f"/><stop offset=".55" stop-color="#f5c542"/><stop offset="1" stop-color="#2fd17f"/></linearGradient></defs>
+        <path d="M18 110 A92 92 0 0 1 202 110" fill="none" stroke="#1a1d24" stroke-width="14" stroke-linecap="round"/>
+        <path d="M18 110 A92 92 0 0 1 202 110" fill="none" stroke="url(#gg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="81"/>
+        <circle cx="168.6" cy="39.1" r="8.5" fill="#000" stroke="#fff" stroke-width="3.5"/></svg>
+      <div class="n"><b>72<em>%</em></b><div>ON PACE</div></div></div>
+    <div class="next"><div class="t">To hit 100%: <b>83 g protein</b> and <b>3,200 steps</b></div><div class="btn">Log food</div></div>
+  </div>
+
+  <div class="card abs">
+    <div class="l"><div class="lbl"><span>ABS DAY</span></div><div class="d">March 11</div><div class="s">84 days · on pace · 189.4 lbs</div></div>
+    <div class="wk">
+      <div><i style="height:26px"></i><span>M</span></div><div><i style="height:32px"></i><span>T</span></div><div><i style="height:22px"></i><span>W</span></div><div class="tt"><i class="t" style="height:27px"></i><span>T</span></div><div><i class="f" style="height:34px"></i><span>F</span></div><div><i class="f" style="height:34px"></i><span>S</span></div><div><i class="f" style="height:34px"></i><span>S</span></div>
+    </div>
+  </div>
+
+  <div class="sec">TODAY</div>
+  <div class="card act">
+    <div class="ar"><div class="ii" style="background:#2a1416;color:#ff7a5c"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></div><div class="tx"><b>Full body A</b><span>48 min · 2 new PRs</span></div><div class="ok"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+    <div class="ar"><div class="ii" style="background:#10261b;color:#2fd17f"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M16 3c-1.5 1-2.5 3-2.5 6s1 4 2.5 4v8"/></svg></div><div class="tx"><b>Meals</b><span>2 of 4 · 920 of 2,100 cal</span></div><div class="sm">+ Log</div></div>
+  </div>
+
+  <div class="tb">
+    <div class="on"><svg class="ic" viewBox="0 0 24 24"><path d="M3.5 11l8.5-7 8.5 7M5.5 9.5V20h13V9.5"/></svg>Home</div>
+    <div><svg class="ic" viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M16 3c-1.5 1-2.5 3-2.5 6s1 4 2.5 4v8"/></svg>Food</div>
+    <div class="plus"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+    <div><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>Train</div>
+    <div><svg class="ic" viewBox="0 0 24 24"><path d="M4 19l5-6 4 3 7-9"/></svg>Progress</div>
+  </div>
+  <div class="hi"></div>
+</div></div>
