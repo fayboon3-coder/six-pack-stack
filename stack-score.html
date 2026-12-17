@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Stack Score</title>
+<title>Abs Day: when will you see your abs?</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Find out when you will see your abs, and get your free Week 1 plan: calories, workouts and a day of eating built around you. 60 seconds. By Boon Fay.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="When will you see your abs? Find out in 60 seconds.">
-<meta property="og:description" content="Your abs date and your free Week 1 plan, built from your answers in 60 seconds.">
+<meta property="og:description" content="Your Abs Day and your free Week 1 plan, built from your answers in 60 seconds.">
 <meta property="og:image" content="https://boonfay.com/og-coaching.jpg">
 <link rel="icon" href="/logo-b.png">
 <script src="/t.js"></script>
@@ -1706,11 +1706,44 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .gy-card .gx-fine{order:7}.gy-card .gt-back{order:8}
 }
 @media (prefers-reduced-motion:reduce){.gy-line{animation:none;stroke-dashoffset:0}}
+
+/* cover (Dec 17): navy, the Abs Day card on the first screen */
+body.cov-on .top{background:#141c33;border-bottom-color:transparent}
+body.cov-on .logo-t{color:#fff}body.cov-on .top .by{color:#9aa3bd}body.cov-on .top .by b{color:#fff}
+.logo-t{color:var(--ink)}
+.cov{background:radial-gradient(120% 70% at 50% 0%,#24305a 0%,#141c33 55%,#0f1630 100%);color:#fff;border-radius:0 0 32px 32px;padding:8px max(16px,env(safe-area-inset-left,0px)) 26px}
+.cov-in{max-width:520px;margin:0 auto;display:flex;flex-direction:column;align-items:stretch}
+.cov-src{align-self:center;margin-top:6px;font-size:12px;font-weight:700;color:#c7cde0;background:rgba(255,255,255,.08);border-radius:99px;padding:6px 12px}
+.cov h1{margin-top:14px;font-size:clamp(38px,10.5vw,54px);line-height:1.02;font-weight:900;letter-spacing:-.04em;text-align:center;color:#fff;text-wrap:balance}
+.cov h1 em{font-style:normal;color:#ff5a4f}
+.cov-hook{margin-top:10px;text-align:center;font-size:15.5px;line-height:1.35;color:#c7cde0;font-weight:600}.cov-hook b{color:#fff}
+.cov-card{margin-top:16px;background:#1b2547;border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:16px 18px 14px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.cov-k{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#c7cde0}
+.cov-k i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fd17f;margin-right:8px}
+.cov-k em{font-style:normal;letter-spacing:0;text-transform:none;color:#8f98b5;font-weight:700;font-size:12.5px}
+.cov-date{font-size:clamp(46px,13vw,60px);font-weight:900;letter-spacing:-.04em;margin-top:4px;line-height:1.05;color:#fff}
+.cov-date b{color:#ff6a5f;filter:blur(8px);user-select:none}
+.cov-svg{display:block;width:100%;height:58px;margin-top:6px}
+.cov-line{fill:none;stroke:#ff5a4f;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;animation:ahDraw 1s .1s cubic-bezier(.2,.8,.2,1) forwards}
+.cov-gl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.cov-gl button{min-height:40px;border-radius:11px;border:0;background:rgba(255,255,255,.08);color:#c7cde0;font:inherit;font-size:12px;font-weight:800;line-height:1.1;padding:4px;cursor:pointer}
+.cov-gl button[aria-pressed="true"]{background:#fff;color:#141c33}
+.cov-btn{margin-top:16px;height:60px;border-radius:30px;font-size:19px;width:100%;box-shadow:0 14px 30px rgba(208,54,47,.45)}
+.cov-sub{margin-top:10px;text-align:center;font-size:13.5px;color:#9aa3bd;font-weight:600}
+.cov-pf{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cov-pf>div{background:rgba(255,255,255,.06);border-radius:16px;padding:6px;text-align:center}
+.cov-ba{display:grid;grid-template-columns:1fr 1fr;gap:3px;border-radius:11px;overflow:hidden;position:relative}
+.cov-ba img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.cov-ba i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:20px;height:20px;border-radius:50%;background:#fff;color:#141c33;font-size:12px;font-weight:900;font-style:normal;display:grid;place-items:center}
+.cov-pf b{display:block;margin-top:6px;font-size:15px;font-weight:900;color:#7ff0b5}.cov-pf small{font-size:11px;color:#9aa3bd;font-weight:600}
+.cov-by{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font-size:12.5px;color:#9aa3bd;font-weight:600}.cov-by img{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.cov-line{animation:none;stroke-dashoffset:0}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<header class="top gut"><div class="in"><a class="logo" href="/stack-score"><img src="/logo-b.png" alt="" width="30" height="30"><span style="color:var(--ink)">STACK <span>SCORE</span></span></a><span class="by">by <b>Boon Fay</b></span></div></header>
+<header class="top gut"><div class="in"><a class="logo" href="/stack-score"><img src="/logo-b.png" alt="" width="30" height="30"><span class="logo-t">ABS <span>DAY</span></span></a><span class="by">by <b>Boon Fay</b></span></div></header>
 <main id="app" aria-live="polite"></main>
 <footer class="legal"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/disclaimer">Disclaimer</a><a href="/support">Support</a></footer>
 <script>
@@ -1922,9 +1955,9 @@ const ABS_PACE={fat:{lbs:20,rate:1},cut:{lbs:10,rate:.85},recomp:{lbs:10,rate:.6
 const fmtD=(d,y)=>d.toLocaleDateString("en-US",y?{month:"long",day:"numeric",year:"numeric"}:{month:"short",day:"numeric"});
 function absPlan(g){
   g=g||"cut"; const d=new Date();
-  if(g==="muscle"){ const wk=12; d.setDate(d.getDate()+wk*7); return {muscle:true,wk,gain:6,date:d,short:fmtD(d),long:fmtD(d,1),word:"goal date",what:"about 6 lbs of size"}; }
+  if(g==="muscle"){ const wk=12; d.setDate(d.getDate()+wk*7); return {muscle:true,wk,gain:6,date:d,short:fmtD(d),long:fmtD(d,1),word:"goal day",what:"about 6 lbs of size"}; }
   const x=ABS_PACE[g]||ABS_PACE.cut, wk=Math.ceil(x.lbs/x.rate); d.setDate(d.getDate()+wk*7);
-  return {muscle:false,wk,lbs:x.lbs,rate:x.rate,date:d,short:fmtD(d),long:fmtD(d,1),word:"abs date",what:`${x.lbs} lbs of fat`};
+  return {muscle:false,wk,lbs:x.lbs,rate:x.rate,date:d,short:fmtD(d),long:fmtD(d,1),word:"Abs Day",what:`${x.lbs} lbs of fat`};
 }
 function overall(l,e,s,g){ const w=(g==="muscle")?{l:.45,e:.35,s:.20}:{l:.35,e:.45,s:.20}; return clamp(l*w.l+e*w.e+s*w.s,10,98); }
 function computeResult(){
@@ -1954,13 +1987,13 @@ PLAN_URL += "&src=" + encodeURIComponent(LEAD_SOURCE);  // keep the video credit
 
 /* ---------- the video they came from: matched headline + that product first in the list ---------- */
 /* Short-form clips and the auto-DM all promise "your score": the landing page says the same. */
-const SHORT_FORM = {t:"short-form", h:"When will you see your <em>abs?</em> Find out in 60 seconds.", eb:"Free · 60 seconds · No card", sub:"Get your abs date and your free Week 1 plan: your calories, your workouts and a day of eating built around food you like.", cta:"Get my abs date →", gate:""};
+const SHORT_FORM = {t:"short-form", h:"When will you see your <em>abs?</em> Find out in 60 seconds.", eb:"Free · 60 seconds · No card", sub:"Get your Abs Day and your free Week 1 plan: your calories, your workouts and a day of eating built around food you like.", cta:"Get my Abs Day →", gate:""};
 const VIDEOS = {
   bang:{t:"Bang", pid:"caffeine_pills"},
   prime:{t:"Prime", pid:"prime"},
   electrolytes:{t:"electrolytes", pid:"electrolyte_packets"},
-  steroids:{t:"steroids", pid:"sarms", h:"Think you've hit your <em>natural limit?</em> You probably haven't.", eb:"From the steroids video · free · 60 seconds", sub:"Find out when you'll see your abs naturally, and get your free Week 1 plan: your calories, your workouts and a day of eating.", cta:"Get my natural abs date →", gate:""},
-  "investigating-gen-z":{t:"Gen Z's steroid epidemic", pid:"sarms", h:"Think you've hit your <em>natural limit?</em> You probably haven't.", eb:"From the Gen Z steroids video · free · 60 seconds", sub:"Find out when you'll see your abs naturally, and get your free Week 1 plan: your calories, your workouts and a day of eating.", cta:"Get my natural abs date →", gate:""},
+  steroids:{t:"steroids", pid:"sarms", h:"Think you've hit your <em>natural limit?</em> You probably haven't.", eb:"From the steroids video · free · 60 seconds", sub:"Find out when you'll see your abs naturally, and get your free Week 1 plan: your calories, your workouts and a day of eating.", cta:"Get my natural Abs Day →", gate:""},
+  "investigating-gen-z":{t:"Gen Z's steroid epidemic", pid:"sarms", h:"Think you've hit your <em>natural limit?</em> You probably haven't.", eb:"From the Gen Z steroids video · free · 60 seconds", sub:"Find out when you'll see your abs naturally, and get your free Week 1 plan: your calories, your workouts and a day of eating.", cta:"Get my natural Abs Day →", gate:""},
   ag1:{t:"AG1", pid:"greens_powders"},
   ozempic:{t:"Ozempic", pid:"berberine"},
   "ig":SHORT_FORM,
@@ -1988,7 +2021,7 @@ function reportText(r){
   const P=r.plan, nums=P&&P.kcal?`YOUR NUMBERS: ${P.kcal.toLocaleString("en-US")} calories and ${P.protein} g protein a day.`:"";
   const wk=P?[`YOUR WEEK 1 WORKOUTS (${P.week.name}):`, ...P.week.days.map(([d,n,xs])=>`${d} · ${n}: ${xs.join("; ")}`), P.week.note, "Each week: hit the top of the rep range on every set, then add 5 lbs."].join("\n"):"";
   const day=P?["A DAY OF EATING:", ...P.meals.map(m=>`${m.t} (~${m.p} g protein): ${m.f}`), "Eating out: "+P.takeout].join("\n"):"";
-  const AB=r.abs?(r.abs.muscle?`YOUR GOAL DATE: ${r.abs.long}. About ${r.abs.wk} weeks to add ${r.abs.what} if you follow the plan.`:`YOUR ABS DATE: ${r.abs.long}. About ${r.abs.wk} weeks to lose ${r.abs.what} at about ${r.abs.rate} lb a week, if you follow the plan.`):"";
+  const AB=r.abs?(r.abs.muscle?`YOUR GOAL DAY: ${r.abs.long}. About ${r.abs.wk} weeks to add ${r.abs.what} if you follow the plan.`:`YOUR ABS DAY: ${r.abs.long}. About ${r.abs.wk} weeks to lose ${r.abs.what} at about ${r.abs.rate} lb a week, if you follow the plan.`):"";
   return [AB, nums, sec(r.L), sec(r.E)+(r.E.targets?"\nTargets: "+r.E.targets.join(" · "):""), sec(r.S)+(v.length?"\nYour verdicts:\n"+v.join("\n"):""), wk, day].filter(Boolean).join("\n\n");
 }
 async function sendToKit(r){
@@ -2020,7 +2053,7 @@ async function sendToKit(r){
 
 /* ---------- navigation ---------- */
 const GATE = STEPS.length+1, CALC = STEPS.length+2, RES = STEPS.length+3;
-function render(){ app.classList.remove("has-sb");
+function render(){ app.classList.remove("has-sb"); document.body.classList.remove("cov-on");
   const s=state.step;
   if(s===0) return renderStart();
   if(s<=STEPS.length) return renderStep(s-1);
@@ -2366,7 +2399,7 @@ function wireDemo(){
 
 function miniAbs(){
   const a=absPlan("cut");
-  return `<div class="lmini mab"><div class="mab-d"><small>Your abs date</small><b>${a.short}</b><span>${a.wk} weeks · about ${a.rate} lb a week</span></div><div class="mab-w">${Array.from({length:a.wk},(_,i)=>`<i class="${i<1?"on":""}"></i>`).join("")}</div><div class="mab-f"><span>Week 1 · today</span><span>Abs</span></div></div>`;
+  return `<div class="lmini mab"><div class="mab-d"><small>Your Abs Day</small><b>${a.short}</b><span>${a.wk} weeks · about ${a.rate} lb a week</span></div><div class="mab-w">${Array.from({length:a.wk},(_,i)=>`<i class="${i<1?"on":""}"></i>`).join("")}</div><div class="mab-f"><span>Week 1 · today</span><span>Abs</span></div></div>`;
 }
 function miniNumbers(){
   return `<div class="lmini mn">${lring(.72,118,11,"2,250","calories")}<div class="mn-r"><div><small>Protein</small><b>150 g</b></div><div><small>Goal</small><b>Lose fat</b></div></div></div>`;
@@ -2422,14 +2455,14 @@ function ahChart(g){
 function ahInner(){
   const A=absPlan(ahGoal);
   return `<div class="ah-tabs" role="tablist" aria-label="Pick a goal">${AH_GOALS.map(([v,t])=>`<button type="button" role="tab" class="ah-tab" data-ahg="${v}" aria-selected="${v===ahGoal}">${t}</button>`).join("")}</div>
-    <div class="ah-date"><small>${A.muscle?"Your goal date":"Your abs date"}</small><b>${A.short}<span>, ${A.date.getFullYear()}</span></b><em>${A.wk} weeks · ${A.muscle?"about +"+A.gain+" lbs of size":"about "+A.rate+" lb of fat a week"}</em></div>
+    <div class="ah-date"><small>${A.muscle?"Your goal day":"Your Abs Day"}</small><b>${A.short}<span>, ${A.date.getFullYear()}</span></b><em>${A.wk} weeks · ${A.muscle?"about +"+A.gain+" lbs of size":"about "+A.rate+" lb of fat a week"}</em></div>
     <div class="ah-chart">${ahChart(ahGoal)}</div>
     <button type="button" class="btn ah-cta" data-ahstart>Get my exact date <b aria-hidden="true">→</b></button>
     <p class="ah-fine">Example for a ${AH_W[ahGoal][0]} lb guy. Yours comes from your answers.</p>`;
 }
 function absHero(){
   return `<div class="ah">
-    <div class="ah-card" id="ahCard"><div class="ah-top"><span class="ah-k"><i></i>Abs date preview</span><span class="ah-try">Tap a goal</span></div><div id="ahIn">${ahInner()}</div></div>
+    <div class="ah-card" id="ahCard"><div class="ah-top"><span class="ah-k"><i></i>Abs Day preview</span><span class="ah-try">Tap a goal</span></div><div id="ahIn">${ahInner()}</div></div>
     <div class="fl ah-f1" aria-hidden="true"><span class="fl-i">${ico("check")}</span><span><b>Week 1 plan included</b><small>Calories, workouts, meals</small></span></div>
   </div>`;
 }
@@ -2441,9 +2474,28 @@ function wireAbsHero(){
     if(e.target.closest("[data-ahstart]")){ state.a.goal=ahGoal; window.spsTrack&&spsTrack("ss_start",{from:"abs-card"}); window.spsTrack&&spsTrack("ss_step",{n:1},true); go(2); }
   });
 }
+/* ---------- cover card: tap a goal, the month moves; the day stays hidden until the end ---------- */
+const COV_GOALS=[["fat","Lose fat"],["cut","Show my abs"],["muscle","Build muscle"],["recomp","Both"]];
+let covGoal="cut", covTouched=false;
+function covInner(){
+  const A=absPlan(covGoal), mon=A.date.toLocaleDateString("en-US",{month:"long"});
+  const d=covGoal==="muscle"?"M6 52 C 90 44, 200 22, 314 8":"M6 8 C 90 20, 180 40, 314 50", end=covGoal==="muscle"?[314,8]:[314,50], st=covGoal==="muscle"?[6,52]:[6,8];
+  return `<div class="cov-k"><span><i></i>${A.muscle?"Your goal day":"Your Abs Day"}</span><em>${covTouched?A.wk+" weeks":"Tap your goal"}</em></div>
+    <div class="cov-date">${mon} <b aria-hidden="true">${A.date.getDate()}</b><span class="sr-only">, day hidden until you finish</span></div>
+    <svg class="cov-svg" viewBox="0 0 320 58" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" class="cov-line"/><circle cx="${st[0]}" cy="${st[1]}" r="6" fill="#fff" stroke="#141c33" stroke-width="3"/><circle cx="${end[0]}" cy="${end[1]}" r="6.5" fill="#2fd17f"/></svg>
+    <div class="cov-gl" role="group" aria-label="Pick your goal">${COV_GOALS.map(([v,t])=>`<button type="button" data-covg="${v}" aria-pressed="${v===covGoal}">${t}</button>`).join("")}</div>`;
+}
+function wireCover(){
+  const box=document.getElementById("covCard"); if(!box) return;
+  box.addEventListener("click",e=>{ const t=e.target.closest("[data-covg]"); if(!t) return;
+    covGoal=t.dataset.covg; if(!covTouched){ covTouched=true; window.spsTrack&&spsTrack("ss_preview_tap",{},true); } box.innerHTML=covInner(); });
+  const b=app.querySelector("[data-covstart]");
+  b&&(b.onclick=()=>{ window.spsTrack&&spsTrack("ss_start",{from:covTouched?"cover-goal":"cover"});
+    if(covTouched){ state.a.goal=covGoal; window.spsTrack&&spsTrack("ss_step",{n:1},true); go(2); } else go(1); });
+}
 const PROOF=[["gerardo","Gerardo, 22","−40 lbs","in 4 months"],["robert","Robert","−30+ lbs","in 3 months"],["james","James, 24","+10 lbs muscle","in 4 months"]];
 function receipt(){
-  const R=[["calendar","Your abs date","When you'll see them, if you follow the plan"],["target","Your Stack Score","How your training and eating stack up, out of 100"],["flame","Your numbers","Daily calories and protein for your body"],["dumbbell","Your Week 1 workouts","Sets and reps for the days you can train"],["plate","Your day of eating","Food you like, Chipotle included"],["bolt","Your #1 fix","The one change worth the most this week"]];
+  const R=[["calendar","Your Abs Day","When you'll see them, if you follow the plan"],["target","Your Stack Score","How your training and eating stack up, out of 100"],["flame","Your numbers","Daily calories and protein for your body"],["dumbbell","Your Week 1 workouts","Sets and reps for the days you can train"],["plate","Your day of eating","Food you like, Chipotle included"],["bolt","Your #1 fix","The one change worth the most this week"]];
   return `<div class="rc"><div class="rc-h"><b>Your Stack Score</b><span>${new Date().toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}</span></div>
     <ul>${R.map(([i,t,d])=>`<li><span class="rc-i">${ico(i,"sm")}</span><span class="rc-t"><b>${t}</b><small>${d}</small></span><span class="rc-c">${ico("check","sm")}</span></li>`).join("")}</ul>
     <div class="rc-tot"><span>Your price</span><b>$0</b></div><p class="rc-f">No card. On screen in 60 seconds, and in your inbox to keep.</p></div>`;
@@ -2453,22 +2505,16 @@ function renderStart(){
   let back=null; try{ const h=JSON.parse(localStorage.getItem("sps_stackscore")||"null"); if(h&&h.at&&Date.now()-h.at<30*864e5&&h.score!=null) back=h; }catch(x){}
   app.innerHTML = `
   ${back?`<div class="welcomeback gut"><div class="in"><span>Welcome back${back.name?`, <b>${esc(back.name)}</b>`:""}. Your plan is saved.</span><a class="btn sm" href="${PLAN_URL}">Start my 12-week plan →</a></div></div>`:""}
-  <section class="lph v2">
-    <div class="lph-in in gut">
-      <div class="lph-text">
-        ${VIDEO&&VIDEO.h?`<span class="eyebrow">${esc(VIDEO.eb)}</span>
-        <h1>${VIDEO.h}</h1>
-        <p class="lsub">${VIDEO.sub}</p>`
-        :VIDEO?`<span class="eyebrow">From the ${esc(VIDEO.t)} video · free · 60 seconds</span>
-        <h1>When will you see your <em>abs?</em></h1>
-        <p class="lsub">Find out in 60 seconds. Get your abs date and your free Week 1 plan: your calories, your workouts and a day of eating built around food you like.</p>`
-        :`<span class="lpill"><i></i>Free · 60 seconds · No card</span>
-        <h1>When will you see your <em>abs?</em></h1>
-        <p class="lsub">Find out in 60 seconds. Get your abs date and your free Week 1 plan: your calories, your workouts and a day of eating built around food you like.</p>`}
-        ${HERO_AB==="b"?heroGoals():cta(VIDEO&&VIDEO.cta?VIDEO.cta:"Get my abs date →")}
-        <div class="lby"><span class="lby-faces">${PROOF.map(([k])=>`<img src="/img/lp/${k}-a.jpg" alt="" width="36" height="36">`).join("")}<img src="/boon.jpg" alt="" width="36" height="36"></span><span><b>Built by Boon Fay</b> (225 → 175 lbs) and the plan behind these guys' results</span></div>
-      </div>
-      <div class="lph-art">${absHero()}</div>
+  <section class="cov">
+    <div class="cov-in">
+      ${VIDEO?`<span class="cov-src">From the ${esc(VIDEO.t)} video</span>`:""}
+      <h1>${VIDEO&&VIDEO.h?VIDEO.h:"When will you see your <em>abs?</em>"}</h1>
+      <p class="cov-hook">Most guys are <b>12 to 20 weeks</b> away. Where are you?</p>
+      <div class="cov-card" id="covCard">${covInner()}</div>
+      <button type="button" class="btn cov-btn" data-covstart>Show me my Abs Day <b aria-hidden="true">→</b></button>
+      <p class="cov-sub">Free · 60 seconds · no card</p>
+      <div class="cov-pf">${PROOF.map(([k,n,v,w])=>`<div><div class="cov-ba"><img src="/img/lp/${k}-b.jpg" alt="${esc(n)} before" loading="lazy"><img src="/img/lp/${k}-a.jpg" alt="${esc(n)} after" loading="lazy"><i aria-hidden="true">→</i></div><b>${v}</b><small>${esc(n.split(",")[0])} · ${w.replace("in ","").replace(" months"," mo")}</small></div>`).join("")}</div>
+      <p class="cov-by"><img src="/boon.jpg" alt="" width="24" height="24">Built by Boon Fay · 225 → 175 lbs, no sponsors</p>
     </div>
   </section>
 
@@ -2488,7 +2534,7 @@ function renderStart(){
         <p>Not a template. Every number is built from your answers: your weight, your goal, the days you can train and the way you eat now.</p>
         <div class="rcw-mini">${miniNumbers()}${miniWorkout()}</div>
       </div>
-      <div class="reveal">${receipt()}<div class="lcta">${cta("Get my abs date →")}</div></div>
+      <div class="reveal">${receipt()}<div class="lcta">${cta("Get my Abs Day →")}</div></div>
     </div>
   </section>
 
@@ -2510,7 +2556,7 @@ function renderStart(){
       <ol class="steps3">
         <li class="reveal"><span>1</span><b>Pick your goal</b><p>Lose the last 10 lbs, lose 20+, build muscle, or both.</p></li>
         <li class="reveal"><span>2</span><b>Tell me your routine</b><p>How you train and how you eat. One number: your weight.</p></li>
-        <li class="reveal"><span>3</span><b>Get your date and start</b><p>Your abs date and Week 1 plan on screen, plus a copy by email.</p></li>
+        <li class="reveal"><span>3</span><b>Get your date and start</b><p>Your Abs Day and Week 1 plan on screen, plus a copy by email.</p></li>
       </ol>
     </div>
   </section>
@@ -2555,9 +2601,9 @@ function renderStart(){
     <div class="in gut center">
       <span class="eyebrow reveal">Questions</span><h2 class="reveal">Before you start</h2>
       <div class="faq">
-        <details class="reveal"><summary>Is it really free?</summary><p>Yes. No card, no catch. You get your abs date and your Week 1 plan on screen, and a copy by email.</p></details>
-        <details class="reveal"><summary>How do you work out my abs date?</summary><p>From your goal and a pace you can actually keep, about 0.5 to 1 lb of fat a week. It's an honest estimate if you follow the plan. In the app, your real weight trend keeps it updated.</p></details>
-        <details class="reveal"><summary>What's in the free plan?</summary><p>Your abs date, your calories and protein, your Week 1 workouts with sets and reps, a day of eating that hits your numbers, and your #1 fix. It's yours to keep, by email too.</p></details>
+        <details class="reveal"><summary>Is it really free?</summary><p>Yes. No card, no catch. You get your Abs Day and your Week 1 plan on screen, and a copy by email.</p></details>
+        <details class="reveal"><summary>How do you work out my Abs Day?</summary><p>From your goal and a pace you can actually keep, about 0.5 to 1 lb of fat a week. It's an honest estimate if you follow the plan. In the app, your real weight trend keeps it updated.</p></details>
+        <details class="reveal"><summary>What's in the free plan?</summary><p>Your Abs Day, your calories and protein, your Week 1 workouts with sets and reps, a day of eating that hits your numbers, and your #1 fix. It's yours to keep, by email too.</p></details>
         <details class="reveal"><summary>What happens after week 1?</summary><p>Keep going on your own, or let my app run all 12 weeks and adjust your plan every week. The first 2 weeks are free.</p></details>
         <details class="reveal"><summary>Do I need to sign up first?</summary><p>No. Answer the questions first. You only add your email to see your date and your plan.</p></details>
         <details class="reveal"><summary>Is this medical advice?</summary><p>No. It's general fitness and nutrition guidance. Check with your doctor before changing anything you take for a medical reason.</p></details>
@@ -2567,23 +2613,25 @@ function renderStart(){
 
   <section class="final gut">
     <div class="in center reveal" style="gap:18px">
-      <span class="fin-date">${ico("calendar")}<span>Your abs date: <b>?</b></span></span>
+      <span class="fin-date">${ico("calendar")}<span>Your Abs Day: <b>?</b></span></span>
       <h2>Find out when you'll see your abs.</h2>
       <p>Your date and your Week 1 plan, free, in 60 seconds.</p>
-      <div style="width:100%;max-width:380px">${cta("Get my abs date →")}</div>
+      <div style="width:100%;max-width:380px">${cta("Get my Abs Day →")}</div>
     </div>
   </section>`;
   app.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>{window.spsTrack&&spsTrack("ss_start",{from:"button"});go(1);});
   app.querySelectorAll("[data-goal]").forEach(b=>b.onclick=()=>{ state.a.goal=b.dataset.goal; b.setAttribute("aria-pressed","true"); window.spsTrack&&spsTrack("ss_start",{from:"hero-goal"}); window.spsTrack&&spsTrack("ss_step",{n:1},true); setTimeout(()=>go(2),160); });
   window.spsTrack&&spsTrack("ss_visit",{},true);
   // Phones: the start button is on screen from the first second, no scrolling needed.
-  const sb=document.createElement("div"); sb.className="startbar on";
-  sb.innerHTML=`<div class="sb-in"><div><b>Get your abs date</b><span>Free · 60 seconds · no card</span></div><button class="btn sb-btn" type="button">Start →</button></div>`;
+  const sb=document.createElement("div"); sb.className="startbar";
+  sb.innerHTML=`<div class="sb-in"><div><b>Find your Abs Day</b><span>Free · 60 seconds · no card</span></div><button class="btn sb-btn" type="button">Start →</button></div>`;
   app.appendChild(sb); app.classList.add("has-sb");
   sb.querySelector("button").onclick=()=>{window.spsTrack&&spsTrack("ss_start",{from:"sticky"});go(1);};
+  const covBtn=app.querySelector("[data-covstart]");
+  if(covBtn && "IntersectionObserver" in window){ new IntersectionObserver(es=>es.forEach(e=>sb.classList.toggle("on",!e.isIntersecting && e.boundingClientRect.top<0))).observe(covBtn); }
   wireLive();
   wireDemo();
-  wireAbsHero();
+  wireAbsHero(); wireCover(); document.body.classList.add("cov-on");
   try{
     const els=app.querySelectorAll(".reveal");
     if(!("IntersectionObserver" in window) || reduce){ els.forEach(el=>el.classList.add("on")); }
@@ -2837,7 +2885,7 @@ function renderCalc(){
     ["plate","Your meals",`${P.meals.length} meals + eating out`],
     ...(n?[["pill","Your supplements",`${n} checked`]]:[]),
     ["target","Your Stack Score",`${r.score} out of 100`],
-    ["calendar",r.abs.muscle?"Your goal date":"Your abs date",r.abs.short]
+    ["calendar",r.abs.muscle?"Your goal day":"Your Abs Day",r.abs.short]
   ];
   app.innerHTML = `<div class="quiz gut"><div class="cx fade">
     <div class="cx-ring"><div class="lring" style="width:132px;height:132px">${aRing("cxArc",132,10,0,"var(--red)")}<div><b id="cxPct">0%</b><small>building</small></div></div></div>
