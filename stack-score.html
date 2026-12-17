@@ -2989,7 +2989,7 @@ function aRing(id,size,stroke,pct,col){ const r=(size-stroke)/2, C=2*Math.PI*r;
 const TONE_COL={low:"#d0362f",mid:"#e0a21b",high:"#1f9d5f"};
 
 function renderGate(){
-  if(/[?&]gz\b/.test(location.search)) return renderGateNew();
+  return renderGateNew();
   window.spsTrack&&spsTrack("ss_gate",{},true);
   const pre=computeResult(), S=pre.S, a=state.a, P=pre.plan, M=macros(P);
   const nV=S.verdicts.length+(state.other.trim()?1:0), nBad=S.verdicts.filter(v=>v.k==="skip"||v.k==="risk").length;
