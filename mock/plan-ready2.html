@@ -1,0 +1,120 @@
+<meta charset="utf-8">
+<title>Plan ready v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#141c33;--red:#d0362f;--green:#1f9d5f;--g2:#2fd17f;--mute:#4a5470;--soft:#8a92a8;--bg:#f3f4f8}
+*{box-sizing:border-box}body{margin:0;background:#dfe2ea;font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased;color:#141c33}
+.wrap{padding:24px 26px;display:flex;gap:26px;align-items:flex-start}
+.lab{font-weight:900;font-size:16px;margin:0 0 8px 4px}.lab small{display:block;font-weight:600;font-size:12.5px;color:var(--mute)}
+.ph{width:390px;border-radius:38px;overflow:hidden;position:relative;box-shadow:0 20px 50px rgba(20,28,51,.3);background:#0e1430;color:#fff;padding-bottom:118px}
+/* hero */
+.hero{position:relative;padding:22px 18px 0;text-align:center;background:radial-gradient(120% 80% at 50% 38%,#2a3672 0%,#141c33 55%,#0e1430 100%)}
+.k{display:inline-flex;align-items:center;gap:6px;background:rgba(47,209,127,.14);color:#7ff0b5;border-radius:99px;padding:6px 12px;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.h{margin:10px 0 0;font-size:30px;line-height:1.05;font-weight:900;letter-spacing:-.035em}.h em{font-style:normal;color:#7ff0b5}
+.stage{position:relative;height:430px;margin-top:8px}
+.glow{position:absolute;left:50%;top:40px;width:300px;height:300px;margin-left:-150px;border-radius:50%;background:radial-gradient(circle,rgba(255,90,79,.35),rgba(255,90,79,0) 70%)}
+.phone{position:absolute;left:50%;top:14px;width:210px;height:410px;margin-left:-105px;border-radius:34px;background:#05070f;padding:8px;box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 2px #2a3456}
+.scr{width:100%;height:100%;border-radius:27px;background:#f3f4f8;overflow:hidden;color:#141c33;text-align:left;position:relative}
+.isl{position:absolute;left:50%;top:7px;width:66px;height:18px;margin-left:-33px;border-radius:12px;background:#05070f}
+.s-top{padding:30px 12px 0;display:flex;justify-content:space-between;align-items:center}
+.s-top b{font-size:13px;font-weight:900}.s-top span{width:22px;height:22px;border-radius:50%;background:#141c33;color:#fff;font-size:10px;font-weight:900;display:grid;place-items:center}
+.s-abs{margin:8px 10px 0;background:#141c33;color:#fff;border-radius:14px;padding:10px;display:flex;align-items:center;gap:10px}
+.s-ring{position:relative;width:52px;height:52px;flex:none}
+.s-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-weight:900;line-height:1}
+.s-ring small{position:absolute;left:0;right:0;bottom:9px;text-align:center;font-size:6.5px;font-weight:800;color:#9aa6c4;letter-spacing:.06em}
+.s-abs .t small{display:block;font-size:7.5px;font-weight:800;letter-spacing:.12em;color:#9aa6c4}
+.s-abs .t b{font-size:14px;font-weight:900}.s-abs .t span{display:block;font-size:8.5px;color:#7ff0b5;font-weight:700;margin-top:1px}
+.s-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 10px 0}
+.s-c{background:#fff;border-radius:12px;padding:8px;box-shadow:0 2px 6px rgba(20,28,51,.06)}
+.s-c small{display:block;font-size:7px;font-weight:800;letter-spacing:.1em;color:#8a92a8}
+.s-c b{font-size:14px;font-weight:900}
+.bar{height:4px;border-radius:3px;background:#eef0f5;margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;border-radius:3px}
+.s-w{margin:6px 10px 0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 6px rgba(20,28,51,.06)}
+.s-w .im{height:62px;background:linear-gradient(135deg,#2b3a78,#141c33);position:relative;display:flex;align-items:flex-end;padding:7px 8px;color:#fff}
+.s-w .im b{font-size:12px;font-weight:900}.s-w .im small{position:absolute;top:7px;left:8px;font-size:7px;font-weight:800;letter-spacing:.1em;color:#ffb4ad}
+.s-w .ex{padding:6px 8px;font-size:8.5px;color:#4a5470;font-weight:600;display:flex;justify-content:space-between}
+.s-w .go{margin:0 8px 8px;height:22px;border-radius:7px;background:#d0362f;color:#fff;font-size:9px;font-weight:900;display:grid;place-items:center}
+.s-tab{position:absolute;left:0;right:0;bottom:0;height:34px;background:#fff;border-top:1px solid #e6e8ef;display:flex;justify-content:space-around;align-items:center;font-size:7px;font-weight:800;color:#8a92a8}
+.s-tab .on{color:#d0362f}
+/* floating chips */
+.chip{position:absolute;background:#fff;color:#141c33;border-radius:14px;padding:8px 11px;box-shadow:0 14px 28px rgba(0,0,0,.4);text-align:left;font-weight:900;font-size:15px;line-height:1.1;z-index:3}
+.chip small{display:block;font-size:9px;font-weight:800;letter-spacing:.1em;color:#8a92a8;text-transform:uppercase}
+.chip.g{background:#2fd17f;color:#0b3d24}.chip.g small{color:#0f5c36}
+.chip.r{background:#d0362f;color:#fff}.chip.r small{color:#ffd0cc}
+/* value stack */
+.sec{margin:6px 18px 0;display:flex;justify-content:space-between;align-items:baseline}
+.sec h3{margin:0;font-size:21px;font-weight:900;letter-spacing:-.02em}.sec span{font-size:12px;color:#9aa6c4;font-weight:700}
+.vs{margin:12px 14px 0;background:#141c33;border:1px solid rgba(255,255,255,.07);border-radius:22px;padding:4px 14px}
+.vi{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.vi:last-child{border-bottom:0}
+.vi .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:none}
+.vi .tx{flex:1;min-width:0}.vi .tx b{display:block;font-size:15px;font-weight:900}.vi .tx span{font-size:12.5px;color:#aab2cc;font-weight:600}
+.vi .ck{width:22px;height:22px;border-radius:50%;background:#2fd17f;display:grid;place-items:center;font-size:12px;font-weight:900;color:#0b3d24;flex:none}
+/* phases */
+.phs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 14px 0}
+.pc{background:#141c33;border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:12px 10px;text-align:center}
+.pc.e{background:linear-gradient(160deg,#2fd17f,#1f9d5f);border:0}
+.abs6{display:grid;grid-template-columns:repeat(2,13px);grid-auto-rows:11px;gap:3px;justify-content:center}
+.abs6 i{border-radius:3px;background:#2c3766}.abs6 i.on{background:#ff6a5f}.pc.e .abs6 i{background:#fff}
+.pc small{display:block;margin-top:8px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9aa6c4}.pc.e small{color:#e3fbef}
+.pc b{display:block;font-size:20px;font-weight:900;letter-spacing:-.02em}
+.pc span{display:block;font-size:11px;color:#aab2cc;font-weight:600;margin-top:2px;line-height:1.25}.pc.e span{color:#e3fbef}
+.saved{margin:16px 16px 0;display:flex;gap:10px;align-items:center;font-size:12.5px;color:#c7cde0}
+.saved i{width:28px;height:28px;border-radius:50%;background:#1b2547;display:grid;place-items:center;font-style:normal;font-size:13px;flex:none}
+.saved b{color:#fff}
+.foot{position:absolute;left:0;right:0;bottom:0;padding:16px 16px 18px;background:linear-gradient(180deg,rgba(14,20,48,0),#0e1430 32%)}
+.cta{height:58px;border-radius:16px;background:var(--red);display:grid;place-items:center;font-weight:900;font-size:17.5px;box-shadow:0 14px 30px rgba(208,54,47,.55)}
+.fine{text-align:center;font-size:12px;color:#9aa6c4;margin-top:8px}.fine b{color:#fff}
+</style>
+
+<div class="wrap">
+<div><p class="lab">Your plan is ready (v2)<small>Their own app, already built, front and center. Then exactly what's inside it.</small></p>
+<div class="ph">
+  <div class="hero">
+    <span class="k">✓ Your plan is ready</span>
+    <h2 class="h">Boon, your app is built.<br><em>Abs by March 11.</em></h2>
+    <div class="stage">
+      <div class="glow"></div>
+      <div class="phone"><div class="scr"><div class="isl"></div>
+        <div class="s-top"><b>Today</b><span>B</span></div>
+        <div class="s-abs">
+          <div class="s-ring"><svg viewBox="0 0 52 52" width="52" height="52"><circle cx="26" cy="26" r="22" fill="none" stroke="#2c3766" stroke-width="5"/><circle cx="26" cy="26" r="22" fill="none" stroke="#2fd17f" stroke-width="5" stroke-linecap="round" stroke-dasharray="138" stroke-dashoffset="128" transform="rotate(-90 26 26)"/></svg><b>84</b><small>DAYS</small></div>
+          <div class="t"><small>YOUR ABS DAY</small><b>March 11</b><span>190 → 180 lbs · on pace</span></div>
+        </div>
+        <div class="s-row">
+          <div class="s-c"><small>CALORIES</small><b>2,100</b><div class="bar"><i style="width:8%;background:#ff6a5f"></i></div></div>
+          <div class="s-c"><small>PROTEIN</small><b>145 g</b><div class="bar"><i style="width:6%;background:#2fd17f"></i></div></div>
+        </div>
+        <div class="s-w"><div class="im"><small>TODAY · 50 MIN</small><b>Full body A</b></div>
+          <div class="ex"><span>Squat · Bench · Row</span><span>+3</span></div><div class="go">Start workout</div></div>
+        <div class="s-row" style="margin-top:6px"><div class="s-c" style="display:flex;align-items:center;gap:6px"><span style="font-size:14px">📸</span><b style="font-size:10px">Snap a meal</b></div><div class="s-c" style="display:flex;align-items:center;gap:6px"><span style="font-size:14px">⚖️</span><b style="font-size:10px">Weigh in</b></div></div>
+        <div class="s-tab"><span class="on">● Home</span><span>Food</span><span>Train</span><span>Progress</span><span>You</span></div>
+      </div></div>
+      <div class="chip g" style="left:4px;top:58px"><small>Abs Day</small>Mar 11</div>
+      <div class="chip" style="right:2px;top:110px"><small>Calories</small>2,100</div>
+      <div class="chip" style="left:0;top:228px"><small>Protein</small>145 g</div>
+      <div class="chip r" style="right:6px;top:300px"><small>Workouts</small>36 built</div>
+    </div>
+  </div>
+
+  <div class="sec"><h3>Everything in your plan</h3><span>Built for you</span></div>
+  <div class="vs">
+    <div class="vi"><div class="ic" style="background:#3a1d2a">🏋️</div><div class="tx"><b>36 workouts, built for your gym</b><span>3 a week · every set logged · beat last week</span></div><div class="ck">✓</div></div>
+    <div class="vi"><div class="ic" style="background:#3a2a1b">🍽️</div><div class="tx"><b>Meals from foods you like</b><span>2,100 calories · 145 g protein, done for you</span></div><div class="ck">✓</div></div>
+    <div class="vi"><div class="ic" style="background:#1b2a3a">📸</div><div class="tx"><b>Snap a meal, it logs itself</b><span>Eating out still counts</span></div><div class="ck">✓</div></div>
+    <div class="vi"><div class="ic" style="background:#1b3a2a">📉</div><div class="tx"><b>Weekly Adjust</b><span>Your numbers re-set every Sunday from your real weight</span></div><div class="ck">✓</div></div>
+    <div class="vi"><div class="ic" style="background:#2a1b3a">📆</div><div class="tx"><b>Your Abs Day, tracked</b><span>Countdown, trend line, progress photos side by side</span></div><div class="ck">✓</div></div>
+  </div>
+
+  <div class="sec" style="margin-top:22px"><h3>Your 12 weeks</h3><span>What you'll notice</span></div>
+  <div class="phs">
+    <div class="pc"><div class="abs6"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div><small>Week 4</small><b>186</b><span>Waist tighter</span></div>
+    <div class="pc"><div class="abs6"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><small>Week 8</small><b>182</b><span>Lines showing</span></div>
+    <div class="pc e"><div class="abs6"><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Mar 11</small><b>180</b><span>Abs Day</span></div>
+  </div>
+
+  <div class="saved"><i>✉️</i><span><b>Saved to fayboon3@gmail.com.</b> No password. Open it on any device.</span></div>
+
+  <div class="foot"><div class="cta">Start my 2 free weeks →</div><div class="fine"><b>$0 today</b> · cancel anytime</div></div>
+</div></div>
+</div>
