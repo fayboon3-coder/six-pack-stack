@@ -2021,10 +2021,15 @@ body.cov-on .logo-t{color:#fff}body.cov-on .top .by{color:#9aa3bd}body.cov-on .t
 .cov-date{font-size:clamp(46px,13vw,60px);font-weight:900;letter-spacing:-.04em;margin-top:4px;line-height:1.05;color:#fff}
 .cov-date b{color:#ff6a5f;filter:blur(8px);user-select:none}
 .cov-date .cd-m,.cov-date .cd-d{display:inline-block}
-.cov-date.cyc .cd-d{color:#ff6a5f}
+.cov-date .cd-m{display:inline-grid;vertical-align:bottom;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em;transition:width .8s}
+.cov-date .cd-i{grid-area:1/1;display:inline-block}
+.cov-date .cd-i.out{animation:cdOut .85s cubic-bezier(.65,0,.35,1) forwards}
+.cov-date .cd-i.in{animation:cdIn .85s cubic-bezier(.65,0,.35,1) both}
+@keyframes cdOut{to{transform:translateY(-70%);opacity:0;filter:blur(6px)}}
+@keyframes cdIn{from{transform:translateY(70%);opacity:0;filter:blur(6px)}to{transform:none;opacity:1;filter:none}}
 .cov-date{white-space:nowrap}.cov-date.cyc{font-size:clamp(38px,11.5vw,56px)}
 .cov-date .roll{animation:cdRoll .45s cubic-bezier(.2,.8,.2,1)}
-@keyframes cdRoll{from{transform:translateY(55%);opacity:0;filter:blur(3px)}to{transform:none;opacity:1;filter:none}}
+@keyframes cdRoll{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}
 .cov-ch .cov-en{width:16px;height:16px;background:#fff;border:3px solid #2fd17f;box-shadow:0 0 14px rgba(47,209,127,.8)}
 .cov-ch .cov-en::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid rgba(47,209,127,.6);animation:covP 1.6s ease-out infinite}
 @keyframes covP{from{transform:scale(.5);opacity:1}to{transform:scale(1.4);opacity:0}}
@@ -2811,7 +2816,7 @@ function covInner(){
   const A=absPlan(covGoal), mon=A.date.toLocaleDateString("en-US",{month:"long"});
   const d=covGoal==="muscle"?"M6 52 C 90 44, 200 22, 314 8":"M6 8 C 90 20, 180 40, 314 50", end=covGoal==="muscle"?[314,8]:[314,50], st=covGoal==="muscle"?[6,52]:[6,8];
   return `<div class="cov-k"><span><i></i>${A.muscle?"Your goal day":"Your Abs Day"}</span><em>${covTouched?A.wk+" weeks":"Tap your goal"}</em></div>
-    <div class="cov-date${covTouched?"":" cyc"}" id="covDate"><span class="cd-m">${covTouched?mon:"January"}</span> <span class="cd-d">${covTouched?`<b aria-hidden="true">${A.date.getDate()}</b>`:"14"}</span><span class="sr-only">, day hidden until you finish</span></div>
+    <div class="cov-date${covTouched?"":" cyc"}" id="covDate"><span class="cd-m"><span class="cd-i">${covTouched?mon:"January"}</span></span> <span class="cd-d">${covTouched?`<b aria-hidden="true">${A.date.getDate()}</b>`:`<b aria-hidden="true">14</b>`}</span><span class="sr-only">, day hidden until you finish</span></div>
     <div class="cov-ch" id="covCh" aria-hidden="true">
       <svg viewBox="0 0 320 110" preserveAspectRatio="none"><defs>
         <linearGradient id="covF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4f" stop-opacity=".34"/><stop offset=".7" stop-color="#ff5a4f" stop-opacity=".04"/><stop offset="1" stop-color="#ff5a4f" stop-opacity="0"/></linearGradient>
@@ -2845,9 +2850,10 @@ function covAnimate(){
     const el=document.getElementById("covDate"); if(!el||!el.classList.contains("cyc")){ clearInterval(covTick); return; }
     d.setDate(d.getDate()+5+Math.floor(Math.random()*9)); const lim=new Date(); lim.setDate(lim.getDate()+24*7); if(d>lim){ d=new Date(); d.setDate(d.getDate()+7); }
     const m=el.querySelector(".cd-m"), dd=el.querySelector(".cd-d"), nm=d.toLocaleDateString("en-US",{month:"long"});
-    if(m.textContent!==nm){ m.classList.remove("roll"); void m.offsetWidth; m.textContent=nm; m.classList.add("roll"); }
-    dd.classList.remove("roll"); void dd.offsetWidth; dd.textContent=d.getDate(); dd.classList.add("roll");
-  },1100);
+    const cur=m.querySelector(".cd-i:not(.out)");
+    if(cur&&cur.textContent!==nm){ cur.classList.add("out"); const n=document.createElement("span"); n.className="cd-i in"; n.textContent=nm; m.appendChild(n); setTimeout(()=>cur.remove(),900); }
+    dd.classList.remove("roll"); void dd.offsetWidth; dd.innerHTML=`<b aria-hidden="true">${d.getDate()}</b>`; dd.classList.add("roll");
+  },1400);
 }
 function wireCover(){
   covAnimate();
