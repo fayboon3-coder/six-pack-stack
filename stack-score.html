@@ -1710,6 +1710,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .gy-ph{display:flex;gap:6px;margin-top:8px}
 .gy-ph span{flex:1;height:30px;border-radius:9px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:12.5px;font-weight:800;color:#c7cde0}
 .gy-ph span.on{background:#fff;color:#141c33}
+.gy-ms{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.gy-ms div{background:rgba(255,255,255,.07);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.gy-ms span{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#9aa6c4;white-space:nowrap}
+.gy-ms b{font-size:16px;font-weight:900;color:#fff}
+.gy-ms .gy-bl{filter:blur(5px);color:#fff}.gy-ms .gy-goal{background:rgba(47,209,127,.16)}.gy-ms .gy-goal span{color:#7ff0b5}.gy-ms .gy-goal b{color:#7ff0b5}
+.gy-me{align-items:center}.gy-me img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none}.gy-me b{color:var(--ink)}
 .gy-lock{position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;background:#fff;color:#141c33;border-radius:99px;padding:9px 16px;font-size:13px;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.3)}
 .gy-body{margin-top:-58px;padding:0 max(16px,env(safe-area-inset-left,0px)) 48px;position:relative}
 .gy-card{align-self:stretch;text-align:left;background:#fff;border-radius:28px;padding:28px 22px 20px;box-shadow:0 24px 60px rgba(20,28,51,.14);display:flex;flex-direction:column;gap:14px;margin-top:20px}
@@ -1739,6 +1745,90 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .gy-card .gx-fine{order:7}.gy-card .gt-back{order:8}
 }
 @media (prefers-reduced-motion:reduce){.gy-line{animation:none;stroke-dashoffset:0}}
+
+/* email gate v3 (Dec 17): full navy, a locked calendar page, the path, then the email */
+body.gz-on{background:#141c33}body.gz-on .top{background:#141c33;border-bottom-color:transparent}body.gz-on .logo-t{color:#fff}body.gz-on .top .by{color:#9aa3bd}body.gz-on .top .by b{color:#fff}body.gz-on .legal{display:none}
+.gz{background:linear-gradient(180deg,#141c33 0%,#111833 100%);color:#fff;min-height:calc(100vh - 58px);padding:14px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.gz-in{max-width:460px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center}
+.gz-kick{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7ff0b5}
+.gz-h{margin-top:6px;font-size:clamp(27px,7.4vw,40px);line-height:1.05;font-weight:900;letter-spacing:-.035em;color:#fff;text-wrap:balance}
+.gz-cal{position:relative;margin-top:16px;width:170px;background:#fff;color:#141c33;border-radius:20px;overflow:hidden;transform:rotate(-3deg);box-shadow:0 26px 50px rgba(0,0,0,.45);animation:gzIn .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes gzIn{from{opacity:0;transform:rotate(-3deg) translateY(14px) scale(.94)}to{opacity:1;transform:rotate(-3deg)}}
+.gz-cal-top{background:#d0362f;color:#fff;font-size:13px;font-weight:900;letter-spacing:.16em;padding:9px 0}
+.gz-cal-day{font-size:78px;font-weight:900;line-height:1;letter-spacing:-.05em;padding:10px 0 4px}
+.gz-bl{filter:blur(9px);user-select:none;display:inline-block}
+.gz-cal-ft{font-size:13px;font-weight:700;color:#4a5470;padding:0 0 12px}.gz-cal-ft b{color:#1f9d5f}
+.gz-pad{position:absolute;top:44px;right:10px;width:30px;height:30px;border-radius:50%;background:#141c33;color:#fff;display:grid;place-items:center}
+.gz-path{align-self:stretch;margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.gz-path::before{content:"";position:absolute;left:12.5%;right:12.5%;top:6px;height:2px;background:linear-gradient(90deg,#fff,rgba(255,255,255,.25) 40%,rgba(255,255,255,.25) 70%,#2fd17f)}
+.gz-st{display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;min-width:0}
+.gz-st i{width:14px;height:14px;border-radius:50%;background:#2a3560;border:2px solid #4a5684}
+.gz-st:first-child i{background:#fff;border-color:#fff}
+.gz-end i{background:#2fd17f;border-color:#2fd17f;box-shadow:0 0 0 5px rgba(47,209,127,.2)}
+.gz-st span{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8f98b5;white-space:nowrap}
+.gz-st b{font-size:14px;font-weight:900;color:#fff;white-space:nowrap}
+.gz-st .gz-bl{filter:blur(5px)}.gz-end b,.gz-end span{color:#7ff0b5}
+.gz-form{align-self:stretch;margin-top:20px;display:flex;flex-direction:column;gap:10px;text-align:left}
+.gz-lbl{font-size:15px;font-weight:800;color:#fff;text-align:center}
+.gz-form input{width:100%;height:58px;border-radius:16px;border:2px solid transparent;background:#fff;color:#141c33;font:inherit;font-size:17px;font-weight:600;padding:0 18px;outline:0}
+.gz-form input:focus{border-color:#2fd17f}
+.gz-form .err{color:#ffb4ad;font-size:13.5px;font-weight:700;min-height:0;margin:-4px 0 0}
+.gz-form .err:empty{display:none}
+.gz-btn{height:58px;font-size:18px;border-radius:16px;box-shadow:0 14px 30px rgba(208,54,47,.45)}
+.gz-nm{background:none;border:0;color:#9aa3bd;font:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:2px 0;align-self:center}
+.gz-get{align-self:stretch;margin-top:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:16px 18px;text-align:left}
+.gz-get>b{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#9aa6c4}
+.gz-get ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.gz-get li{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:#fff}
+.gz-get .ico{color:#7ff0b5}
+.gz-me{margin-top:18px;display:flex;align-items:center;gap:12px;text-align:left;font-size:13.5px;color:#c7cde0;line-height:1.4}
+.gz-me img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;border:2px solid rgba(255,255,255,.2)}
+.gz-me b{color:#fff}
+.gz-back{color:#9aa3bd;margin-top:14px}
+@media (max-width:600px){.gz-cal{width:150px}.gz-cal-day{font-size:66px;padding:6px 0 2px}.gz-cal-top{padding:7px 0}.gz-pad{top:38px}}
+@media (prefers-reduced-motion:reduce){.gz-cal{animation:none}}
+/* split-flap date */
+.gz-flap{margin-top:16px;align-self:stretch;background:linear-gradient(180deg,#1d2750,#18204a);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:14px 12px 14px;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.gz-fk{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#9aa6c4}
+.gz-fl{display:flex;justify-content:center;gap:10px;margin-top:10px}
+.gz-fg{display:flex;gap:3px}
+.gz-c{position:relative;width:34px;height:52px;border-radius:7px;background:linear-gradient(180deg,#2c3766 0 50%,#26305c 50% 100%);display:grid;place-items:center;font-size:32px;font-weight:900;color:#fff;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25);animation:gzFlip .5s cubic-bezier(.3,.7,.3,1) both;transform-origin:50% 50%}
+.gz-c::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:rgba(0,0,0,.45)}
+.gz-c em{font-style:normal}
+.gz-fd .gz-c{background:linear-gradient(180deg,#d0362f 0 50%,#bd2f29 50% 100%)}
+.gz-fd .gz-bl{filter:blur(7px)}
+@keyframes gzFlip{0%{transform:rotateX(90deg);opacity:0}60%{transform:rotateX(-12deg);opacity:1}100%{transform:none}}
+.gz-fs{margin-top:10px;font-size:13.5px;font-weight:700;color:#c7cde0}.gz-fs b{color:#fff}.gz-fs i{font-style:normal;color:#7ff0b5}
+@media (max-width:380px){.gz-c{width:30px;height:46px;font-size:28px}.gz-fl{gap:7px}}
+@media (prefers-reduced-motion:reduce){.gz-c{animation:none}}
+/* goal cards: big, colored, one tap */
+.gcards{display:flex;flex-direction:column;gap:10px}
+.opt.gcard{position:relative;display:flex;align-items:center;gap:14px;padding:16px 16px;border:0;border-radius:18px;color:#fff;text-align:left;overflow:hidden;box-shadow:0 10px 22px rgba(20,28,51,.16);transition:transform .15s,box-shadow .15s}
+.opt.gcard::before{content:"";position:absolute;right:-30px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.1)}
+.gc-fat{background:linear-gradient(120deg,#ff7a45,#d0362f)}
+.gc-cut{background:linear-gradient(120deg,#2b3a78,#141c33)}
+.gc-muscle{background:linear-gradient(120deg,#2fbf7a,#13774a)}
+.gc-recomp{background:linear-gradient(120deg,#6a5cff,#3a33b8)}
+.gc-ic{flex:none;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center;position:relative}
+.gc-ic .ico{width:26px;height:26px;stroke:#fff}
+.gc-t{flex:1;min-width:0;position:relative}
+.gc-t b{display:block;font-size:19px;font-weight:900;letter-spacing:-.01em}
+.gc-t small{display:block;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.85);margin:0}
+.gc-wk{position:relative;text-align:right;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.85);line-height:1.1}
+.gc-wk strong{display:block;font-size:28px;color:#fff;letter-spacing:-.02em}
+.gc-ok{position:absolute;inset:0;display:grid;place-items:center;background:rgba(20,28,51,.55);opacity:0;transition:opacity .2s}
+.gc-ok .ico{width:40px;height:40px;stroke:#fff;stroke-width:3}
+.opt.gcard[aria-pressed="true"]{transform:scale(.98);box-shadow:0 0 0 3px #fff,0 0 0 5px #141c33}
+.opt.gcard[aria-pressed="true"] .gc-ok{opacity:1}
+.opt.gcard:active{transform:scale(.97)}
+/* goal tiles with a timeline */
+.gt-ch{position:relative;display:block;width:100%;height:54px;border-radius:12px;background:var(--bg);margin-bottom:8px;overflow:hidden}
+.gt-ch svg{position:absolute;inset:6px 10px 4px 8px;width:calc(100% - 18px);height:calc(100% - 10px);overflow:visible}
+.gt-ch path{fill:none;stroke-width:3.5;stroke-linecap:round}
+.gl-r{stroke:#d0362f}.gl-g{stroke:#1f9d5f}.gl-d{fill:#1f9d5f;stroke:#fff;stroke-width:2}
+.gt-ch em{position:absolute;left:8px;bottom:5px;font-style:normal;font-size:11px;font-weight:800;color:var(--mute);background:#fff;border-radius:6px;padding:1px 6px}
+.tile[aria-pressed="true"] .gt-ch{background:#fff}
+.tiles.t4 .opt.tile{padding:12px 10px 14px}
 
 /* cover (Dec 17): navy, the Abs Day card on the first screen */
 body.cov-on .top{background:#141c33;border-bottom-color:transparent}
@@ -1803,6 +1893,16 @@ const GOALS = [
   {v:"muscle", t:"Build muscle",                       s:"Get bigger and stronger",   i:"dumbbell"},
   {v:"recomp", t:"Build muscle and lose fat",          s:"Both at the same time",     i:"recomp"}
 ];
+/* goal tiles: each one shows its own timeline, so picking feels like choosing a path */
+function GOAL_TILES(){
+  const P={fat:"M6 8 C30 10 52 24 94 36",cut:"M6 20 C34 22 60 30 94 36",muscle:"M6 36 C34 34 60 22 94 8",recomp:null};
+  const T={fat:["Lose fat","20+ lbs to lose"],cut:["Show my abs","The last 10 lbs"],muscle:["Build muscle","Bigger and stronger"],recomp:["Both","Lose fat, add muscle"]};
+  return GOALS.map(g=>{ const A=absPlan(g.v), end=g.v==="muscle"?[94,8]:[94,36];
+    const lines=g.v==="recomp"?`<path d="M6 10 C34 14 60 28 94 34" class="gl-r"/><path d="M6 34 C34 32 60 22 94 12" class="gl-g"/><circle cx="94" cy="34" r="4" class="gl-d"/><circle cx="94" cy="12" r="4" class="gl-d"/>`
+      :`<path d="${P[g.v]}" class="${g.v==="muscle"?"gl-g":"gl-r"}"/><circle cx="${end[0]}" cy="${end[1]}" r="4.5" class="gl-d"/>`;
+    return {v:g.v,t:T[g.v][0],s:T[g.v][1],i:{fat:"flame",cut:"abs",muscle:"dumbbell",recomp:"recomp"}[g.v],wk:A.wk,html:`<span class="gt-ch"><svg viewBox="0 0 100 44" aria-hidden="true">${lines}</svg><em>${A.wk} wks</em></span>`};
+  });
+}
 const GOAL_TEXT = {fat:"lose a lot of fat", cut:"lose the last 10 lbs and show your abs", muscle:"build muscle", recomp:"build muscle and lose fat"};
 const SPLITS = [
   {v:"full",  t:"Full body",       s:"Every muscle, every session"},
@@ -1814,7 +1914,7 @@ const SPLITS = [
 const SPLIT_NAME = Object.fromEntries(SPLITS.map(s=>[s.v,s.t]));
 /* 5 questions. Sub-questions each get their own small icon. */
 const STEPS = [
-  {id:"goal", label:"Your goal", q:"What's your goal?", i:"target"},
+  {id:"goal", label:"Your goal", q:"What's your goal?", i:"target", tiles:true, hint:"Tap yours and see your date."},
   {id:"weight", label:"About you", q:"What do you weigh right now?", i:"scale", hint:"Drag the ruler. Roughly is fine."},
   {id:"days", label:"How you train", q:"How many days a week do you lift?", i:"calendar", tiles:true, opts:[{v:"0–1",t:"0–1",s:"Just starting",e:"🛋️"},{v:"2–3",t:"2–3",s:"A couple a week",e:"🏋️"},{v:"4–5",m:"4–6",t:"4–5",s:"Most days",e:"💪"},{v:"6+",m:"4–6",t:"6+",s:"Every day",e:"🔥"}]},
   {id:"prog", label:"How you train", q:"Are your lifts going up?", i:"trend", hint:"A little more weight, or a few more reps, over time.", tiles:true,
@@ -2085,7 +2185,7 @@ async function sendToKit(r){
 
 /* ---------- navigation ---------- */
 const GATE = STEPS.length+1, CALC = STEPS.length+2, RES = STEPS.length+3;
-function render(){ app.classList.remove("has-sb"); document.body.classList.remove("cov-on");
+function render(){ app.classList.remove("has-sb"); document.body.classList.remove("cov-on","gz-on");
   const s=state.step;
   if(s===0) return renderStart();
   if(s<=STEPS.length) return renderStep(s-1);
@@ -2099,7 +2199,7 @@ function progress(i){
   const g=state.a.goal, A=g?absPlan(g,state.a):null;
   const mon=A?A.date.toLocaleDateString("en-US",{month:"long"}):"", day=A?A.date.getDate():"", yr=A?A.date.getFullYear():"";
   const bar=A?`<div class="qad"><span class="qad-l">🔒</span><div class="qad-t"><span class="qad-k">Your ${A.muscle?"goal day":"Abs Day"}</span><span class="qad-d">${mon} <b>${day<10?"0"+day:day}</b>, ${yr}</span></div><div class="qad-w"><strong>${A.wk}</strong>weeks out</div></div>`
-    :`<div class="qad"><span class="qad-l">🔒</span><div class="qad-t"><span class="qad-k">Your Abs Day</span><span class="qad-d">Answer to find it</span></div></div>`;
+    :`<div class="qad"><span class="qad-l">🔒</span><div class="qad-t"><span class="qad-k">Your Abs Day</span><span class="qad-d">Pick a goal to see it</span></div></div>`;
   const note=state.note?`<div class="qnote">✓ ${esc(state.note)}</div>`:""; state.note="";
   return `${bar}<div class="qsteps" aria-label="Question ${i+1} of ${n}">${STEPS.map((x,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</div><div class="qmeta"><span>${i+1} of ${n}</span><span>about ${left} sec left</span></div>${note}`;
 }
@@ -2681,7 +2781,7 @@ const optBtn = (v,t,s,icon,pressed,attr="") => `<button type="button" class="opt
 function renderStep(i){
   const S=STEPS[i];
   window.spsTrack&&spsTrack("ss_step",{n:i+1},true);
-  if(S.id==="goal") return renderChoice(i, GOALS.map(g=>({v:g.v,t:g.t,s:g.s,i:g.i})), "goal");
+  if(S.id==="goal") return renderChoice(i, GOAL_TILES(), "goal");
   if(S.id==="weight") return renderWeight(i);
   if(S.id==="split") return renderChoice(i, SPLITS.map(o=>({v:o.v,t:o.t,s:o.s})), "split");
   if(S.id==="supps") return state.pickOpen ? renderPick(i) : renderYN(i);
@@ -2694,7 +2794,10 @@ function renderChoice(i, opts, key){
   app.innerHTML = `<div class="quiz gut"><div class="qwrap">${progress(i)}
   <section class="qcard fade">
     ${qhead(S)}
-    ${S.tiles?`<div class="tiles t${opts.length}">${opts.map(o=>`<button type="button" class="opt tile" data-v="${esc(o.v)}" aria-pressed="${(state.a[key+"_t"]||cur)===o.v}"><span class="te">${o.e}</span><b>${esc(o.t)}</b><small>${esc(o.s)}</small></button>`).join("")}</div>`
+    ${key==="goal"?`<div class="gcards">${opts.map(o=>`<button type="button" class="opt gcard gc-${o.v}" data-v="${esc(o.v)}" aria-pressed="${cur===o.v}">
+        <span class="gc-ic">${ico(o.i)}</span><span class="gc-t"><b>${esc(o.t)}</b><small>${esc(o.s)}</small></span>
+        <span class="gc-wk"><strong>${o.wk}</strong>weeks</span><span class="gc-ok">${ico("check")}</span></button>`).join("")}</div>`
+    :S.tiles?`<div class="tiles t${opts.length}">${opts.map(o=>`<button type="button" class="opt tile" data-v="${esc(o.v)}" aria-pressed="${(state.a[key+"_t"]||cur)===o.v}">${o.html||`<span class="te">${o.e}</span>`}<b>${esc(o.t)}</b><small>${esc(o.s)}</small></button>`).join("")}</div>`
       :`<div class="opts">${opts.map(o=>optBtn(o.v,o.t,o.s,o.i,cur===o.v)).join("")}</div>`}
     <div><button class="link" id="back">← Back</button></div>
   </section></div></div>`;
@@ -2702,7 +2805,7 @@ function renderChoice(i, opts, key){
     const before=state.a.goal?absPlan(state.a.goal,state.a).wk:0;
     const o=opts.find(x=>x.v===b.dataset.v)||{}; state.a[key]=o.m||b.dataset.v; state.a[key+"_t"]=b.dataset.v; state.note=noteFor(key,b.dataset.v,before);
     app.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
-    setTimeout(()=>go(state.step+1),180);
+    setTimeout(()=>go(state.step+1),key==="goal"?420:180);
   });
   document.getElementById("back").onclick=()=>go(state.step-1);
 }
@@ -2861,6 +2964,7 @@ function aRing(id,size,stroke,pct,col){ const r=(size-stroke)/2, C=2*Math.PI*r;
 const TONE_COL={low:"#d0362f",mid:"#e0a21b",high:"#1f9d5f"};
 
 function renderGate(){
+  if(/[?&]gz\b/.test(location.search)) return renderGateNew();
   window.spsTrack&&spsTrack("ss_gate",{},true);
   const pre=computeResult(), S=pre.S, a=state.a, P=pre.plan, M=macros(P);
   const nV=S.verdicts.length+(state.other.trim()?1:0), nBad=S.verdicts.filter(v=>v.k==="skip"||v.k==="risk").length;
@@ -2914,6 +3018,81 @@ function renderGate(){
       </form>
     </div>
   </div>`;
+  document.getElementById("back").onclick=()=>{ state.pickOpen=!!state.takes; go(STEPS.length); };
+  document.getElementById("gate").onsubmit=e=>{
+    e.preventDefault();
+    const nm=document.getElementById("name").value.trim(), em=document.getElementById("email").value.trim(), err=document.getElementById("err");
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){err.textContent="Enter a valid email so I can send your plan.";return;}
+    state.name=nm?nm.charAt(0).toUpperCase()+nm.slice(1):""; state.email=em;
+    state.result=computeResult();
+    // Hand the answers to the app on this same site, so the plan builder starts pre-filled and never asks for the email again.
+    // train/style/prog/weekend keep the older values the app already understands.
+    const appGoal={fat:"Lose fat and see my abs",cut:"Lose fat and see my abs",muscle:"Build muscle",recomp:"Both"}[a.goal];
+    try{ localStorage.setItem("sps_stackscore", JSON.stringify({name:state.name,email:em,goal:appGoal,goalKey:a.goal||"",
+      train:a.days==="4–6"?"4+":a.days, days:a.days, split:a.split||"",
+      style:a.split==="none"?"Weights, I wing it":"Weights, a set plan",
+      prog:a.prog==="yes"?"Yes, I track it":"Not really", progRaw:a.prog||"",
+      protein:a.protein||"", cals:a.cals||"", out:a.out||"",
+      weekend:{"Same as weekdays":"On track","A bit looser":"A bit loose"}[a.weekend]||a.weekend||"",
+      weight:a.weight||"", stack:[...state.picked],score:state.result.score,at:Date.now()})); }catch(x){}
+    state.sending = sendToKit(state.result).then(ok=>state.sent=ok);
+    window.spsTrack&&spsTrack("ss_done",{score:state.result.score,goal:a.goal||"",picked:state.picked.size});
+    go(CALC);
+  };
+}
+function renderGateNew(){
+  window.spsTrack&&spsTrack("ss_gate",{},true);
+  const pre=computeResult(), S=pre.S, a=state.a, P=pre.plan, M=macros(P);
+  const nV=S.verdicts.length+(state.other.trim()?1:0), nBad=S.verdicts.filter(v=>v.k==="skip"||v.k==="risk").length;
+  const g=GOALS.find(x=>x.v===a.goal), d0=P.week.days[0];
+  const blur=t=>`<span class="gx-bl">${t}</span>`;
+  const A=pre.abs, wNow=+a.weight||0, wGoal=wNow?(A.muscle?wNow+(A.gain||6):wNow-A.lbs):0;
+  const W=320,H=120,top=14,bot=100,px=8, pts=[];
+  for(let i=0;i<=24;i++){ const t=i/24, e=A.muscle?t:1-Math.pow(1-t,1.35); pts.push([px+t*(W-2*px), A.muscle?bot-e*(bot-top):top+e*(bot-top)]); }
+  const dP=pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" "), end=pts[24];
+  const [mon]=A.long.split(" ");
+  const dd=A.date.getDate(), yr=A.date.getFullYear(), goalW=wNow?Math.round(wGoal):0;
+  const ms=[Math.round(A.wk/3),Math.round(A.wk*2/3)].map(w=>{ const ch=(A.muscle?(A.gain||6):A.lbs)*w/A.wk; return {w,v:wNow?Math.round(A.muscle?wNow+ch:wNow-ch)+" lbs":(A.muscle?"+":"−")+Math.round(ch)+" lbs"}; });
+  app.innerHTML = `<div class="gz fade">
+    <div class="gz-in">
+      <span class="gz-kick">${ico("check","sm")} Your plan is built</span>
+      <h2 class="gz-h">You're ${A.wk} weeks from ${A.muscle?"your goal":"abs"}.</h2>
+      <div class="gz-flap" aria-label="Your ${A.word}, locked until you add your email">
+        <div class="gz-fk">${ico("lock","sm")} Your ${A.word}</div>
+        <div class="gz-fl">
+          ${[mon.slice(0,3).toUpperCase(),"__D",String(yr)].map((g,gi)=>`<div class="gz-fg${gi===1?" gz-fd":""}">${(g==="__D"?String(dd).padStart(2,"0"):g).split("").map((c,ci)=>`<span class="gz-c" style="animation-delay:${(gi*3+ci)*70}ms"><em class="${gi===1?"gz-bl":""}">${c}</em></span>`).join("")}</div>`).join("")}
+        </div>
+        <div class="gz-fs"><b>${A.wk*7} days</b> away${wNow?` · ${wNow} → <i>${goalW} lbs</i>`:""}</div>
+      </div>
+      <div class="gz-path" aria-hidden="true">
+        <div class="gz-st"><i></i><span>Today</span><b>${wNow?wNow+" lbs":"Week 1"}</b></div>
+        ${ms.map(m=>`<div class="gz-st"><i></i><span>Week ${m.w}</span><b class="gz-bl">${m.v}</b></div>`).join("")}
+        <div class="gz-st gz-end"><i></i><span>${A.word}</span><b>${goalW?goalW+" lbs":A.wk+" wks"}</b></div>
+      </div>
+      <form id="gate" class="gz-form" novalidate>
+        <label for="email" class="gz-lbl">Where should I send it?</label>
+        <input type="email" id="email" autocomplete="email" inputmode="email" placeholder="Your email" value="${esc(state.email)}" required>
+        <div class="err" id="err" role="alert"></div>
+        <button class="btn full gz-btn" id="show" type="submit">Unlock my ${A.word} <b aria-hidden="true">→</b></button>
+        <button type="button" class="gz-nm" id="nmTog" ${state.name?"hidden":""}>+ Add your first name</button>
+        <input type="text" id="name" class="gz-name" autocomplete="given-name" placeholder="First name (optional)" value="${esc(state.name)}" ${state.name?"":"hidden"}>
+      </form>
+      <div class="gz-get">
+        <b>Unlocks right now</b>
+        <ul>
+          <li>${ico("calendar","sm")}Your exact ${A.word}</li>
+          <li>${ico("trend","sm")}Your week-by-week path</li>
+          <li>${ico("flame","sm")}${P.kcal?"Your calories and protein":"Your calorie targets"}</li>
+          <li>${ico("dumbbell","sm")}${P.week.days.length} workouts, sets and reps</li>
+          <li>${ico("plate","sm")}A full day of eating</li>
+        </ul>
+      </div>
+      <p class="gz-me"><img src="/boon.jpg" alt="" width="40" height="40"><span><b>I'll send it myself.</b> Free, no spam, and I never sell your email. Boon</span></p>
+      <button class="link gz-back" id="back" type="button">← Back</button>
+    </div>
+  </div>`;
+  document.body.classList.add("gz-on");
+  document.getElementById("nmTog").onclick=e=>{ e.currentTarget.hidden=true; const n=document.getElementById("name"); n.hidden=false; n.focus(); };
   document.getElementById("back").onclick=()=>{ state.pickOpen=!!state.takes; go(STEPS.length); };
   document.getElementById("gate").onsubmit=e=>{
     e.preventDefault();
