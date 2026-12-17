@@ -1452,8 +1452,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ah-tab[aria-selected="true"]{background:#fff;color:var(--ink)}
 .ah-date{display:flex;flex-direction:column;gap:2px}
 .ah-date small{font-size:13px;font-weight:700;color:#aeb6cf}
-.ah-date b{font-size:64px;font-weight:900;letter-spacing:-.04em;line-height:1;animation:ahIn .5s cubic-bezier(.2,.8,.2,1)}
-.ah-date b span{font-size:22px;color:#8f98b5;letter-spacing:-.01em}
+.ah-date b{font-size:80px;font-weight:900;letter-spacing:-.04em;line-height:1;animation:ahIn .5s cubic-bezier(.2,.8,.2,1)}
+.ah-date b span{font-size:24px;color:#8f98b5;letter-spacing:-.01em}
 .ah-date em{font-style:normal;font-size:13.5px;font-weight:700;color:#ffb4ad}
 @keyframes ahIn{from{opacity:0;transform:translateY(8px)}}
 .ah-chart{background:rgba(255,255,255,.04);border-radius:18px;padding:10px 10px 8px}
@@ -2344,170 +2344,49 @@ function appArt(){
   </div>`;
 }
 
-/* ---------- hero graphic: an abs-date calculator. Pick a goal, slide your weight, drag through the weeks. ---------- */
+/* ---------- hero graphic: your abs date, live by goal (example weights; the real date comes from their answers) ---------- */
 const AH_GOALS=[["cut","Last 10 lbs"],["fat","20+ lbs"],["recomp","Both"],["muscle","Build muscle"]];
-const AH_LOSS={cut:10,fat:20,recomp:10,muscle:-6};
-const ah={goal:"cut",w:190,wk:0,played:false,timer:null,touched:false};
-function ahNums(){
-  const A=absPlan(ah.goal), w0=ah.w, w1=ah.w-AH_LOSS[ah.goal];
-  const kcal=Math.max(1500,r50(w0*14.5+({fat:-500,cut:-400,muscle:250,recomp:-300}[ah.goal]||0)));
-  const pro=Math.min(240,r5(w0*({fat:.8,cut:1,muscle:.9,recomp:1}[ah.goal]||.9)));
-  return {A,w0,w1,kcal,pro,n:A.wk};
-}
-const ahAt=(N,i)=>{ const t=i/N.n, e=N.A.muscle?t:1-Math.pow(1-t,1.35); return N.w0+(N.w1-N.w0)*e; };
-const AH_X=i=>14+i*292;
-function ahSvg(N){
-  const W=320, top=16, bot=104, lo=Math.min(N.w0,N.w1)-1.5, hi=Math.max(N.w0,N.w1)+1.5, y=v=>top+(hi-v)/(hi-lo)*(bot-top), x=i=>AH_X(i/N.n);
-  const pts=[]; for(let i=0;i<=N.n;i++) pts.push([x(i),y(ahAt(N,i))]);
+const AH_W={cut:[190,180],fat:[215,195],recomp:[190,180],muscle:[170,176]};
+let ahGoal="cut";
+function ahChart(g){
+  const A=absPlan(g), [w0,w1]=AH_W[g], n=A.wk, W=320, H=150, px=10, top=18, bot=118;
+  const lo=Math.min(w0,w1)-2, hi=Math.max(w0,w1)+2, y=v=>top+(hi-v)/(hi-lo)*(bot-top), x=i=>px+i/n*(W-2*px);
+  const pts=[]; for(let i=0;i<=n;i++){ const t=i/n, e=g==="muscle"?t:1-Math.pow(1-t,1.35); pts.push([x(i),y(w0+(w1-w0)*e)]); }
   const d=pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" ");
-  const k=ah.wk, cx=x(k), cy=y(ahAt(N,k)), done=pts.slice(0,k+1).map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" ");
-  const marks=[[N.n/6,"Start"],[N.n/2,"Stack"],[5*N.n/6,N.A.muscle?"Build":"Six-Pack"]];
-  return `<svg class="ah-svg" viewBox="0 0 ${W} 128" aria-hidden="true">
-    <defs><linearGradient id="ahG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4f" stop-opacity=".32"/><stop offset="1" stop-color="#ff5a4f" stop-opacity="0"/></linearGradient></defs>
-    ${[0,1,2,3].map(j=>`<line x1="14" x2="306" y1="${top+j*(bot-top)/3}" y2="${top+j*(bot-top)/3}" stroke="rgba(255,255,255,.06)"/>`).join("")}
-    <path d="${d} L ${x(N.n)} ${bot} L ${x(0)} ${bot} Z" fill="url(#ahG)" opacity=".55"/>
-    <path d="${d}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2.5" stroke-dasharray="4 5" stroke-linecap="round"/>
-    ${k?`<path d="${done}" fill="none" stroke="#ff5a4f" stroke-width="3.5" stroke-linecap="round"/>`:""}
-    ${marks.map(([i,t])=>`<text x="${x(i)}" y="${bot+20}" text-anchor="middle" class="ah-ph">${t}</text>`).join("")}
-    <line x1="${cx}" x2="${cx}" y1="${top-6}" y2="${bot}" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
-    <circle cx="${x(N.n)}" cy="${y(N.w1)}" r="6" fill="#22c37a"/>
-    <circle cx="${cx}" cy="${cy}" r="9" fill="#ff5a4f" stroke="#fff" stroke-width="3"/>
-  </svg>`;
-}
-function ahPack(p){ // the six-pack lights up as you go
-  const lit=Math.round(p*6);
-  return `<svg class="ah-pack" viewBox="0 0 64 92" aria-hidden="true">${[0,1,2,3,4,5].map(i=>{const r=Math.floor(i/2),c=i%2,on=i<lit;return `<rect x="${4+c*30}" y="${4+r*30}" width="26" height="26" rx="8" class="${on?"on":""}"/>`;}).join("")}</svg>`;
-}
-function ahPaint(){
-  const N=ahNums(), el=document.getElementById("ahIn"); if(!el) return;
-  const k=ah.wk, p=k/N.n, wNow=ahAt(N,k);
-  el.querySelector(".ah-date b").innerHTML=`${N.A.short}<span>, ${N.A.date.getFullYear()}</span>`;
-  el.querySelector(".ah-date small").textContent=N.A.muscle?"Your goal date":"Your abs date";
-  el.querySelector(".ah-date em").textContent=`${N.n} weeks · ${N.A.muscle?"about +"+N.A.gain+" lbs of size":"about "+N.A.rate+" lb of fat a week"}`;
-  el.querySelector(".ah-chart").innerHTML=ahSvg(N);
-  el.querySelector(".ah-packw").innerHTML=ahPack(p)+`<small>${N.A.muscle?(k?`+${(wNow-N.w0).toFixed(1)} lbs`:"Today"):(Math.round(p*6)?`${Math.round(p*6)} of 6`:"Hidden")}</small>`;
-  el.querySelector(".ah-wk").innerHTML=`<b>${k?`Week ${k}`:"Today"}</b><span>${Math.round(wNow)} lbs</span>`;
-  el.querySelector("#ahWv").textContent=ah.w;
-  el.querySelector(".ah-stats").innerHTML=`<div><small>Calories</small><b>${N.kcal.toLocaleString("en-US")}</b></div><div><small>Protein</small><b>${N.pro} g</b></div><div><small>Goal weight</small><b>${N.w1} lbs</b></div>`;
-  el.querySelectorAll("[data-ahg]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.ahg===ah.goal)));
-  const r=el.querySelector("#ahW"); r.style.setProperty("--v",((ah.w-130)/(280-130)*100)+"%");
+  const area=d+` L ${x(n)} ${bot} L ${x(0)} ${bot} Z`;
+  const ph=[["Start",0,1/3],["Stack",1/3,2/3],[g==="muscle"?"Build":"Six-Pack",2/3,1]];
+  const end=pts[n];
+  return `<svg class="ah-svg" viewBox="0 0 ${W} 150" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="ahG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4f" stop-opacity=".35"/><stop offset="1" stop-color="#ff5a4f" stop-opacity="0"/></linearGradient></defs>
+    ${ph.map(([t,a0,a1],i)=>`<rect x="${x(n*a0)}" y="${bot+8}" width="${x(n*a1)-x(n*a0)-3}" height="22" rx="6" fill="rgba(255,255,255,${.06+i*.04})"/><text x="${(x(n*a0)+x(n*a1))/2}" y="${bot+23}" text-anchor="middle" class="ah-ph">${t}</text>`).join("")}
+    <path d="${area}" fill="url(#ahG)"/>
+    <path d="${d}" class="ah-line" fill="none" stroke="#ff5a4f" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="4.5" fill="#fff"/>
+    <circle cx="${end[0]}" cy="${end[1]}" r="7" fill="#22c37a" class="ah-end"/><circle cx="${end[0]}" cy="${end[1]}" r="3" fill="#fff"/>
+  </svg>
+  <div class="ah-ax"><span>Today · ${w0} lbs</span><span>${A.short} · ${w1} lbs</span></div>`;
 }
 function ahInner(){
-  return `<div class="ah-tabs" role="tablist" aria-label="Pick a goal">${AH_GOALS.map(([v,t])=>`<button type="button" role="tab" class="ah-tab" data-ahg="${v}" aria-selected="${v===ah.goal}">${t}</button>`).join("")}</div>
-    <label class="ah-w"><span>Your weight <b><i id="ahWv">${ah.w}</i> lbs</b></span><input id="ahW" type="range" min="130" max="280" step="1" value="${ah.w}" aria-label="Your weight in pounds"></label>
-    <div class="ah-mid"><div class="ah-date"><small>Your abs date</small><b></b><em></em></div><div class="ah-packw"></div></div>
-    <div class="ah-scrub"><div class="ah-wk"></div><div class="ah-chart" id="ahChart"></div><p class="ah-hint">Drag along the line to see each week</p></div>
-    <div class="ah-stats"></div>
-    <button type="button" class="btn ah-cta" data-ahstart>Get my exact date <b aria-hidden="true">→</b></button>`;
+  const A=absPlan(ahGoal);
+  return `<div class="ah-tabs" role="tablist" aria-label="Pick a goal">${AH_GOALS.map(([v,t])=>`<button type="button" role="tab" class="ah-tab" data-ahg="${v}" aria-selected="${v===ahGoal}">${t}</button>`).join("")}</div>
+    <div class="ah-date"><small>${A.muscle?"Your goal date":"Your abs date"}</small><b>${A.short}<span>, ${A.date.getFullYear()}</span></b><em>${A.wk} weeks · ${A.muscle?"about +"+A.gain+" lbs of size":"about "+A.rate+" lb of fat a week"}</em></div>
+    <div class="ah-chart">${ahChart(ahGoal)}</div>
+    <button type="button" class="btn ah-cta" data-ahstart>Get my exact date <b aria-hidden="true">→</b></button>
+    <p class="ah-fine">Example for a ${AH_W[ahGoal][0]} lb guy. Yours comes from your answers.</p>`;
 }
-/* ---------- hero graphic: a progress photo that changes as you drag toward your abs date (real client photos) ---------- */
-const PG_GOALS=[["cut","Last 10 lbs"],["fat","20+ lbs"],["recomp","Both"],["muscle","Build muscle"]];
-const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
-const pgS={goal:"cut",p:0,timer:null,touched:false};
 function absHero(){
-  return `<div class="pgx">
-    <div class="pgx-goals" role="tablist" aria-label="Pick your goal">${PG_GOALS.map(([v,t])=>`<button type="button" role="tab" class="pgx-g" data-pgg="${v}" aria-selected="${v===pgS.goal}">${t}</button>`).join("")}</div>
-    <div class="pgx-card" id="pgxCard">
-      <div class="pgx-top"><span class="pgx-k"><i></i>Progress photo</span><span class="pgx-d" id="pgxDate">Today</span></div>
-      <div class="pgx-photo fig">
-        <svg id="figSvg" viewBox="0 0 300 360" aria-label="Illustration of a guy getting leaner until his abs show"></svg>
-        <span class="pgx-wk" id="pgxWk">Week 0</span>
-        <span class="pgx-bf" id="pgxBf">Body fat ~22%</span>
-        <div class="pgx-stamp" id="pgxStamp" aria-hidden="true"><small id="pgxLbl">Your abs day</small><b id="pgxMon">March</b><em>?</em></div>
-      </div>
-      <div class="pgx-tl" id="pgxTl" aria-label="Drag through the weeks">
-        <div class="pgx-track"><u id="pgxFill"></u><span class="pgx-knob" id="pgxKnob"></span></div>
-        <div class="pgx-ends"><span>Today</span><span id="pgxEnd">Your abs day</span></div>
-      </div>
-    </div>
-    <button type="button" class="btn pgx-cta" data-pgstart>Reveal my exact date <b aria-hidden="true">→</b></button>
-    <p class="pgx-fine">Illustration. Your date comes from your answers.</p>
+  return `<div class="ah">
+    <div class="ah-card" id="ahCard"><div class="ah-top"><span class="ah-k"><i></i>Abs date preview</span><span class="ah-try">Tap a goal</span></div><div id="ahIn">${ahInner()}</div></div>
+    <div class="fl ah-f1" aria-hidden="true"><span class="fl-i">${ico("check")}</span><span><b>Week 1 plan included</b><small>Calories, workouts, meals</small></span></div>
   </div>`;
 }
-/* the illustrated guy: one outline that morphs from soft to lean, abs fade in near the end */
-const FIG={ // right half of the body, [x,y] soft then lean; mirrored around x=150
-  torso:[[[163,96],[163,96]],[[198,108],[206,104]],[[221,124],[230,120]],[[216,150],[220,144]],[[222,178],[214,168]],[[232,214],[204,206]],[[230,246],[200,240]],[[222,268],[206,268]]],
-  arm:[[[221,124],[230,120]],[[238,140],[246,134]],[[244,190],[248,182]],[[244,240],[244,232]],[[236,286],[236,282]],[[224,288],[224,284]],[[224,240],[226,234]],[[222,188],[222,186]],[[216,150],[220,144]]]
-};
-const lerpP=(a,t)=>a.map(([s,l])=>[s[0]+(l[0]-s[0])*t,s[1]+(l[1]-s[1])*t]);
-function smooth(pts,closed){ // Catmull-Rom to cubic Bezier
-  const P=closed?[pts[pts.length-1],...pts,pts[0],pts[1]]:[pts[0],...pts,pts[pts.length-1]];
-  let d=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
-  for(let i=1;i<P.length-2;i++){ const p0=P[i-1],p1=P[i],p2=P[i+1],p3=P[i+2];
-    d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`; }
-  return d+(closed?"Z":"");
-}
-const mir=pts=>pts.map(([x,y])=>[300-x,y]);
-function figSvg(t){
-  const R=lerpP(FIG.torso,t), body=[...R,...mir(R).reverse()];
-  const A=lerpP(FIG.arm,t);
-  const ab=Math.max(0,Math.min(1,(t-.45)/.5)), pec=.25+.6*t, belly=1-t;
-  const hipY=268, hipX=R[R.length-1][0];
-  const pads=[[184,203],[206,226],[229,250]].map(([y0,y1],r)=>[[152,y0,24,y1-y0-3],[124,y0,24,y1-y0-3]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9"/>`).join("")).join("");
-  return `<defs>
-      <radialGradient id="fgBg" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#eef0f5"/><stop offset="1" stop-color="#c9ced9"/></radialGradient>
-      <linearGradient id="fgSkin" x1="0" x2="1"><stop offset="0" stop-color="#c98b68"/><stop offset=".32" stop-color="#e2a582"/><stop offset=".6" stop-color="#e8ad8a"/><stop offset="1" stop-color="#c4845f"/></linearGradient>
-      <linearGradient id="fgArm" x1="0" x2="1"><stop offset="0" stop-color="#c4845f"/><stop offset=".5" stop-color="#dc9f7c"/><stop offset="1" stop-color="#bf7f5b"/></linearGradient>
-      <radialGradient id="fgBelly" cx="50%" cy="60%" r="55%"><stop offset="0" stop-color="#f1bb98" stop-opacity=".9"/><stop offset="1" stop-color="#f1bb98" stop-opacity="0"/></radialGradient>
-      <linearGradient id="fgShort" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1f2a44"/><stop offset="1" stop-color="#141c33"/></linearGradient>
-    </defs>
-    <rect width="300" height="360" fill="url(#fgBg)"/>
-    <ellipse cx="150" cy="344" rx="${90+16*belly}" ry="10" fill="rgba(20,28,51,.18)"/>
-    <path d="${smooth(A,true)}" fill="url(#fgArm)"/><path d="${smooth(mir(A),true)}" fill="url(#fgArm)"/>
-    <rect x="137" y="70" width="26" height="34" rx="10" fill="#d0916d"/>
-    <ellipse cx="150" cy="52" rx="27" ry="31" fill="#dfa07c"/>
-    <path d="M123 46c0-22 12-33 27-33s28 10 28 31c-6-10-16-14-28-14s-21 5-27 16z" fill="#2b2420"/>
-    <path d="${smooth(body,true)}" fill="url(#fgSkin)"/>
-    <ellipse cx="150" cy="${222+4*belly}" rx="${44+18*belly}" ry="${38+10*belly}" fill="url(#fgBelly)" opacity="${belly}"/>
-    <g fill="none" stroke="#a96648" stroke-linecap="round">
-      <path d="M150 112v${48+18*t}" stroke-width="1.6" opacity="${.35+.4*t}"/>
-      <path d="M118 ${158+6*belly}c12 ${12-4*t} 26 ${12-4*t} 32 0" stroke-width="${2.2*pec}" opacity="${pec}"/>
-      <path d="M182 ${158+6*belly}c-12 ${12-4*t} -26 ${12-4*t} -32 0" stroke-width="${2.2*pec}" opacity="${pec}"/>
-      <path d="M118 112c10 6 22 8 32 8s22-2 32-8" stroke-width="1.4" opacity=".35"/>
-    </g>
-    <g fill="#d99674" stroke="#a5603f" stroke-width="1.4" opacity="${ab}">${pads}</g>
-    <g fill="none" stroke="#a5603f" stroke-linecap="round" opacity="${ab*.8}" stroke-width="2">
-      <path d="M122 186c-6 22-6 50 6 72"/><path d="M178 186c6 22 6 50-6 72"/>
-      <path d="M134 256c6 8 10 10 16 10s10-2 16-10"/>
-    </g>
-    <ellipse cx="150" cy="${244+6*belly}" rx="2.6" ry="${3.4+1.5*belly}" fill="#9c5a3c" opacity=".75"/>
-    <path d="M${300-hipX-3} ${hipY-4}H${hipX+3}l${8+6*belly} 70c-18 6-38 8-52 6l-5-30-5 30c-14 2-34 0-52-6z" fill="url(#fgShort)"/>
-    <rect x="${300-hipX-3}" y="${hipY-6}" width="${2*hipX-297}" height="8" rx="3" fill="#e5342b"/>`;
-}
-function pgPaint(){
-  const A=absPlan(pgS.goal), p=pgS.p, wk=Math.round(p*A.wk), d=new Date(); d.setDate(d.getDate()+wk*7);
-  const $=id=>document.getElementById(id); if(!$("pgxCard")) return;
-  $("figSvg").innerHTML=figSvg(p);
-  $("pgxBf").textContent=`Body fat ~${Math.round(22-11*p)}%`;
-  $("pgxFill").style.width=(p*100)+"%"; $("pgxKnob").style.left=(p*100)+"%";
-  $("pgxWk").textContent=wk?`Week ${wk}`:"Week 0";
-  $("pgxDate").textContent=!wk?"Today":wk>=A.wk?`${MON[A.date.getMonth()].slice(0,3)} ?`:d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
-  $("pgxLbl").textContent=A.muscle?"Your goal day":"Your abs day";
-  $("pgxMon").textContent=MON[A.date.getMonth()];
-  $("pgxEnd").textContent=`${MON[A.date.getMonth()].slice(0,3)} ?, ${A.date.getFullYear()}`;
-  $("pgxCard").classList.toggle("done",p>=1);
-}
-function pgPlay(){
-  clearInterval(pgS.timer); if(reduce){ pgS.p=1; pgPaint(); return; }
-  pgS.p=0; pgPaint(); const t0=Date.now(), dur=2600;
-  pgS.timer=setInterval(()=>{ const t=Math.min(1,(Date.now()-t0)/dur); pgS.p=1-Math.pow(1-t,2); pgPaint(); if(t>=1) clearInterval(pgS.timer); },40);
-}
 function wireAbsHero(){
-  const box=document.querySelector(".pgx"); if(!box) return;
-  const touch=()=>{ clearInterval(pgS.timer); if(!pgS.touched){ pgS.touched=true; window.spsTrack&&spsTrack("ss_preview_tap",{},true); } };
-  pgPaint();
+  const box=document.getElementById("ahCard"); if(!box) return; let touched=false;
   box.addEventListener("click",e=>{
-    const g=e.target.closest("[data-pgg]");
-    if(g){ touch(); pgS.goal=g.dataset.pgg; box.querySelectorAll("[data-pgg]").forEach(x=>x.setAttribute("aria-selected",String(x===g))); pgPlay(); return; }
-    if(e.target.closest("[data-pgstart]")){ state.a.goal=pgS.goal; window.spsTrack&&spsTrack("ss_start",{from:"photo"}); window.spsTrack&&spsTrack("ss_step",{n:1},true); go(2); }
+    const t=e.target.closest("[data-ahg]");
+    if(t){ ahGoal=t.dataset.ahg; document.getElementById("ahIn").innerHTML=ahInner(); if(!touched){ touched=true; window.spsTrack&&spsTrack("ss_preview_tap",{},true); } return; }
+    if(e.target.closest("[data-ahstart]")){ state.a.goal=ahGoal; window.spsTrack&&spsTrack("ss_start",{from:"abs-card"}); window.spsTrack&&spsTrack("ss_step",{n:1},true); go(2); }
   });
-  const tl=document.getElementById("pgxTl"), ph=box.querySelector(".pgx-photo");
-  const scrub=(el,e)=>{ const r=el.getBoundingClientRect(); pgS.p=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)); pgPaint(); };
-  [tl,ph].forEach(el=>{
-    el.addEventListener("pointerdown",e=>{ touch(); el.setPointerCapture(e.pointerId); scrub(el,e); });
-    el.addEventListener("pointermove",e=>{ if(e.buttons) scrub(el,e); });
-  });
-  if("IntersectionObserver" in window){ const io=new IntersectionObserver(es=>{ if(es.some(x=>x.isIntersecting)){ io.disconnect(); setTimeout(()=>{ if(!pgS.touched) pgPlay(); },500); } },{threshold:.5}); io.observe(box); } else pgPlay();
 }
 const PROOF=[["gerardo","Gerardo, 22","−40 lbs","in 4 months"],["robert","Robert","−30+ lbs","in 3 months"],["james","James, 24","+10 lbs muscle","in 4 months"]];
 function receipt(){
