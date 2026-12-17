@@ -987,6 +987,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sb-in b{display:block;font-size:15px}
 .sb-in span{display:block;font-size:12.5px;color:var(--mute,#5b6584)}
 @media (min-width:900px){.startbar{display:none}}
+@media (max-width:899px){#app.has-sb{padding-bottom:88px}.sb-btn{height:52px;padding:0 26px;font-size:17px;border-radius:26px}}
 
 /* weight question */
 .wt{display:flex;flex-direction:column;gap:14px}
@@ -1686,20 +1687,23 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .gy-chips .ico{color:var(--green)}
 .gy-btn{height:60px;font-size:18.5px;border-radius:30px}
 @media (max-width:600px){
-  .gy-hero{padding-top:22px;padding-bottom:84px}
-  .gy-badge{width:48px;height:48px;border-width:5px}.gy-badge svg{width:22px;height:22px}
-  .gy-kick{margin-top:10px;font-size:11px}
-  .gy-h{font-size:30px;margin-top:6px}
-  .gy-lede{display:none}
-  .gy-abs{margin-top:16px;padding:16px 16px 14px}
-  .gy-date{font-size:50px}
-  .gy-svg{height:62px;margin-top:6px}
-  .gy-ph span{height:26px;font-size:11.5px}
-  .gy-card{padding:24px 18px 16px;gap:12px}
-  .gy-card h3{font-size:23px}
+  .gy-hero{padding-top:14px;padding-bottom:66px;border-radius:0 0 26px 26px}
+  .gy-badge,.gy-kick,.gy-lede,.gy-svg,.gy-ph{display:none}
+  .gy-h{font-size:25px;margin-top:0}
+  .gy-abs{margin-top:12px;padding:14px 16px 26px;border-radius:22px}
+  .gy-date{font-size:46px;margin-top:2px}
+  .gy-sub{font-size:13.5px}
+  .gy-lock{bottom:-15px;padding:7px 14px;font-size:12.5px}
+  .gy-body{margin-top:-48px}
+  .gy-card{padding:22px 18px 16px;gap:10px;margin-top:22px}
+  .gy-card h3{font-size:21px}
   .gy-p{display:none}
-  .gy-chips{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .gy-card .field{margin:0}
+  .gy-chips{order:6;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
   .gy-chips span{font-size:12px;padding:7px 10px;border-radius:12px}
+  .gy-btn{order:4;height:56px}
+  .gy-name{order:5}
+  .gy-card .gx-fine{order:7}.gy-card .gt-back{order:8}
 }
 @media (prefers-reduced-motion:reduce){.gy-line{animation:none;stroke-dashoffset:0}}
 </style>
@@ -2016,7 +2020,7 @@ async function sendToKit(r){
 
 /* ---------- navigation ---------- */
 const GATE = STEPS.length+1, CALC = STEPS.length+2, RES = STEPS.length+3;
-function render(){
+function render(){ app.classList.remove("has-sb");
   const s=state.step;
   if(s===0) return renderStart();
   if(s<=STEPS.length) return renderStep(s-1);
@@ -2572,14 +2576,11 @@ function renderStart(){
   app.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>{window.spsTrack&&spsTrack("ss_start",{from:"button"});go(1);});
   app.querySelectorAll("[data-goal]").forEach(b=>b.onclick=()=>{ state.a.goal=b.dataset.goal; b.setAttribute("aria-pressed","true"); window.spsTrack&&spsTrack("ss_start",{from:"hero-goal"}); window.spsTrack&&spsTrack("ss_step",{n:1},true); setTimeout(()=>go(2),160); });
   window.spsTrack&&spsTrack("ss_visit",{},true);
-  const sb=document.createElement("div"); sb.className="startbar"; sb.setAttribute("aria-hidden","true");
-  sb.innerHTML=`<div class="sb-in"><div><b>Get your abs date</b><span>Free · 60 seconds · no card</span></div><button class="btn sm" type="button" tabindex="-1">Start →</button></div>`;
-  app.appendChild(sb);
+  // Phones: the start button is on screen from the first second, no scrolling needed.
+  const sb=document.createElement("div"); sb.className="startbar on";
+  sb.innerHTML=`<div class="sb-in"><div><b>Get your abs date</b><span>Free · 60 seconds · no card</span></div><button class="btn sb-btn" type="button">Start →</button></div>`;
+  app.appendChild(sb); app.classList.add("has-sb");
   sb.querySelector("button").onclick=()=>{window.spsTrack&&spsTrack("ss_start",{from:"sticky"});go(1);};
-  const heroBtn=app.querySelector(".lph [data-start], .lph .hgoal");
-  if(heroBtn && "IntersectionObserver" in window){
-    new IntersectionObserver(es=>es.forEach(e=>{ const on=!e.isIntersecting && e.boundingClientRect.top<0; sb.classList.toggle("on",on); sb.setAttribute("aria-hidden",String(!on)); sb.querySelector("button").tabIndex=on?0:-1; })).observe(heroBtn);
-  }
   wireLive();
   wireDemo();
   wireAbsHero();
@@ -2795,7 +2796,7 @@ function renderGate(){
         <div class="field"><label for="email">Email</label>
           <input type="email" id="email" autocomplete="email" inputmode="email" placeholder="you@email.com" value="${esc(state.email)}" required>
           <div class="err" id="err" role="alert"></div></div>
-        <div class="field"><label for="name">First name <span style="font-weight:600;color:var(--mute)">(optional)</span></label>
+        <div class="field gy-name"><label for="name">First name <span style="font-weight:600;color:var(--mute)">(optional)</span></label>
           <input type="text" id="name" autocomplete="given-name" placeholder="Your first name" value="${esc(state.name)}"></div>
         <button class="btn full gy-btn" id="show" type="submit">Show my ${A.word} <b aria-hidden="true">→</b></button>
         <p class="gx-fine">${ico("shield","sm")}<span>Free. A copy goes to your inbox too. No spam, and I never sell your email.</span></p>

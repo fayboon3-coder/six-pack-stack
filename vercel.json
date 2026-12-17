@@ -20,6 +20,11 @@
   ],
   "redirects": [
     {
+      "source": "/free-stack",
+      "destination": "/stack-score",
+      "permanent": false
+    },
+    {
       "source": "/ig",
       "destination": "/stack-score?src=ig",
       "permanent": false
