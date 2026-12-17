@@ -1787,6 +1787,31 @@ body.gz-on{background:#141c33}body.gz-on .top{background:#141c33;border-bottom-c
 .gz-back{color:#9aa3bd;margin-top:14px}
 @media (max-width:600px){.gz-cal{width:150px}.gz-cal-day{font-size:66px;padding:6px 0 2px}.gz-cal-top{padding:7px 0}.gz-pad{top:38px}}
 @media (prefers-reduced-motion:reduce){.gz-cal{animation:none}}
+/* boarding pass to Abs Day */
+.gz-tk{margin-top:16px;align-self:stretch;text-align:left;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45));animation:gzIn2 .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes gzIn2{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.gz-tk-a,.gz-tk-b{background:#fff;color:#141c33;position:relative}
+.gz-tk-a{border-radius:20px 20px 0 0;padding:14px 18px 16px;-webkit-mask:radial-gradient(circle 11px at 0 100%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 100%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 100%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 100%,#0000 98%,#000) right/51% 100% no-repeat}
+.gz-tk-b{border-radius:0 0 20px 20px;padding:14px 18px;display:grid;grid-template-columns:auto auto auto 1fr;gap:16px;align-items:end;border-top:2px dashed #d7dbe6;-webkit-mask:radial-gradient(circle 11px at 0 0,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 0,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 0,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 0,#0000 98%,#000) right/51% 100% no-repeat}
+.gz-tk-h{display:flex;justify-content:space-between;font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#8a92a8}
+.gz-tk-h span:first-child{display:inline-flex;align-items:center;gap:6px;color:#d0362f}
+.gz-rt{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin-top:10px}
+.gz-rt small,.gz-tk-b small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8a92a8}
+.gz-rt b{display:block;font-size:44px;font-weight:900;line-height:1;letter-spacing:-.04em}
+.gz-rt em{display:block;font-style:normal;font-size:12px;font-weight:700;color:#4a5470;margin-top:3px}
+.gz-to{text-align:right}.gz-to b{color:#1f9d5f}
+.gz-ln{position:relative;height:30px;display:flex;align-items:center;justify-content:space-between}
+.gz-ln::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed #c9d0e2}
+.gz-ln i{position:relative;width:10px;height:10px;border-radius:50%;background:#141c33}
+.gz-ln i.gz-bl{background:#d0362f;filter:blur(2px)}
+.gz-ln::after{content:"";position:relative;width:12px;height:12px;border-radius:50%;background:#1f9d5f;box-shadow:0 0 0 4px rgba(31,157,95,.2)}
+.gz-ln span{position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-size:11px;font-weight:800;color:#4a5470;white-space:nowrap;background:#fff;padding:0 6px}
+.gz-tk-b b{display:block;font-size:17px;font-weight:900;white-space:nowrap}
+.gz-tk-b .gz-bl{filter:blur(6px);color:#d0362f;display:inline-block}
+.gz-bc{justify-self:end;width:64px;height:34px;border-radius:4px;background:repeating-linear-gradient(90deg,#141c33 0 2px,#fff 2px 4px,#141c33 4px 5px,#fff 5px 8px);position:relative}
+.gz-bc span{position:absolute;inset:0;margin:auto;width:24px;height:24px;border-radius:50%;background:#141c33;color:#fff;display:grid;place-items:center}
+@media (max-width:380px){.gz-rt b{font-size:38px}.gz-tk-b{gap:10px}.gz-bc{width:44px}}
+@media (prefers-reduced-motion:reduce){.gz-tk{animation:none}}
 /* split-flap date */
 .gz-flap{margin-top:16px;align-self:stretch;background:linear-gradient(180deg,#1d2750,#18204a);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:14px 12px 14px;box-shadow:0 24px 50px rgba(0,0,0,.4)}
 .gz-fk{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#9aa6c4}
@@ -3057,17 +3082,21 @@ function renderGateNew(){
     <div class="gz-in">
       <span class="gz-kick">${ico("check","sm")} Your plan is built</span>
       <h2 class="gz-h">You're ${A.wk} weeks from ${A.muscle?"your goal":"abs"}.</h2>
-      <div class="gz-flap" aria-label="Your ${A.word}, locked until you add your email">
-        <div class="gz-fk">${ico("lock","sm")} Your ${A.word}</div>
-        <div class="gz-fl">
-          ${[mon.slice(0,3).toUpperCase(),"__D",String(yr)].map((g,gi)=>`<div class="gz-fg${gi===1?" gz-fd":""}">${(g==="__D"?String(dd).padStart(2,"0"):g).split("").map((c,ci)=>`<span class="gz-c" style="animation-delay:${(gi*3+ci)*70}ms"><em class="${gi===1?"gz-bl":""}">${c}</em></span>`).join("")}</div>`).join("")}
+      <div class="gz-tk" aria-label="Your ${A.word} pass, locked until you add your email">
+        <div class="gz-tk-a">
+          <div class="gz-tk-h"><span>${ico("abs","sm")} ABS DAY</span><span>Boarding pass</span></div>
+          <div class="gz-rt">
+            <div><small>From</small><b>${wNow?wNow:"Now"}</b><em>${wNow?"lbs · today":"today"}</em></div>
+            <div class="gz-ln"><i></i><i class="gz-bl"></i><i class="gz-bl"></i><span>${A.wk} weeks</span></div>
+            <div class="gz-to"><small>To</small><b>${wNow?goalW:(A.muscle?"Goal":"Abs")}</b><em>${wNow?"lbs · "+(A.muscle?"goal":"abs"):"day"}</em></div>
+          </div>
         </div>
-        <div class="gz-fs"><b>${A.wk*7} days</b> away${wNow?` · ${wNow} → <i>${goalW} lbs</i>`:""}</div>
-      </div>
-      <div class="gz-path" aria-hidden="true">
-        <div class="gz-st"><i></i><span>Today</span><b>${wNow?wNow+" lbs":"Week 1"}</b></div>
-        ${ms.map(m=>`<div class="gz-st"><i></i><span>Week ${m.w}</span><b class="gz-bl">${m.v}</b></div>`).join("")}
-        <div class="gz-st gz-end"><i></i><span>${A.word}</span><b>${goalW?goalW+" lbs":A.wk+" wks"}</b></div>
+        <div class="gz-tk-b">
+          <div><small>Arrives</small><b>${mon.slice(0,3).toUpperCase()} <span class="gz-bl">${String(dd).padStart(2,"0")}</span></b></div>
+          <div><small>Stops</small><b>Wk ${ms[0].w} · ${ms[1].w}</b></div>
+          <div><small>Gate</small><b>Inbox</b></div>
+          <div class="gz-bc" aria-hidden="true"><span>${ico("lock","sm")}</span></div>
+        </div>
       </div>
       <form id="gate" class="gz-form" novalidate>
         <label for="email" class="gz-lbl">Where should I send it?</label>
