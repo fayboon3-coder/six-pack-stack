@@ -1,0 +1,94 @@
+<meta charset="utf-8">
+<title>Quiz mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f4f8;--ink:#141c33;--mute:#4a5470;--soft:#8a92a8;--line:#e6e8ef;--line2:#d7dbe6;--red:#d0362f;--navy:#141c33;--navy-bg:#eef1f8;--green:#1f9d5f;--f:"Inter","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#dfe2ea;font-family:var(--f);color:var(--ink);-webkit-font-smoothing:antialiased}
+.row{display:flex;gap:28px;padding:28px;align-items:flex-start}
+.ph{width:390px;height:844px;background:var(--bg);border-radius:36px;overflow:hidden;position:relative;box-shadow:0 20px 50px rgba(20,28,51,.25);flex:none}
+.lab{font-weight:800;font-size:15px;margin:0 0 10px 6px;color:var(--mute)}
+.top{height:58px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-weight:900;font-size:15px}
+.top .b{color:var(--red);letter-spacing:.02em}.top small{font-size:13px;font-weight:600;color:var(--mute)}
+/* live Abs Day strip */
+.ad{margin:14px 16px 0;background:var(--navy);color:#fff;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px}
+.ad .k{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#9aa6c4}
+.ad .d{font-size:20px;font-weight:900;letter-spacing:-.01em;line-height:1.15}
+.ad .d b{filter:blur(6px);display:inline-block;padding:0 2px}
+.ad .w{margin-left:auto;text-align:right;font-size:12px;font-weight:700;color:#c9d0e2}
+.ad .w strong{display:block;font-size:22px;color:#fff;font-weight:900;line-height:1}
+.ad .lock{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.1);display:grid;place-items:center;flex:none}
+.prog{display:flex;gap:5px;margin:14px 16px 0}.prog i{flex:1;height:5px;border-radius:9px;background:var(--line2)}.prog i.on{background:var(--navy)}
+.meta{display:flex;justify-content:space-between;margin:8px 18px 0;font-size:12.5px;font-weight:700;color:var(--mute)}
+.card{margin:12px 16px 0;background:#fff;border-radius:22px;padding:22px 18px;box-shadow:0 1px 2px rgba(20,28,51,.05),0 8px 24px rgba(20,28,51,.07)}
+h2{margin:0;font-size:27px;line-height:1.12;font-weight:900;letter-spacing:-.01em}
+.sub{margin:6px 0 0;color:var(--mute);font-size:15px;font-weight:500}
+/* weight dial */
+.num{text-align:center;margin:22px 0 4px;font-size:76px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.num span{font-size:22px;color:var(--soft);font-weight:800;letter-spacing:0;margin-left:4px}
+.unit{display:flex;justify-content:center;gap:4px;margin:0 auto 14px;background:var(--bg);border-radius:99px;padding:4px;width:max-content}
+.unit button{border:0;font:inherit;font-weight:800;font-size:13px;padding:6px 14px;border-radius:99px;background:none;color:var(--mute)}.unit .on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.ruler{position:relative;height:74px;border-radius:14px;background:var(--bg);overflow:hidden}
+.ticks{position:absolute;inset:0;background:
+ repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 60px) 0 0/60px 34px no-repeat,
+ repeating-linear-gradient(90deg,#9aa1b5 0 1.5px,transparent 1.5px 12px);background-size:60px 34px,12px 20px;background-repeat:repeat-x;background-position:var(--o,0) 0,var(--o,0) 0}
+.needle{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--red);border-radius:4px}
+.needle::after{content:"";position:absolute;left:50%;top:-2px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--red)}
+.rl{position:absolute;bottom:8px;font-size:12px;font-weight:800;color:var(--soft);transform:translateX(-50%)}
+input[type=range]{position:absolute;inset:0;opacity:0;width:100%;cursor:ew-resize}
+.pm{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.pm button{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line2);background:#fff;font-size:26px;font-weight:700;color:var(--ink)}
+.pm small{font-size:13px;color:var(--mute);font-weight:600;text-align:center}
+.btn{margin-top:18px;width:100%;height:56px;border:0;border-radius:12px;background:var(--red);color:#fff;font:inherit;font-weight:800;font-size:17px;box-shadow:0 10px 24px rgba(208,54,47,.28)}
+.foot{display:flex;justify-content:space-between;margin-top:12px;font-size:14px;font-weight:600;color:var(--mute);text-decoration:underline}
+/* tile choices */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.tile{border:1.5px solid var(--line2);border-radius:16px;padding:16px 12px 14px;text-align:center;background:#fff}
+.tile .e{font-size:34px;line-height:1}.tile b{display:block;margin-top:8px;font-size:16px;font-weight:800}.tile small{display:block;margin-top:2px;font-size:12.5px;color:var(--mute);font-weight:600}
+.tile.on{border-color:var(--navy);background:var(--navy-bg);box-shadow:0 0 0 1px var(--navy) inset}
+.toast{margin:14px 16px 0;background:#e9f7f0;color:#14603c;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:700;display:flex;gap:8px;align-items:center}
+</style>
+
+<div class="row">
+<div><p class="lab">A · Weight as a slider (screen 2)</p>
+<div class="ph">
+  <div class="top"><span class="b">ABS DAY</span><small>by <b>Boon Fay</b></small></div>
+  <div class="ad"><div class="lock">🔒</div><div><div class="k">Your Abs Day</div><div class="d">March <b>11</b>, 2027</div></div><div class="w"><strong id="wk">12</strong>weeks out</div></div>
+  <div class="prog"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <div class="meta"><span>2 of 6</span><span>about 40 sec left</span></div>
+  <div class="card">
+    <h2>What do you weigh right now?</h2>
+    <p class="sub">Slide to your weight. Roughly is fine.</p>
+    <div class="num"><span id="v" style="font-size:inherit;color:inherit;margin:0;letter-spacing:inherit">190</span><span>lbs</span></div>
+    <div class="unit"><button class="on">lbs</button><button>kg</button></div>
+    <div class="ruler"><div class="ticks" id="t"></div><div class="needle"></div>
+      <span class="rl" style="left:20%">180</span><span class="rl" style="left:50%;color:var(--ink)">190</span><span class="rl" style="left:80%">200</span>
+      <input type="range" min="100" max="350" value="190" id="r" aria-label="Weight in pounds"></div>
+    <div class="pm"><button>−</button><small>Drag the ruler<br>or tap − / +</small><button>+</button></div>
+    <button class="btn">Next →</button>
+    <div class="foot"><span>← Back</span><span>Skip</span></div>
+  </div>
+</div></div>
+
+<div><p class="lab">B · Every other question: big tap tiles</p>
+<div class="ph">
+  <div class="top"><span class="b">ABS DAY</span><small>by <b>Boon Fay</b></small></div>
+  <div class="ad"><div class="lock">🔒</div><div><div class="k">Your Abs Day</div><div class="d">March <b>04</b>, 2027</div></div><div class="w"><strong>11</strong>weeks out</div></div>
+  <div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+  <div class="meta"><span>4 of 6</span><span>about 20 sec left</span></div>
+  <div class="toast">✓ Eating out a few times a week: built into your plan</div>
+  <div class="card">
+    <h2>How many days a week do you lift?</h2>
+    <div class="tiles">
+      <div class="tile"><div class="e">🛋️</div><b>0–1</b><small>Just starting</small></div>
+      <div class="tile on"><div class="e">🏋️</div><b>2–3</b><small>A couple a week</small></div>
+      <div class="tile"><div class="e">💪</div><b>4–5</b><small>Most days</small></div>
+      <div class="tile"><div class="e">🔥</div><b>6+</b><small>Every day</small></div>
+    </div>
+    <div class="foot"><span>← Back</span><span></span></div>
+  </div>
+</div></div>
+</div>
+<script>
+const r=document.getElementById('r'),v=document.getElementById('v'),t=document.getElementById('t');
+r.oninput=()=>{v.textContent=r.value;t.style.setProperty('--o',(-(r.value*12)%60)+'px')};
+</script>
