@@ -276,4 +276,16 @@ var back=document.querySelector('.back');if(back&&PREV)back.addEventListener('cl
 var btn=document.getElementById('go');
 if(btn&&NEXT&&btn.tagName==='BUTTON'&&!btn.closest('form'))btn.addEventListener('click',function(){if(btn.getAttribute('aria-disabled')==='true')return;save(FIN||'100%');go(NEXT)});
 })();</script>
-<style>@media (min-width:860px){.col{max-width:440px;overflow-x:visible}.dock>div{max-width:460px}.mini>div{max-width:440px}}@media (min-width:860px) and (min-height:760px){}</style>
+<style>@media (min-width:900px) and (min-height:720px){
+.mini{display:none!important}
+body .col{max-width:1120px;display:grid;grid-template-columns:460px minmax(0,1fr);column-gap:128px;align-items:start;overflow-x:visible}
+.col>.top{grid-column:1/-1}
+.col>.hs{grid-column:1;grid-row:2/span 40;position:sticky;top:8px;min-height:0;height:calc(100svh - 72px);padding:0;justify-content:center}
+.col>.hs .cue{display:none}
+.col>.hs .date{font-size:min(17svh,128px)}
+.col>.sec,.col>.fine,.col>.start{grid-column:2}
+.col>.sec:first-of-type{border-top:0}
+.hs>.dock{position:static!important;padding:0!important;margin-top:28px;pointer-events:auto}
+.hs>.dock>div{max-width:none;background:none;box-shadow:none;padding:0;backdrop-filter:none}
+.hs>.dock p{margin-top:12px}
+}</style><script>(function(){var mq=matchMedia('(min-width:900px) and (min-height:720px)');function run(){if(!mq.matches)return;var h=document.querySelector('.hs'),d=document.querySelector('.dock');if(!h||!d||d.parentNode===h)return;h.appendChild(d)}run();mq.addEventListener&&mq.addEventListener('change',run)})()</script>

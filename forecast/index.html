@@ -213,4 +213,24 @@ var back=document.querySelector('.back');if(back&&PREV)back.addEventListener('cl
 var btn=document.getElementById('go');
 if(false&&NEXT&&btn.tagName==='BUTTON'&&!btn.closest('form'))btn.addEventListener('click',function(){if(btn.getAttribute('aria-disabled')==='true')return;save(FIN||'100%');go(NEXT)});
 })();</script>
-<script>try{sessionStorage.setItem("pbw","0%")}catch(e){}</script><script src="/t.js"></script><script src="/forecast/forecast.js"></script><script>try{sessionStorage.removeItem('fc_a');sessionStorage.removeItem('fc_ev');sessionStorage.removeItem('goal')}catch(e){}FC.log('ss_visit',{});var cta=document.getElementById('cta');if(cta)cta.addEventListener('click',function(){FC.log('ss_start',{})})</script><style>@media (min-width:860px){.col,.bar .in{max-width:440px}}@media (min-width:860px) and (min-height:760px){}</style>
+<script>try{sessionStorage.setItem("pbw","0%")}catch(e){}</script><script src="/t.js"></script><script src="/forecast/forecast.js"></script><script>try{sessionStorage.removeItem('fc_a');sessionStorage.removeItem('fc_ev');sessionStorage.removeItem('goal')}catch(e){}FC.log('ss_visit',{});var cta=document.getElementById('cta');if(cta)cta.addEventListener('click',function(){FC.log('ss_start',{})})</script><style>@media (min-width:900px) and (min-height:720px){
+body .col{max-width:1120px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);column-gap:112px;grid-template-rows:1fr auto auto auto auto 1fr;min-height:calc(100svh - 88px);padding:0}
+.hero>.eyebrow{grid-column:1;grid-row:2}
+.hero>h1{grid-column:1;grid-row:3;font-size:clamp(60px,9.5svh,96px)!important;line-height:.98!important;letter-spacing:-.05em!important;margin-top:18px!important;max-width:8em}
+.hero>.lede{display:block!important;grid-column:1;grid-row:4;font-size:21px;max-width:24em;margin-top:24px}
+.hero>.bar{grid-column:1;grid-row:5;position:static!important;padding:0!important;background:none!important;margin-top:40px}
+.hero>.bar .in{max-width:380px;margin:0}
+.hero>.bar .fine{text-align:left;margin-top:12px}
+.hero>.fc{grid-column:2;grid-row:1/-1;align-self:center;margin:0}
+.hero>.sr{display:none}
+.col>section{padding-top:96px}
+.col>section:nth-of-type(1)>div{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.col>section:nth-of-type(1) .row{border-top:1px solid var(--line);padding-top:22px;border-bottom:0}
+.col>section:nth-of-type(2)>h2{max-width:14em}
+.col>section:nth-of-type(2) .resl{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.col>section:nth-of-type(2) .res{flex-direction:column;align-items:flex-start;border:1px solid var(--line);border-radius:20px;padding:20px}
+.col>section:nth-of-type(2) .res:last-child{border-bottom:1px solid var(--line)}
+.col>section:nth-of-type(2) .pair img{width:120px;height:160px}
+.legal{margin-bottom:64px}
+}</style><script>(function(){var mq=matchMedia('(min-width:900px) and (min-height:720px)');function run(){if(!mq.matches)return;var h=document.querySelector('.hero'),b=document.querySelector('.bar');if(!h||!b||b.parentNode===h)return;h.insertBefore(b,h.querySelector('.fc'))}run();mq.addEventListener&&mq.addEventListener('change',run)})()</script>
