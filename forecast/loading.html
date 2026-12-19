@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Abs Forecast | Boon Fay</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#000;--text:#fff;--sub:#A1A6B4;--faint:#5D6377;--line:#1C1F27;--red:#FF4B3E;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.col{max-width:390px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+.top{height:56px;display:flex;align-items:center;justify-content:space-between;flex:none}
+.back{width:44px;height:44px;margin-left:-12px;display:flex;align-items:center;justify-content:center;background:none;border:0;border-radius:22px}
+.cnt{font:600 11px Inter;letter-spacing:1.4px;text-transform:uppercase;color:var(--sub)}
+.prog{height:3px;border-radius:2px;background:var(--line);overflow:hidden;flex:none}.prog i{display:block;height:100%;width:100%;background:#fff}
+h1{font:800 36px/1.04 'Inter Tight',Inter,sans-serif;letter-spacing:-1.5px;margin-top:clamp(18px,4vh,36px);text-align:center;text-wrap:balance}
+.sub{margin-top:10px;text-align:center;font:500 15px Inter;color:var(--sub);min-height:20px}
+.ringw{position:relative;width:clamp(170px,27vh,230px);aspect-ratio:1;margin:clamp(22px,5vh,46px) auto 0}
+.ringw svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.ringw .tr{fill:none;stroke:#14171E;stroke-width:9}
+.ringw .pg{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round}
+.ringw .hd{fill:var(--red);filter:drop-shadow(0 0 0 transparent)}
+.pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 clamp(48px,8vh,68px)/1 'Inter Tight',Inter,sans-serif;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.pct sup{font:700 .34em 'Inter Tight',Inter,sans-serif;margin:.28em 0 0 .08em;color:var(--sub);vertical-align:top;letter-spacing:0}
+.list{margin-top:clamp(24px,5vh,44px);padding:0 4px}
+.row{display:flex;align-items:center;gap:14px;height:clamp(36px,5.6vh,46px);opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s}
+.row.done{opacity:1;transform:none}
+.row .ic{width:22px;height:22px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.row span{font:500 16px Inter;color:var(--sub);flex:1}
+.row b{font:700 16px 'Inter Tight',Inter,sans-serif;letter-spacing:-.2px;color:#fff}
+.row.last .ic{background:var(--red)}.row.last .ic path{stroke:#fff}
+.fill{flex:1}
+@media (max-height:620px){.ringw{width:150px;margin-top:14px}.row{height:32px}.list{margin-top:14px}h1{font-size:30px}}
+</style>
+<div class="col">
+<div class="top"><button class="back" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="cnt">6 of 6</span></div>
+<div class="prog"><i></i></div>
+<h1>Building your<br>forecast</h1>
+<p class="sub" id="sub">Reading your goal</p>
+<div class="ringw"><svg viewBox="0 0 200 200"><circle class="tr" cx="100" cy="100" r="90"/><circle class="pg" id="pg" cx="100" cy="100" r="90" stroke-dasharray="565.5" stroke-dashoffset="565.5"/><circle class="hd" id="hd" cx="190" cy="100" r="9" opacity="0"/></svg><div class="pct"><span id="pn">0</span><sup>%</sup></div></div>
+<div class="list" id="list"><div class="row"><span class="ic"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.4 6.3l2.4 2.4 4.8-5.2" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Goal</span><b id="r_goal">175 lb</b></div><div class="row"><span class="ic"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.4 6.3l2.4 2.4 4.8-5.2" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Lifting</span><b id="r_days">4 days a week</b></div><div class="row"><span class="ic"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.4 6.3l2.4 2.4 4.8-5.2" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Calories</span><b id="r_eat">Tracked daily</b></div><div class="row "><span class="ic"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.4 6.3l2.4 2.4 4.8-5.2" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Weekends</span><b id="r_wk">A bit looser</b></div><div class="row last"><span class="ic"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.4 6.3l2.4 2.4 4.8-5.2" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Your date</span><b>Locked in</b></div></div>
+<div class="fill"></div>
+</div>
+<script>(function(){var rows=[].slice.call(document.querySelectorAll('.row')),pg=document.getElementById('pg'),hd=document.getElementById('hd'),pn=document.getElementById('pn'),sub=document.getElementById('sub'),h=location.hash,C=565.5;
+var msgs=['Reading your goal','Matching your training','Checking your eating','Adjusting for weekends','Locking in your date'];
+function paint(p){pg.style.strokeDashoffset=C*(1-p);var a=p*2*Math.PI;hd.setAttribute('cx',100+90*Math.cos(a));hd.setAttribute('cy',100+90*Math.sin(a));hd.setAttribute('opacity',p>0.02?1:0);pn.textContent=Math.round(p*100);var n=Math.min(5,Math.floor(p*5+.0001)),i;for(i=0;i<rows.length;i++)rows[i].classList.toggle('done',i<n);sub.textContent=p>=1?'Your forecast is ready':msgs[Math.min(4,Math.floor(p*5))]}
+if(h==='#done'){paint(1);return}if(h==='#mid'){paint(.64);return}
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,D=rm?2400:4600,t0=null;
+
+function f(ts){if(t0===null)t0=ts;var x=Math.min(1,(ts-t0)/D),p=1-Math.pow(1-x,1.6);paint(x>=1?1:p*0.999);if(x<1)requestAnimationFrame(f);else setTimeout(function(){window.__next&&window.__next()},1500)}
+paint(0);requestAnimationFrame(f)})();</script>
+
+<style>body{animation:pgin .35s ease both}@keyframes pgin{from{opacity:0}}</style>
+<script>(function(){
+var PREV='/forecast/weekend',NEXT='/forecast/email',FIN='100%';
+function go(u){if(!u)return;try{document.body.style.transition='opacity .2s';document.body.style.opacity=0}catch(e){}setTimeout(function(){location.href=u},210)}
+window.__next=function(){go(NEXT)};
+var pb=document.getElementById('pb')||document.querySelector('.prog i');
+if(pb&&FIN){var pw=null;try{pw=sessionStorage.getItem('pbw')}catch(e){}
+ if(pw){pb.style.transition='none';pb.style.width=pw;void pb.offsetWidth;pb.style.transition=''}
+ setTimeout(function(){pb.style.width=FIN},120)}
+function save(w){try{sessionStorage.setItem('pbw',w)}catch(e){}}
+var back=document.querySelector('.back');if(back&&PREV)back.addEventListener('click',function(){var m={'index.html':'0%','forecast.html':'0%','goal.html':'28%','weight.html':'46%','days.html':'62%','lifts.html':'76%','eat.html':'88%','weekend.html':'100%'};save(m[PREV.split('/').pop().replace('.html','')+'.html']||'100%');go(PREV)});
+var btn=document.getElementById('go');
+if(btn&&NEXT&&btn.tagName==='BUTTON'&&!btn.closest('form'))btn.addEventListener('click',function(){if(btn.getAttribute('aria-disabled')==='true')return;save(FIN||'100%');go(NEXT)});
+})();</script>
+<script src="/t.js"></script><script src="/forecast/forecast.js"></script><script>(function(){var c=FC.compute();function s(i,x){var e=document.getElementById(i);if(e)e.textContent=x}
+s('r_goal',c.goal==='muscle'?'Build muscle':c.wg+' lb');s('r_days',c.days===1?'1 day a week':c.days+' days a week');s('r_eat',['Tracked daily','Tracked a few days a week','Not tracked'][c.eat]);s('r_wk',['Same as weekdays','A bit looser','Off the rails'][c.wk])})()</script><style>@media (min-width:860px) and (min-height:760px){.col{max-width:440px;display:flex;flex-direction:column;min-height:calc(100svh - 28px)}.col>h1{margin-top:auto!important}.col>*:last-child{margin-bottom:auto}}</style>

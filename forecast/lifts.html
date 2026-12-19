@@ -1,0 +1,139 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Abs Forecast | Boon Fay</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#000;--text:#fff;--sub:#A1A6B4;--faint:#5D6377;--line:#1C1F27;--surface:#0E1015;--surface2:#171A21;--red:#FF4B3E;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font-family:Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:0 130px}
+.col{max-width:390px;margin:0 auto}
+.top{height:56px;display:flex;align-items:center;justify-content:space-between}
+.back{width:44px;height:44px;margin-left:-12px;display:flex;align-items:center;justify-content:center;background:none;border:0;cursor:pointer;border-radius:22px}
+.back:focus-visible,.opt:focus-visible,.skip:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.cnt{font:600 11px Inter;letter-spacing:1.4px;text-transform:uppercase;color:var(--sub);font-variant-numeric:tabular-nums}
+.prog{height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:#fff;border-radius:2px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+h1{font:800 38px/1.04 'Inter Tight',Inter,sans-serif;letter-spacing:-1.5px;margin-top:36px;text-wrap:balance}
+.sub{color:var(--sub);font-size:15.5px;line-height:1.4;margin-top:10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.opt{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1/1.1;padding:16px 16px 16px;text-align:left;color:var(--text);border:0;border-radius:26px;cursor:pointer;font-family:inherit;overflow:hidden;background:linear-gradient(180deg,#181B23 0%,#0C0E13 80%);box-shadow:inset 0 0 0 1px #20242E,inset 0 1px 0 rgba(255,255,255,.07);transition:background .2s,color .2s,transform .12s,box-shadow .2s}
+.opt:active{transform:scale(.975)}
+.opt .ic{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#1B1F27;transition:background .2s}.opt .ic svg{stroke:url(#rg);transition:stroke .2s}.opt[aria-checked=true] .ic{background:#0A0B0F}.opt[aria-checked=true] .ic svg{stroke:url(#rg)}
+.opt .ic .w{stroke:#fff;transition:stroke .2s}.opt .ic .r{stroke:var(--red);fill:none}.opt .ic .rf{fill:var(--red);stroke:none}.opt .ic .wf{fill:#fff;stroke:none;transition:fill .2s}.opt[aria-checked=true] .ic .wf{fill:#fff}.opt .ic .rs{fill:none;stroke:var(--red)}.opt .ic .d{stroke:#fff;opacity:.28;transition:stroke .2s}
+.opt b{display:block;font:800 21px/1.08 'Inter Tight',Inter,sans-serif;letter-spacing:-.6px}
+.opt small{display:block;font-size:13px;color:var(--sub);margin-top:6px;transition:color .2s}
+.opt .ck{position:absolute;top:16px;right:16px;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #3A3F4C;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.opt .ck svg{opacity:0;transform:scale(.6);transition:opacity .15s,transform .2s}
+.opt[aria-checked=true]{background:#fff;color:#000;box-shadow:none}
+.opt[aria-checked=true] small{color:#55596A}
+.opt[aria-checked=true] .ic .w,.opt[aria-checked=true] .ic .d{stroke:#fff}
+.opt[aria-checked=true] .ck{background:var(--red);box-shadow:none}.opt[aria-checked=true] .ck svg{opacity:1;transform:none}
+.skip{display:block;width:100%;margin-top:6px;padding:16px 0;background:none;border:0;color:var(--sub);font:500 15px Inter;cursor:pointer;text-align:center;border-radius:12px}
+.skip[aria-checked=true]{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:28px max(20px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));background:linear-gradient(to top,#000 62%,rgba(0,0,0,0))}
+.bar .in{max-width:390px;margin:0 auto}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:58px;border-radius:29px;background:#fff;color:#000;font:600 17px Inter;border:0;cursor:pointer;transition:transform .12s,background .2s,color .2s}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.btn[aria-disabled=true]{background:var(--surface2);color:var(--faint);cursor:default}
+.btn[aria-disabled=true]:active{transform:none}
+.fine{text-align:center;color:var(--sub);font-size:12.5px;margin-top:10px}
+@media (max-height:700px){h1{margin-top:24px;font-size:34px}.opts{margin-top:20px;gap:8px}.opt{aspect-ratio:auto;min-height:116px;padding:14px}.sub{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+h1{text-align:center;margin-top:34px;font-size:36px;letter-spacing:-1.4px;text-wrap:balance}
+.sub{text-align:center}
+.opts{display:flex;flex-direction:column;gap:12px;margin-top:30px}
+.opt{aspect-ratio:auto;height:84px;flex-direction:row;align-items:center;justify-content:flex-start;padding:0 62px 0 24px;border-radius:24px}
+.opt b{font:800 21px/1.1 'Inter Tight',Inter,sans-serif;letter-spacing:-.5px}
+.opt .ck{top:50%;right:22px;margin-top:-12px}
+@media (max-height:700px){h1{margin-top:20px;font-size:31px}.sub{display:block;font-size:14px;margin-top:6px}.opts{margin-top:16px;gap:8px}.opt{height:64px}.opt b{font-size:19px}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+<style>.hero3d{height:min(25svh,200px);margin-top:8px;pointer-events:none}.hero3d canvas{width:100%;height:100%;display:block}@media (max-height:700px){.hero3d{height:110px;margin-top:4px}}</style><div class="col">
+  <div class="top">
+    <button class="back" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span class="cnt">4 of 6</span>
+  </div>
+  <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="4" aria-label="Question 4 of 6"><i id="pb"></i></div>
+  <h1>Are you adding weight to your lifts?</h1>
+  <p class="sub">Versus a month ago. It adjusts your date.</p>
+  <div class="hero3d" aria-hidden="true"><canvas id="c3"></canvas></div><div class="opts" role="radiogroup" aria-label="Lifting progress">
+<button class="opt" role="radio" aria-checked="false"><span class="ck"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5l2.8 2.8L11 4.5"/></svg></span><span><b>Yes, I’m lifting heavier</b></span></button>
+<button class="opt" role="radio" aria-checked="false"><span class="ck"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5l2.8 2.8L11 4.5"/></svg></span><span><b>About the same weights</b></span></button>
+<button class="opt" role="radio" aria-checked="false"><span class="ck"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5l2.8 2.8L11 4.5"/></svg></span><span><b>I’m not sure</b></span></button>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script>(function(){
+var cv=document.getElementById('c3');if(!cv||!window.THREE)return;var T=THREE;
+var R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(2.5,(window.devicePixelRatio||1)*1.25));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+var S=new T.Scene();var cam=new T.PerspectiveCamera(24,2,.1,60);
+var env=new T.Scene();env.background=new T.Color(0x040508);
+function sb(w,h,x,y,z,i,c){var m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c||0xffffff).multiplyScalar(i)}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m)}
+sb(9,2.4,-6,7,5,3.2);sb(2.2,9,8,3,-1,1.8);sb(12,1.4,0,9,-7,1.1);sb(7,1.6,0,-1,8,.45);sb(3,6,-8,2,-3,.5,0xff6a5c);sb(1.4,7,-7,3,3,2.4);
+var pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(env,.015).texture;
+var G=new T.Group();S.add(G);
+var key=new T.DirectionalLight(0xffffff,.95);key.position.set(-3.5,7,5);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=7;key.shadow.bias=-.0004;
+key.shadow.camera.left=-5;key.shadow.camera.right=5;key.shadow.camera.top=5;key.shadow.camera.bottom=-3;S.add(key);
+var rim=new T.DirectionalLight(0x9fb4ff,.55);rim.position.set(5,3,-5);S.add(rim);
+var glow=new T.PointLight(0xff2a1f,0,7,1.6);glow.position.set(1.5,1.2,1.4);S.add(glow);
+function rr(w,d,h,r,bev){var sh=new T.Shape();var x=-w/2,y=-d/2;sh.moveTo(x+r,y);sh.lineTo(x+w-r,y);sh.quadraticCurveTo(x+w,y,x+w,y+r);sh.lineTo(x+w,y+d-r);sh.quadraticCurveTo(x+w,y+d,x+w-r,y+d);sh.lineTo(x+r,y+d);sh.quadraticCurveTo(x,y+d,x,y+d-r);sh.lineTo(x,y+r);sh.quadraticCurveTo(x,y,x+r,y);
+ var g=new T.ExtrudeGeometry(sh,{depth:h,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:8,curveSegments:24});g.rotateX(-Math.PI/2);return g}
+var gnd=new T.Mesh(new T.PlaneGeometry(24,24),new T.ShadowMaterial({opacity:.7}));gnd.rotation.x=-Math.PI/2;gnd.receiveShadow=true;G.add(gnd);
+var dark=new T.MeshPhysicalMaterial({color:0x060709,roughness:.18,metalness:.5,clearcoat:1,clearcoatRoughness:.08,envMapIntensity:.9});
+var steel=new T.MeshPhysicalMaterial({color:0x14161b,roughness:.28,metalness:1,clearcoat:.4,clearcoatRoughness:.2,envMapIntensity:.8});
+var chrome=new T.MeshStandardMaterial({color:0x8a8f9c,roughness:.12,metalness:1,envMapIntensity:1.4});
+function add(g,m,x,y,z,par){var o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;(par||G).add(o);return o}
+function rod(par,a,b,r,m){var v=new T.Vector3().subVectors(b,a);var l=v.length();var o=new T.Mesh(new T.CylinderGeometry(r,r,l,8),m);o.position.copy(a).add(b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.clone().normalize());o.castShadow=true;par.add(o);return o}
+
+var bar=new T.Group();bar.position.set(0,1.0,0);G.add(bar);
+var redm=new T.MeshPhysicalMaterial({color:0x7a0d08,roughness:.14,metalness:.1,clearcoat:1,clearcoatRoughness:.05,emissive:0xff1208,emissiveIntensity:.25,envMapIntensity:1.1});
+var bm=add(new T.CylinderGeometry(.06,.06,4.4,48),chrome,0,0,0,bar);bm.rotation.z=Math.PI/2;
+var plates=[];
+[-1,1].forEach(function(s){for(var i=0;i<3;i++){var r=[.95,.8,.62][i],h=[.16,.13,.1][i];
+ var m=add(new T.CylinderGeometry(r,r,h,72),i==2?redm:dark,s*(.95+i*.2),0,0,bar);m.rotation.z=Math.PI/2;plates.push({m:m,i:i,v:1,s:s});
+ var ring=add(new T.TorusGeometry(r*.97,.015,12,72),chrome,s*(.95+i*.2),0,0,bar);ring.rotation.y=Math.PI/2;plates[plates.length-1].ring=ring}
+ var c=add(new T.CylinderGeometry(.11,.11,.16,32),steel,s*1.75,0,0,bar);c.rotation.z=Math.PI/2});
+function size(){var w=cv.clientWidth||300,h=cv.clientHeight||160;R.setSize(w,h,false);cam.aspect=w/h;var th=Math.tan(12*Math.PI/180);var d=Math.max((5.6/2)/(th*cam.aspect),(2.7/2)/th);cam.position.set(0,.8+d*.12,d);cam.lookAt(0,1.0,0);cam.updateProjectionMatrix()}size();if(window.ResizeObserver)new ResizeObserver(size).observe(cv);else window.addEventListener('resize',size);var t0=performance.now();
+
+var N=3;window.__sel=function(k){N=[3,2,1][k]||3};
+function loop(){var t=(performance.now()-t0)/1000;bar.rotation.y=-.5+Math.sin(t*.45)*.22;
+ plates.forEach(function(p){var on=p.i<N?1:0;p.v+=(on-p.v)*.12;var sc=Math.max(.001,p.v);p.m.scale.set(sc,1,sc);p.m.visible=p.v>.02;if(p.ring){p.ring.scale.set(sc,sc,1);p.ring.visible=p.v>.02}
+  p.m.position.x=p.s*(.95+p.i*.2)+(p.s*(1-p.v)*.4);if(p.ring)p.ring.position.x=p.m.position.x});
+ glow.intensity=0;R.render(S,cam);requestAnimationFrame(loop)}
+loop();
+})();</script><script></script>
+<div class="bar"><div class="in">
+  <button class="btn" id="go" aria-disabled="true">Continue</button>
+  <div class="fine">Free · no card · about 60 seconds</div>
+</div></div>
+<script>
+(function(){
+  var os=[].slice.call(document.querySelectorAll('.opt')),go=document.getElementById('go'),pb=document.getElementById('pb');
+  requestAnimationFrame(function(){requestAnimationFrame(function(){pb.style.width='76%'})});
+  function pick(el){window.__sel&&__sel(os.indexOf(el));os.forEach(function(o){o.setAttribute('aria-checked',o===el?'true':'false')});go.setAttribute('aria-disabled','false');try{if(navigator.vibrate)navigator.vibrate(8)}catch(e){}}
+  os.forEach(function(o){o.addEventListener('click',function(){pick(o)})});
+  var h=location.hash;if(h==='#a')pick(os[0]);if(h==='#b')pick(os[1]);if(h==='#c')pick(os[2]);
+})();
+</script>
+<style>.col{display:flex;flex-direction:column;height:calc(100svh - 104px)}.hero3d{flex:0 1 min(25svh,200px)!important;height:auto!important;min-height:0!important;overflow:hidden}.fit .col>h1{font-size:clamp(27px,4.4svh,36px)!important;margin-top:clamp(12px,3.2svh,34px)!important}.fit .col>.sub{display:block!important;margin-top:clamp(4px,1svh,10px)!important;font-size:clamp(13.5px,1.9svh,15.5px)}.fit .hero3d{flex:1 1 0!important;max-height:210px}.fit .opts{margin-top:clamp(8px,1.6svh,16px)!important;gap:clamp(8px,1.4svh,12px)!important;margin-bottom:clamp(6px,1svh,12px)}.fit .opt{height:clamp(52px,8.4svh,84px)!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important}.fit .opt b{font-size:clamp(17px,2.5svh,21px)}@media (max-height:620px){.fit .col>h1{font-size:24px!important;margin-top:8px!important}.fit .col>.sub{display:none!important}.fit .opt{height:50px!important}.fit .opts{margin-top:10px!important}}</style><script>(function(){function chk(){var b=document.body;b.classList.remove('fit');var bar=document.querySelector('.bar .in');if(!bar)return;var bt=bar.getBoundingClientRect().top,last=0;[].forEach.call(document.querySelectorAll('.opt,.skip,.hint,.meter,.sum,#rule'),function(e){var q=e.getBoundingClientRect();if(q.height)last=Math.max(last,q.bottom)});if(last>bt-6)b.classList.add('fit')}
+chk();addEventListener('resize',chk);addEventListener('load',chk);setTimeout(chk,400);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(chk)})();</script>
+<style>body{animation:pgin .35s ease both}@keyframes pgin{from{opacity:0}}</style>
+<script>(function(){
+var PREV='/forecast/days',NEXT='/forecast/eat',FIN='76%';
+function go(u){if(!u)return;try{document.body.style.transition='opacity .2s';document.body.style.opacity=0}catch(e){}setTimeout(function(){location.href=u},210)}
+window.__next=function(){go(NEXT)};
+var pb=document.getElementById('pb')||document.querySelector('.prog i');
+if(pb&&FIN){var pw=null;try{pw=sessionStorage.getItem('pbw')}catch(e){}
+ if(pw){pb.style.transition='none';pb.style.width=pw;void pb.offsetWidth;pb.style.transition=''}
+ setTimeout(function(){pb.style.width=FIN},120)}
+function save(w){try{sessionStorage.setItem('pbw',w)}catch(e){}}
+var back=document.querySelector('.back');if(back&&PREV)back.addEventListener('click',function(){var m={'index.html':'0%','forecast.html':'0%','goal.html':'28%','weight.html':'46%','days.html':'62%','lifts.html':'76%','eat.html':'88%','weekend.html':'100%'};save(m[PREV.split('/').pop().replace('.html','')+'.html']||'100%');go(PREV)});
+var btn=document.getElementById('go');
+if(btn&&NEXT&&btn.tagName==='BUTTON'&&!btn.closest('form'))btn.addEventListener('click',function(){if(btn.getAttribute('aria-disabled')==='true')return;save(FIN||'100%');go(NEXT)});
+})();</script>
+<script src="/t.js"></script><script src="/forecast/forecast.js"></script><script>(function(){var go=document.getElementById('go');if(!go)return;function col(){var o=[].slice.call(document.querySelectorAll('.opt')),i=o.findIndex(function(x){return x.getAttribute('aria-checked')==='true'});FC.set('lifts',i);return i}go.addEventListener('click',function(){if(go.getAttribute('aria-disabled')==='true')return;FC.log('ss_step',{step:4,q:'lifts',a:col()})},true)})()</script><style>@media (min-width:860px) and (min-height:760px){.col,.bar .in{max-width:440px}.col{display:flex;flex-direction:column;min-height:calc(100svh - 104px)}.col>h1{margin-top:auto!important}.col>*:last-child{margin-bottom:auto}.col>.hero3d{flex-basis:min(26svh,250px)!important}}</style>

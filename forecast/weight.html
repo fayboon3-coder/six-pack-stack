@@ -1,0 +1,166 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Abs Forecast | Boon Fay</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#000;--text:#fff;--sub:#A1A6B4;--faint:#5D6377;--line:#1C1F27;--surface:#0E1015;--surface2:#171A21;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font-family:Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:0 130px;overscroll-behavior:none}
+.col{max-width:390px;margin:0 auto}
+.top{height:56px;display:flex;align-items:center;justify-content:space-between}
+.back{width:44px;height:44px;margin-left:-12px;display:flex;align-items:center;justify-content:center;background:none;border:0;cursor:pointer;border-radius:22px}
+.back:focus-visible,.seg button:focus-visible,#rule:focus-visible,#num:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.cnt{font:600 11px Inter;letter-spacing:1.4px;text-transform:uppercase;color:var(--sub);font-variant-numeric:tabular-nums}
+.prog{height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:46%;background:#fff;border-radius:2px}
+h1{font:800 38px/1.04 'Inter Tight',Inter,sans-serif;letter-spacing:-1.5px;margin-top:36px;text-wrap:balance}
+.sub{color:var(--sub);font-size:15.5px;line-height:1.4;margin-top:10px}
+.read{display:flex;align-items:baseline;justify-content:center;gap:10px;margin-top:44px;height:104px}
+#num{font:800 96px/1 'Inter Tight',Inter,sans-serif;letter-spacing:-4.5px;font-variant-numeric:tabular-nums;color:var(--faint);background:none;border:0;padding:0;text-align:right;width:3ch;caret-color:#fff;transition:color .2s;border-radius:8px}
+.read.on #num{color:#fff}
+.read em{font:600 22px Inter;font-style:normal;color:var(--sub)}
+.seg{display:flex;width:148px;margin:18px auto 0;padding:3px;background:var(--surface);border-radius:12px}
+.seg button{flex:1;height:36px;border:0;border-radius:9px;background:none;color:var(--sub);font:600 14px Inter;cursor:pointer;transition:background .15s,color .15s}
+.seg button[aria-pressed=true]{background:var(--surface2);color:#fff}
+#rule{display:block;width:100%;height:96px;margin-top:34px;touch-action:none;cursor:grab;border-radius:12px;user-select:none}
+.hint{text-align:center;color:var(--sub);font-size:13.5px;margin-top:6px;transition:opacity .2s}
+.read.on ~ .hint{opacity:0}
+.skip{display:block;margin:18px auto 0;padding:12px 18px;background:none;border:0;border-radius:12px;color:var(--sub);font:500 15px Inter;cursor:pointer}
+.skip:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.skip[aria-pressed=true]{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.col.sk #num{color:var(--faint)}
+.col.sk #rule,.col.sk .seg{opacity:.35}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:28px max(20px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));background:linear-gradient(to top,#000 62%,rgba(0,0,0,0))}
+.bar .in{max-width:390px;margin:0 auto}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:58px;border-radius:29px;background:#fff;color:#000;font:600 17px Inter;border:0;cursor:pointer;transition:transform .12s,background .2s,color .2s}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.btn[aria-disabled=true]{background:var(--surface2);color:var(--faint);cursor:default}
+.btn[aria-disabled=true]:active{transform:none}
+.fine{text-align:center;color:var(--sub);font-size:12.5px;margin-top:10px}
+@media (max-height:700px){h1{margin-top:24px;font-size:34px}.sub{display:none}.read{margin-top:22px;height:88px}#num{font-size:80px}#rule{margin-top:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<style>.hero3d{height:min(25svh,200px);margin-top:8px;pointer-events:none}.hero3d canvas{width:100%;height:100%;display:block}@media (max-height:700px){.hero3d{height:110px;margin-top:4px}}</style><style>.hero3d{height:min(18svh,150px)}.read{margin-top:14px}@media (max-height:760px){.hero3d{display:none}.read{margin-top:30px}}</style><div class="col">
+  <div class="top">
+    <button class="back" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span class="cnt">2 of 6</span>
+  </div>
+  <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="2" aria-label="Question 2 of 6"><i></i></div>
+
+  <h1 id="h">Ten to go. What do you weigh now?</h1>
+  <p class="sub">Your starting point. Your best guess is fine.</p>
+
+  <div class="hero3d" aria-hidden="true"><canvas id="c3"></canvas></div><div class="read" id="read"><input id="num" inputmode="numeric" pattern="[0-9]*" maxlength="3" value="170" aria-label="Weight"><em id="u">lbs</em></div>
+  <div class="seg" role="group" aria-label="Units"><button id="ul" aria-pressed="true">lbs</button><button id="uk" aria-pressed="false">kg</button></div>
+  <canvas id="rule" tabindex="0" role="slider" aria-label="Weight ruler" aria-valuemin="80" aria-valuemax="400" aria-valuenow="170"></canvas>
+  <p class="hint">Drag to set. Tap the number to type.</p>
+  <button class="skip" id="skip" aria-pressed="false">I’d rather not say</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script>(function(){
+var cv=document.getElementById('c3');if(!cv||!window.THREE)return;var T=THREE;
+var R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(2.5,(window.devicePixelRatio||1)*1.25));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+var S=new T.Scene();var cam=new T.PerspectiveCamera(24,2,.1,60);
+var env=new T.Scene();env.background=new T.Color(0x040508);
+function sb(w,h,x,y,z,i,c){var m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c||0xffffff).multiplyScalar(i)}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m)}
+sb(9,2.4,-6,7,5,3.2);sb(2.2,9,8,3,-1,1.8);sb(12,1.4,0,9,-7,1.1);sb(7,1.6,0,-1,8,.45);sb(3,6,-8,2,-3,.5,0xff6a5c);sb(1.4,7,-7,3,3,2.4);
+var pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(env,.015).texture;
+var G=new T.Group();S.add(G);
+var key=new T.DirectionalLight(0xffffff,.95);key.position.set(-3.5,7,5);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=7;key.shadow.bias=-.0004;
+key.shadow.camera.left=-5;key.shadow.camera.right=5;key.shadow.camera.top=5;key.shadow.camera.bottom=-3;S.add(key);
+var rim=new T.DirectionalLight(0x9fb4ff,.55);rim.position.set(5,3,-5);S.add(rim);
+var glow=new T.PointLight(0xff2a1f,0,7,1.6);glow.position.set(1.5,1.2,1.4);S.add(glow);
+function rr(w,d,h,r,bev){var sh=new T.Shape();var x=-w/2,y=-d/2;sh.moveTo(x+r,y);sh.lineTo(x+w-r,y);sh.quadraticCurveTo(x+w,y,x+w,y+r);sh.lineTo(x+w,y+d-r);sh.quadraticCurveTo(x+w,y+d,x+w-r,y+d);sh.lineTo(x+r,y+d);sh.quadraticCurveTo(x,y+d,x,y+d-r);sh.lineTo(x,y+r);sh.quadraticCurveTo(x,y,x+r,y);
+ var g=new T.ExtrudeGeometry(sh,{depth:h,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:8,curveSegments:24});g.rotateX(-Math.PI/2);return g}
+var gnd=new T.Mesh(new T.PlaneGeometry(24,24),new T.ShadowMaterial({opacity:.7}));gnd.rotation.x=-Math.PI/2;gnd.receiveShadow=true;G.add(gnd);
+var dark=new T.MeshPhysicalMaterial({color:0x060709,roughness:.18,metalness:.5,clearcoat:1,clearcoatRoughness:.08,envMapIntensity:.9});
+var steel=new T.MeshPhysicalMaterial({color:0x14161b,roughness:.28,metalness:1,clearcoat:.4,clearcoatRoughness:.2,envMapIntensity:.8});
+var chrome=new T.MeshStandardMaterial({color:0x8a8f9c,roughness:.12,metalness:1,envMapIntensity:1.4});
+function add(g,m,x,y,z,par){var o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;(par||G).add(o);return o}
+function rod(par,a,b,r,m){var v=new T.Vector3().subVectors(b,a);var l=v.length();var o=new T.Mesh(new T.CylinderGeometry(r,r,l,8),m);o.position.copy(a).add(b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.clone().normalize());o.castShadow=true;par.add(o);return o}
+
+var pg=new T.Group();pg.position.set(0,1.05,0);G.add(pg);
+var face=new T.Group();face.rotation.x=Math.PI/2;pg.add(face);
+var spin=new T.Group();face.add(spin);
+var redm=new T.MeshPhysicalMaterial({color:0x7a0d08,roughness:.14,metalness:.1,clearcoat:1,clearcoatRoughness:.05,emissive:0xff1208,emissiveIntensity:.25,envMapIntensity:1.1});
+add(new T.CylinderGeometry(1.0,1.0,.24,96),dark,0,0,0,spin);
+add(new T.TorusGeometry(.88,.025,16,96),chrome,0,.125,0,spin).rotation.x=Math.PI/2;
+add(new T.TorusGeometry(.88,.025,16,96),chrome,0,-.125,0,spin).rotation.x=Math.PI/2;
+add(new T.CylinderGeometry(.56,.56,.27,96),steel,0,0,0,spin);
+add(new T.CylinderGeometry(.2,.2,.31,64),chrome,0,0,0,spin);
+var rt=add(new T.TorusGeometry(.7,.03,16,96),redm,0,.13,0,spin);rt.rotation.x=Math.PI/2;
+function size(){var w=cv.clientWidth||300,h=cv.clientHeight||160;R.setSize(w,h,false);cam.aspect=w/h;var th=Math.tan(12*Math.PI/180);var d=Math.max((2.5/2)/(th*cam.aspect),(2.5/2)/th);cam.position.set(0,.75+d*.12,d);cam.lookAt(0,1.05,0);cam.updateProjectionMatrix()}size();if(window.ResizeObserver)new ResizeObserver(size).observe(cv);else window.addEventListener('resize',size);var t0=performance.now();
+
+var sp=0,ts=.35;window.__sel=function(k){ts=1.8};
+function loop(){var t=(performance.now()-t0)/1000;pg.rotation.y=-.55+Math.sin(t*.5)*.2;sp+=ts*.016;ts+=(.35-ts)*.02;spin.rotation.y=sp;
+ R.render(S,cam);requestAnimationFrame(loop)}
+loop();
+})();</script><script>document.getElementById("num").addEventListener("input",function(){window.__sel&&__sel(1)});document.getElementById("rule").addEventListener("pointermove",function(){window.__sel&&__sel(1)})</script><div class="bar"><div class="in">
+  <button class="btn" id="go" aria-disabled="true">Continue</button>
+  <div class="fine">You can change this later.</div>
+</div></div>
+
+<script>
+(function(){
+  var cv=document.getElementById('rule'),ctx=cv.getContext('2d'),num=document.getElementById('num'),rd=document.getElementById('read'),go=document.getElementById('go');
+  var unit='lbs',val=170,touched=false,PX=9,R={lbs:[80,400],kg:[36,181]};
+  var q=new URLSearchParams(location.search+'&'+location.hash.slice(1));
+  var goal=(location.hash.match(/g=(\w+)/)||[])[1]||(function(){try{return sessionStorage.getItem('goal')}catch(e){return null}})()||'cut';
+  var H={fat:'A lot to lose.',cut:'Ten to go.',muscle:'Let’s build.',recomp:'Both at once.',unsure:'No problem.'};
+  document.getElementById('h').textContent=(H[goal]||H.cut)+' What do you weigh now?';
+  function size(){var d=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;cv.width=w*d;cv.height=h*d;ctx.setTransform(d,0,0,d,0,0);draw()}
+  function draw(){var w=cv.clientWidth,h=cv.clientHeight,c=w/2;ctx.clearRect(0,0,w,h);
+    var lo=Math.floor(val-c/PX)-1,hi=Math.ceil(val+c/PX)+1;ctx.textAlign='center';
+    for(var i=lo;i<=hi;i++){if(i<R[unit][0]||i>R[unit][1])continue;var x=c+(i-val)*PX,t=i%10===0?34:(i%5===0?24:14);
+      var a=Math.max(0,1-Math.abs(x-c)/(c*1.05));ctx.strokeStyle='rgba(161,166,180,'+(.25+.55*a)+')';ctx.lineWidth=i%10===0?2:1.5;ctx.lineCap='round';
+      ctx.beginPath();ctx.moveTo(x,h-18);ctx.lineTo(x,h-18-t);ctx.stroke();
+      if(i%10===0){ctx.fillStyle='rgba(161,166,180,'+(.35+.55*a)+')';ctx.font='600 11px Inter,system-ui,sans-serif';ctx.fillText(i,x,h-2)}}
+    ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(c,6);ctx.lineTo(c,h-18);ctx.stroke()}
+  function set(v,fromUser){var r=R[unit];v=Math.max(r[0],Math.min(r[1],Math.round(v)));if(v!==val&&fromUser){try{navigator.vibrate&&navigator.vibrate(4)}catch(e){}}val=v;num.value=v;fit();cv.setAttribute('aria-valuenow',v);draw();if(fromUser)touch()}
+  function fit(){num.style.width=(num.value.length*0.6+0.25)+'em'}
+  function unskip(){skipped=false;document.querySelector('.col').classList.remove('sk');document.getElementById('skip').setAttribute('aria-pressed','false')}
+  function touch(){unskip();if(!touched){touched=true;rd.classList.add('on');go.setAttribute('aria-disabled','false')}}
+  var sx=null,sv=0,skipped=false;
+  cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);sx=e.clientX;sv=val;cv.style.cursor='grabbing'});
+  cv.addEventListener('pointermove',function(e){if(sx===null)return;set(sv-(e.clientX-sx)/PX,true)});
+  function up(){sx=null;cv.style.cursor='grab'}
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('keydown',function(e){var s=e.key==='ArrowRight'||e.key==='ArrowUp'?1:(e.key==='ArrowLeft'||e.key==='ArrowDown'?-1:0);if(s){e.preventDefault();set(val+s*(e.shiftKey?5:1),true)}});
+  num.addEventListener('input',function(){var d=num.value.replace(/\D/g,'');num.value=d;fit();if(d.length&&+d>=R[unit][0]&&+d<=R[unit][1]){val=+d;draw();touch()}});
+  num.addEventListener('blur',function(){var d=parseInt(num.value,10);set(isNaN(d)?val:d,false)});
+  num.addEventListener('focus',function(){num.select()});
+  function setUnit(u){if(u===unit)return;var nv=u==='kg'?val/2.2046:val*2.2046;unit=u;PX=u==='kg'?14:9;document.getElementById('u').textContent=u;
+    document.getElementById('ul').setAttribute('aria-pressed',u==='lbs');document.getElementById('uk').setAttribute('aria-pressed',u==='kg');
+    cv.setAttribute('aria-valuemin',R[u][0]);cv.setAttribute('aria-valuemax',R[u][1]);set(nv,false)}
+  document.getElementById('ul').addEventListener('click',function(){setUnit('lbs')});
+  document.getElementById('uk').addEventListener('click',function(){setUnit('kg')});
+  document.getElementById('skip').addEventListener('click',function(){skipped=true;document.querySelector('.col').classList.add('sk');this.setAttribute('aria-pressed','true');rd.classList.remove('on');go.setAttribute('aria-disabled','false');touched=false});
+  go.addEventListener('click',function(){if(go.getAttribute('aria-disabled')==='true')return});
+  fit();window.addEventListener('resize',size);size();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+  if(/t=1/.test(location.hash)){set(178,true)}
+  if(/sk=1/.test(location.hash)){document.getElementById('skip').click()}
+  if(/kg=1/.test(location.hash)){set(178,true);setUnit('kg')}
+})();
+</script>
+<style>.col{display:flex;flex-direction:column;height:calc(100svh - 104px)}.hero3d{flex:0 1 min(18svh,150px)!important;height:auto!important;min-height:0!important;overflow:hidden}.fit .col>h1{font-size:clamp(27px,4.4svh,36px)!important;margin-top:clamp(12px,3.2svh,34px)!important}.fit .col>.sub{display:block!important;margin-top:clamp(4px,1svh,10px)!important;font-size:clamp(13.5px,1.9svh,15.5px)}.fit .read{margin-top:clamp(8px,2.6svh,40px)!important;height:clamp(64px,10svh,104px)!important}.fit #num{font-size:clamp(64px,10.5svh,96px)!important}.fit .seg{margin-top:clamp(8px,1.6svh,18px)!important}.fit #rule{height:clamp(70px,10svh,96px)!important;margin-top:clamp(8px,2.6svh,34px)!important}.fit .hint{margin-top:2px!important;font-size:clamp(12px,1.6svh,13.5px)}.fit .skip{margin-top:clamp(4px,1.4svh,16px)!important;padding:clamp(6px,1.2svh,12px) 18px!important}.fit .hero3d{display:none}</style><script>(function(){function chk(){var b=document.body;b.classList.remove('fit');var bar=document.querySelector('.bar .in');if(!bar)return;var bt=bar.getBoundingClientRect().top,last=0;[].forEach.call(document.querySelectorAll('.opt,.skip,.hint,.meter,.sum,#rule'),function(e){var q=e.getBoundingClientRect();if(q.height)last=Math.max(last,q.bottom)});if(last>bt-6)b.classList.add('fit')}
+chk();addEventListener('resize',chk);addEventListener('load',chk);setTimeout(chk,400);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(chk)})();</script><style>h1,.sub{text-align:center}h1{text-wrap:balance}</style>
+<style>body{animation:pgin .35s ease both}@keyframes pgin{from{opacity:0}}</style>
+<script>(function(){
+var PREV='/forecast/goal',NEXT='/forecast/days',FIN='46%';
+function go(u){if(!u)return;try{document.body.style.transition='opacity .2s';document.body.style.opacity=0}catch(e){}setTimeout(function(){location.href=u},210)}
+window.__next=function(){go(NEXT)};
+var pb=document.getElementById('pb')||document.querySelector('.prog i');
+if(pb&&FIN){var pw=null;try{pw=sessionStorage.getItem('pbw')}catch(e){}
+ if(pw){pb.style.transition='none';pb.style.width=pw;void pb.offsetWidth;pb.style.transition=''}
+ setTimeout(function(){pb.style.width=FIN},120)}
+function save(w){try{sessionStorage.setItem('pbw',w)}catch(e){}}
+var back=document.querySelector('.back');if(back&&PREV)back.addEventListener('click',function(){var m={'index.html':'0%','forecast.html':'0%','goal.html':'28%','weight.html':'46%','days.html':'62%','lifts.html':'76%','eat.html':'88%','weekend.html':'100%'};save(m[PREV.split('/').pop().replace('.html','')+'.html']||'100%');go(PREV)});
+var btn=document.getElementById('go');
+if(btn&&NEXT&&btn.tagName==='BUTTON'&&!btn.closest('form'))btn.addEventListener('click',function(){if(btn.getAttribute('aria-disabled')==='true')return;save(FIN||'100%');go(NEXT)});
+})();</script>
+<script src="/t.js"></script><script src="/forecast/forecast.js"></script><script>(function(){var go=document.getElementById('go');if(!go)return;function col(){var kg=document.getElementById('uk').getAttribute('aria-pressed')==='true',n=+document.getElementById('num').value||170,sk=document.getElementById('skip').getAttribute('aria-pressed')==='true',lb=sk?180:(kg?Math.round(n*2.2046):n);FC.set('w0',lb);FC.set('wskip',sk);return sk?'skipped':FC.band(lb)}go.addEventListener('click',function(){if(go.getAttribute('aria-disabled')==='true')return;FC.log('ss_step',{step:2,q:'weight',a:col()})},true)})()</script><style>@media (min-width:860px) and (min-height:760px){.col,.bar .in{max-width:440px}.col{display:flex;flex-direction:column;min-height:calc(100svh - 104px)}.col>h1{margin-top:auto!important}.col>*:last-child{margin-bottom:auto}.col>.hero3d{flex-basis:min(26svh,250px)!important}}</style>

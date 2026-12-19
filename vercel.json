@@ -3,6 +3,10 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/stack-score",
+      "destination": "/forecast"
+    },
+    {
       "source": "/app/:path((?!_expo/|assets/|favicon\\.ico|og\\.jpg|apple-touch-icon\\.png|metadata\\.json).*)",
       "destination": "/app"
     }
