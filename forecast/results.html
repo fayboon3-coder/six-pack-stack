@@ -276,4 +276,4 @@ var back=document.querySelector('.back');if(back&&PREV)back.addEventListener('cl
 var btn=document.getElementById('go');
 if(btn&&NEXT&&btn.tagName==='BUTTON'&&!btn.closest('form'))btn.addEventListener('click',function(){if(btn.getAttribute('aria-disabled')==='true')return;save(FIN||'100%');go(NEXT)});
 })();</script>
-<style>@media (min-width:860px) and (min-height:760px){.dock>div{max-width:440px}}</style>
+<style>@media (min-width:860px){.col{max-width:440px;overflow-x:visible}.dock>div{max-width:460px}.mini>div{max-width:440px}}@media (min-width:860px) and (min-height:760px){}</style>
